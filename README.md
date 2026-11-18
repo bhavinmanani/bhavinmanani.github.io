@@ -2,7 +2,7 @@
 
 Bilingual (English / German) personal portfolio website.
 
-> **Status:** Planning phase. The project is being built in documented phases. Requirements, information architecture, design, architecture and content strategy come first, and implementation starts only after they are approved.
+> **Status:** Planning and design complete (phases 1–3); implementation next. The project is being built in documented phases. Requirements, information architecture, design, architecture and content strategy come first, and implementation starts only after they are approved.
 
 ## Documentation
 
@@ -14,5 +14,6 @@ Bilingual (English / German) personal portfolio website.
 | 04 | [Technical Architecture](docs/04-technical-architecture.md) | Stack decisions and project structure |
 | 05 | [Components & Interactions](docs/05-components-interactions.md) | Component inventory and interaction behaviour |
 | 06 | [Content Strategy](docs/06-content-strategy.md) | Messaging, tone, per-section content rules |
+| 07 | [Visual Design](docs/07-visual-design.md) | Desktop, tablet and mobile layouts, validated in a browser prototype |
 
 The full README (setup, build, deployment, screenshots) will be written alongside the implementation.

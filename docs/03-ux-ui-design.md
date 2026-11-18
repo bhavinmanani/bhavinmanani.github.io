@@ -6,7 +6,7 @@
 | **Date** | 2026-11-18 |
 | **Depends on** | [01 — Requirements](01-requirements.md), [02 — Information Architecture](02-information-architecture.md) |
 
-This document sets the design *rules and tokens*. Phase 3 (visual design) applies them to concrete layouts per breakpoint, and the values here may be fine-tuned then. If they are, this document gets updated.
+This document sets the design *rules and tokens*. Phase 3 applied them in a browser prototype ([07 — Visual Design](07-visual-design.md)). The refinements found there (07 §5) are already reflected below.
 
 ---
 
@@ -176,7 +176,7 @@ The whole featured card is clickable (title link stretched over the card), and s
 ### 8.6 Hero
 - **Desktop (≥ 1024):** 7/5 column split. Left: mono label (status line), h1 headline, summary, CTA row, core-technology line. Right: **spec card**. A faint 24 px grid pattern sits behind the hero, fading out towards the bottom.
 - **Tablet:** single column, spec card full width under the CTAs.
-- **Mobile:** single column. h1 at 34 px. CTAs full width and stacked at < 480 px. Name, headline, status and the first CTA all fit in a 320 × 568 viewport.
+- **Mobile:** single column. h1 at 34 px. Below 480 px: CTAs full width and stacked, hero summary at `--text-base`, reduced top padding (24 px). Name, headline, status, summary and the first CTA all fit in a 320 × 568 viewport (verified in Phase 3, see 07 §4).
 
 **Spec card** (content ⚠️ pending):
 ```
@@ -205,7 +205,8 @@ Short heading plus one sentence (what to contact about), followed by a list of l
 - **Header:** 64 px high, `--color-bg` with a 1 px bottom border that appears once the page scrolls. Slightly translucent with backdrop blur, falling back to solid where unsupported.
 - **Active section:** text colour plus a 2 px accent underline bar.
 - **Language switch:** `EN | DE` in mono. Current language bold and not a link. The other one is a link.
-- **Mobile panel:** drops down below the header, full width, links at 48 px row height, *Contact* button full width at the bottom.
+- **Mobile header (< 768):** name · language switch · menu button only. The theme toggle lives in the menu panel, because at 320 px the header can't hold a fourth control (07 R-1). Header controls never shrink (`flex: none`).
+- **Mobile panel:** drops down below the header, full width, links at 48 px row height, theme row, *Contact* button full width at the bottom.
 
 ### 8.11 Footer
 Muted text, `--text-sm`, top border, two rows (links · meta). Stacked on mobile.
@@ -245,7 +246,7 @@ Under `prefers-reduced-motion: reduce`, durations for movement drop to 0, while 
 | Hero | 1 col, stacked full-width CTAs | 1 col, inline CTAs | 1 col, spec card full width | 7/5 split |
 | Featured projects | 1 col, image on top | 1 col | 1 col, image beside text | 1 col wide cards, image beside text |
 | Compact projects | Stacked rows | Stacked rows | 2-col grid | 2-col grid |
-| Research | 1 col | 1 col | 2 col | 2 col (or 3 if ≥ 3 items) |
+| Research | 1 col | 1 col | 2 col | 3 col when exactly 3 items (no orphan card), otherwise 2 col |
 | Skills | Stacked groups | Stacked groups | 2 × 2 | 4 col (≥ 1280), 2 × 2 below |
 | Timeline | Dates above | Dates above | Dates left column | Dates left column |
 | Contact | Stacked | Stacked | Text + rows side by side | Text + rows side by side |
