@@ -170,4 +170,4 @@ No custom shortcuts. No keyboard traps.
 
 ### B.5 Test hooks
 
-Interactions are tested through **roles and accessible names** (e.g. `getByRole('button', { name: 'Menu' })`), not CSS classes. That keeps tests stable through restyling, and it proves the accessible names exist. Test cases will be listed in a later testing document (`docs/07-test-plan.md`), written before QA.
+Interactions are tested through **roles and accessible names** (e.g. `getByRole('button', { name: 'Menu' })`), not CSS classes. That keeps tests stable through restyling, and it proves the accessible names exist. Test cases will be listed in a later testing document (`docs/08-test-plan.md`), written before QA.
