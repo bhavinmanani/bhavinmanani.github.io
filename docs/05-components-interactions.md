@@ -30,6 +30,9 @@ Component names match the files planned in 04 §5. Visual rules live in 03. This
 | | `Icon` | Everywhere | — |
 | | `ExternalLink` | Cards, contact, footer | — |
 | | `SpecCard` | Hero | — |
+| | `HeroField` (canvas) | Hero | **yes** (decorative, optional) |
+| | `Pillars` | About | enhance (reveal) |
+| | `ScrollProgress` | Header | — (CSS scroll-driven) |
 | | `ProjectCard` (`featured` / `compact`) | Projects section | — |
 | | `ResearchCard` | Research section | — |
 | | `SkillGroup` | Skills section | — |
@@ -86,7 +89,9 @@ Component names match the files planned in 04 §5. Visual rules live in 03. This
 | `Tag` | `label`, `variant` (default/learning) | `<span>` in a `<ul>` list when there are several. Not interactive. |
 | `Icon` | `name`, `size=20`, `label?` | Inline SVG. `aria-hidden="true"` unless `label` is given (then `role="img"` + `<title>`). |
 | `ExternalLink` | `href`, `label`, `icon?` | `target="_blank" rel="noopener noreferrer"`, ↗ icon, visually hidden *(opens in a new tab)* / *(öffnet in neuem Tab)*. |
-| `SpecCard` | from `profile` | `<aside aria-label="Profile summary">` holding a `<dl>` (term/value pairs). Status dot is decorative. Text carries the meaning. |
+| `SpecCard` | from `profile` | `<aside aria-label="Profile summary">` holding a `<dl>`: Roles · Type · Location · Languages · Studying. The **only** place these facts appear in the hero/About area. Status dot is decorative. Text carries the meaning. |
+| `HeroField` | — | `<canvas aria-hidden="true">`, absolutely positioned behind the hero content. Purely decorative and never focusable. The page is complete without it. |
+| `Pillars` | from `profile.pillars` | `<ol>` of three `<li>`, each with an icon (`aria-hidden`), `h3` and one sentence. |
 | `ProjectCard` | `project`, `variant` | `<article>` with `h3`. **Featured:** title links to the detail page (if one exists) and is stretched over the card; repo/demo links sit above the stretched layer. **Compact:** a list item `<li><article>…`, with the title linking to the repo when there's no detail page. Tech list is a `<ul>`. "Learning" items get the learning tag. |
 | `ResearchCard` | `research` | `<article>` with `h3`. Context meta in `<p>` with `<time>`. Long detail in native `<details><summary>`. |
 | `SkillGroup` | `group` | `h3` + `<ul>` of rows: skill name (bold) — context. Evidence references render as links to `#project-<slug>` or detail pages. |
@@ -100,7 +105,7 @@ Component names match the files planned in 04 §5. Visual rules live in 03. This
 | Section | Data source | Heading | Notes |
 |---|---|---|---|
 | `Hero` | `profile` | **`h1`** = headline | Not a `Section` (no number, no reveal). Must render instantly because it holds the LCP element. Status line, summary, CTAs (`Button`×3), core-tech `<ul>`, `SpecCard`. |
-| `About` | `profile` | `h2` | Prose (max 68ch) + quick facts (languages, looking for). |
+| `About` | `profile` | `h2` | Prose (max 68ch) + `Pillars` (Analyse · Build · Test). **No facts that are already in the spec card** (role type, location, languages). |
 | `Projects` | `projects` | `h2` | Featured cards first (sorted by `order`), then an "Other projects" `h3` + compact list. Each card has `id="project-<slug>"` as a skills evidence target. |
 | `Research` | `research` (public only) | `h2` | Rendered only if ≥ 1 public item. |
 | `Skills` | `skills` | `h2` | 4 × `SkillGroup`. |
@@ -132,6 +137,14 @@ Every interaction lists its **purpose**. Interactions without one were left out 
 | **I-13** | External links | Visitor keeps the portfolio open while checking GitHub/LinkedIn | New tab, visible ↗ icon, announced to screen readers (`ExternalLink`). CV PDF also opens in a new tab and shows type + size. | — | Works |
 | **I-14** | Copy email [N] | Saves a step for recruiters who use their own mail client or ATS | Click → `navigator.clipboard.writeText()`. **Success:** label changes to *Copied* / *Kopiert* for 2 s and the live region announces it. **Failure:** the message says copying failed and the address stays visible to copy by hand. | Same (no motion involved) | Button not shown |
 | **I-15** | Root language redirect | Sends visitors without a language URL to the right version | `/` checks `navigator.languages`: `de*` → `/de/`, otherwise `/en/` (`location.replace`, no history entry). | — | Two plain links: *English* / *Deutsch* |
+| **I-16** | Hero entrance | Guides the eye through the hero in reading order on first load | Children fade and rise 10 px (600 ms, 70 ms stagger). Spec card rows follow. Runs once, done by ~900 ms, so LCP isn't meaningfully delayed. | Shown immediately | Shown immediately |
+| **I-17** | Sliding nav indicator | Makes the change of active section visible, not just a colour swap | One bar element moves (`transform`) and resizes to the active link (250 ms). Hidden at the top of the page (hero). | Jumps | No indicator |
+| **I-18** | Hero contour field | Visual identity: links the "data" profile to the design. Gives a calm first impression | Canvas, marching squares over a sum of drifting Gaussian blobs (14 px cells, 8 levels). Drifts for 5 s then stops (WCAG 2.2.2). Afterwards moves only while the pointer moves over the hero (fine pointers only), settling 2.5 s after the last move. ~30 fps, < 2 ms per frame at 1920 px (measured 0.6–1.4 ms), paused when off-screen or the tab is hidden, redraws on theme change. | One static frame | Plain background |
+| **I-19** | Headline highlight | Puts emphasis on the two key phrases of the positioning | Background-size animation of a translucent accent stroke, 800 ms, staggered. | Shown, no animation | Shown |
+| **I-20** | Scroll progress | Shows position on a long one-page site | CSS `animation-timeline: scroll(root)` on a 2 px bar. Not shown where unsupported. | Same (user-driven) | Same (CSS only) |
+| **I-21** | Timeline drawing | Turns the timeline into a path you move along | CSS `animation-timeline: view()` scales an accent line over the grey rule. Static grey rule where unsupported. | Same (user-driven) | Static rule |
+| **I-22** | Accent rules | Small sign that a section has arrived. Ties sections together visually | Section-label line, skill-group underline and pillar top line scale in on reveal (600 ms). | Shown fully | Shown fully |
+| **I-23** | Mobile menu icon | Shows that the button now closes the menu | Three bars morph into an ✕ (250 ms). Accessible name switches *Menu* → *Close menu*. | Instant swap | — |
 
 ### B.2 Keyboard behaviour
 
@@ -153,7 +166,7 @@ No custom shortcuts. No keyboard traps.
 | Project modal | Real detail pages are linkable, indexable, work with the back button and need no focus trapping. |
 | Page transition animations | Navigation is mostly within one page. Cross-page transitions add JS and delay for no orientation gain. |
 | Back-to-top button | The sticky header's site name already does this. |
-| Typing effects, counters, parallax, particles, cursor effects | Decorative only. They delay reading and fail the "purpose" rule. |
+| Typing effects, counters, parallax, particle systems, custom cursors, cursor spotlight | Decorative only. They delay reading and fail the "purpose" rule. (The contour field, I-18, is the single decorative exception: it has a branding purpose, a strict time limit and a measured performance budget.) |
 | Animated skill bars | Self-ratings are excluded entirely (01 F-42). |
 
 ### B.4 Script budget
@@ -164,9 +177,11 @@ No custom shortcuts. No keyboard traps.
 | `menu.ts` | I-04 | ~1 KB |
 | `theme.ts` | I-06 | ~0.7 KB |
 | `active-nav.ts` | I-02, I-03, I-05 | ~1.2 KB |
-| `reveal.ts` | I-07, I-11 | ~0.6 KB |
+| `reveal.ts` | I-07, I-11, I-22 | ~0.6 KB |
+| `hero-field.ts` | I-18 | ~1.8 KB |
+| (in `active-nav.ts`) | I-17 | +0.3 KB |
 | `copy.ts` [N] | I-14 | ~0.6 KB |
-| **Total** | | **≈ 5 KB** (budget 15 KB, 01 §9.3) |
+| **Total** | | **≈ 7 KB** (budget 15 KB, 01 §9.3) |
 
 ### B.5 Test hooks
 

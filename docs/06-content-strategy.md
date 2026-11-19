@@ -14,19 +14,34 @@ This document defines **how** content is written and **what** goes where. It con
 
 A recruiter should take away **one sentence** in under 10 seconds:
 
-> **‹Name› is a Web & Data Science student who builds web interfaces and tests them properly, with data-analysis skills, looking for ‹role type› in ‹location›.**
+> **‹Name› is a Web & Data Science student who analyses data, builds web interfaces and tests that they work, open to ‹role type› in Germany or remotely worldwide.**
 
-(⚠️ Role order pending inventory A1. Role type and location pending A3/A4.)
+(Revised 2026-11-19: data analytics and frontend carry **equal weight**, and testing is the supporting strength. Location is phrased generally to cover international remote applications. Role type pending A4.)
 
 Every section supports one part of that sentence:
 
 | Part of the message | Proven by |
 |---|---|
-| builds web interfaces | Projects (incl. this site), Skills → Frontend |
-| tests them properly | Testing sections in project write-ups, this site's test suite, Skills → Testing & QA, testing research ⚠️ |
-| data-analysis skills | Data/Power BI projects ⚠️, degree, Skills → Data |
+| analyses data | Data/Power BI projects (listed first) ⚠️, Skills → Data & Analytics (first group), About pillar "Analyse", degree |
+| builds web interfaces | Projects (incl. this site), Skills → Frontend, pillar "Build" |
+| tests that they work | Testing sections in project write-ups, this site's test suite, Skills → Testing & QA, pillar "Test", testing research ⚠️ |
 | analytical / research ability | Research section ⚠️ |
-| looking for ‹role› in ‹location› | Hero status line, spec card, About |
+| open to ‹role› in Germany / remote | Spec card only (one place, see §1.1) |
+
+### 1.1 Say each fact once
+
+Owner feedback: About and the profile card repeated each other. Rule: **every fact has exactly one home** on the home page.
+
+| Fact | Its only home |
+|---|---|
+| Availability (start date) | Hero status line |
+| Role areas, job type, location, languages, degree | Spec card |
+| Why this combination, what I enjoy, what I'm learning | About prose |
+| How I work (analyse / build / test) | About pillars |
+| Tools and where they were used | Skills |
+| Dates, organisations | Timeline |
+
+**Location wording:** EN "Germany · open to remote roles worldwide". DE "Deutschland · offen für Remote-Stellen weltweit". No city is needed.
 
 ## 2. Voice and tone
 
@@ -84,21 +99,21 @@ No ratings or percentages (01 F-42). Context words carry the level instead:
 
 | | |
 |---|---|
-| **Include** | Status line (role types + availability), name, headline (role), 1–2 sentence summary, 4–6 core technologies, CTAs, spec card facts |
+| **Include** | Status line (availability only), name, headline, 1–2 sentence summary, 4–6 core technologies (data tools first), CTAs, spec card facts (§1.1) |
 | **Exclude** | Greetings ("Hi, I'm…👋"), taglines without information, more than 6 technologies, photo-only heroes |
 | **Length** | Headline ≤ 10 words. Summary ≤ 35 words. |
 | **Tone** | Most direct part of the site |
 | **CTA** | Primary: *View projects* / *Projekte ansehen*. Secondary: *Contact* / *Kontakt*, *CV (PDF)* / *Lebenslauf (PDF)* |
 | **Keywords** | Role names, degree name, core tools |
 
-Headline pattern (choose after A1): `‹Primary role› with ‹secondary strength›`.
-Example *shape* only: "Frontend developer with a testing mindset". It becomes real copy only once the positioning is confirmed.
+Headline pattern: two short parallel statements, one for the web side and one for the data side, with the key phrase of each highlighted.
+Current draft (to be confirmed by the owner): **"Web interfaces that *work*. Data that *answers questions*."** The "work" part carries the testing angle.
 
 ### 4.2 About
 
 | | |
 |---|---|
-| **Include** | Paragraph 1: what I study and what I focus on. Paragraph 2: how I work / what I'm looking for (role type, start date, location, remote). Quick facts: spoken languages, location. |
+| **Include** | Paragraph 1: why Web & Data Science, and how analysing, building and testing connect for me. Paragraph 2: the kind of problems I like and what I'm going deeper into right now. Then three pillars (Analyse · Build · Test), one sentence each. **No logistics:** role type, location, languages and start date live in the spec card (§1.1). |
 | **Exclude** | Life story, hobbies (unless directly relevant), repetition of the skills list, personal data (01 F-63) |
 | **Length** | 80–140 words total |
 | **CTA** | Inline link to Projects or Contact |
@@ -257,7 +272,7 @@ Production build: schema + placeholder guard pass  →  release
 | Area | Status |
 |---|---|
 | UI microcopy | ✅ Ready (§7) |
-| Positioning / headline | ⚠️ Pending A1 |
+| Positioning / headline | Draft (rev. 2: data + frontend equal, testing supporting), awaiting owner confirmation |
 | Hero, About, Contact facts | ⚠️ Pending A2–A6, I1–I5 |
 | Education | ⚠️ Pending B1–B4 |
 | Research items | ⚠️ Pending C1–C4 |
