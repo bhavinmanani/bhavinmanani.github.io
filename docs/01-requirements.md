@@ -30,18 +30,20 @@ An early-career candidate's CV lists skills, but recruiters can't verify them. A
 | **Engineers doing a technical screen** | Repository structure, commit history, tests, documentation | 5–15 min, GitHub |
 | **University / research contacts** | Research and seminar work, academic background | Occasional |
 
-**Target employers:** companies in Germany and German-speaking regions, plus international teams working in English, hiring for student roles (Werkstudent), internships, thesis positions or junior positions. ⚠️ The exact job types and location are pending (inventory A3/A4).
+**Target employers:** companies in Germany and German-speaking regions, plus **international companies hiring remotely** (English-speaking teams), for student roles (Werkstudent), internships, thesis positions or junior positions. ⚠️ The exact job types are pending (inventory A4).
+
+**Location wording:** kept general so the site works for German and international remote applications: based in Germany, open to remote roles worldwide (owner decision, 2026-11-19).
 
 ## 4. Positioning and target job profiles
 
-Working positioning (⚠️ pending confirmation, inventory A1):
+Working positioning (revised 2026-11-19 after owner review: the first draft read as too frontend-focused):
 
-> **Web & Data Science student building and testing web interfaces, with data-analysis skills.**
+> **Web & Data Science student who analyses data, builds web interfaces and tests that they work.**
 
 | Tier | Job profiles | How the site supports them |
 |---|---|---|
-| Primary | Frontend / Web Developer · QA / Test Automation Engineer | Hero headline, project order, skills grouping, this site's own test suite as evidence |
-| Secondary | Data / Analytics (junior, student) | Data projects and Power BI work, the degree, and a clear but secondary place in skills |
+| Co-primary | Data / Analytics · Frontend / Web Developer | Headline covers both ("web interfaces… data…"). Data project listed first. Data & Analytics is the first skills group. "Analyse" is the first About pillar. |
+| Supporting strength | QA / Test Automation | Shown as what makes both stronger ("…that work"): this site's own test suite, the testing pillar, testing skills |
 
 The site will **not** list every possible title. One headline, one supporting line.
 
@@ -246,12 +248,14 @@ Last 2 major versions of Chrome, Edge, Firefox and Safari (macOS and iOS), plus 
 | ID | Requirement | Priority |
 |---|---|---|
 | I-01 | Every animation has a purpose: orientation, feedback, or showing a relationship. Decoration alone isn't a reason. | [M] |
-| I-02 | Durations 150–400 ms, consistent easing. Nothing loops or autoplays. | [M] |
+| I-02 | UI transitions 150–400 ms. Entrances and reveals up to 600–800 ms. Consistent easing. **No motion that starts automatically runs longer than 5 s** without user input (WCAG 2.2.2 Pause, Stop, Hide). Nothing loops indefinitely. | [M] |
 | I-03 | Section reveal on scroll (subtle fade/translate, once per element). Content is visible if JavaScript fails. | [S] |
 | I-04 | Hover and focus feedback on cards, buttons and links. Focus feedback is never weaker than hover. | [M] |
 | I-05 | Smooth scrolling for in-page navigation, turned off under reduced motion. | [S] |
 | I-06 | Animate only `transform` and `opacity`, to avoid layout jank. | [M] |
 | I-07 | `prefers-reduced-motion: reduce` turns off reveal, smooth scroll and movement. Colour/opacity feedback stays. | [M] |
+| I-08 | A subtle, data-themed **hero background** (animated contour lines) gives the site a recognisable look. Decorative only: never behind body text at a contrast-reducing strength, costs < 2 ms per frame, pauses when off-screen. | [S] |
+| I-09 | A small set of signature motions (hero entrance, headline highlight, sliding nav indicator, scroll progress, timeline drawing) adds polish. Each is defined with its purpose in 05. | [S] |
 
 Detailed behaviour: [05 — Components & Interactions](05-components-interactions.md).
 

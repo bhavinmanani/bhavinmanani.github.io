@@ -21,7 +21,9 @@ The profile combines **building** (frontend), **verifying** (testing/QA) and **m
 
 **Personality without gimmicks:** the hero's *spec card* (a compact facts panel styled like a test-run summary) and the monospace section labels give the site its own character, and both carry real information.
 
-**Explicitly avoided:** particle backgrounds, typing-effect headlines, gradient blobs, glassmorphism, skill bars, logo soups, cursor followers, scroll-jacking, centred everything, stock imagery, device mock-ups.
+**Explicitly avoided:** particle systems, typing-effect headlines, gradient blobs, heavy glassmorphism, skill bars, logo soups, custom cursors, scroll-jacking, centred everything, stock imagery, device mock-ups.
+
+**Signature background (rev. 2, after owner review):** the hero shows faint, slowly drifting **contour lines**, the iso-lines of a density field, as in a data-visualisation contour plot. It connects the "data" side of the profile to the visual identity without fake charts or invented numbers. It drifts for 5 s after load, then only moves while the pointer moves over it (§10.1). Reference sites reviewed for inspiration (ideas only, nothing copied): yan-holtz.com (data-viz motif in the background), joshwcomeau.com (small moments of delight), brittanychiang.com (calm layout, sliding nav indicator).
 
 ## 2. Design principles
 
@@ -48,7 +50,9 @@ Semantic tokens: components use roles (`--color-text`), never raw values.
 | `--color-border-strong` | `#7D8288` | `#6B727A` | Input/control borders (≥ 3:1) |
 | `--color-accent` | `#0B6E69` | `#4FC1B7` | Primary buttons, links on hover, active nav, focus ring |
 | `--color-accent-hover` | `#08524E` | `#7AD3CB` | Hover/pressed state of accent |
-| `--color-on-accent` | `#FFFFFF` | `#0B1413` | Text on accent backgrounds |
+| `--color-on-accent` | `#FFFFFF` | `#0B1413` | Text on accent backgrounds, brand mark |
+| `--color-band` | `#F0F0EB` | `#14171A` | Alternating section band (Research, Contact) for rhythm |
+| `--color-marker` | accent at 16% | accent at 24% | Headline highlighter stroke |
 
 - Accent: a deep teal. It isn't a "default blue", it reads as technical and calm, and it doesn't clash with the green/red pass/fail colours of testing tools.
 - Computed contrast (WCAG formula), light / dark: text on bg **16.4 / 15.3**, muted text on bg **6.5 / 7.9**, muted text on surface-muted **6.0 / 6.8**, accent on bg **5.7 / 8.6**, on-accent text on accent **6.1 / 8.6**, strong border on bg **3.6 / 3.9**. All pairs meet AA (4.5:1 text, 3:1 UI). They will be re-checked in the browser in Phase 3.
@@ -80,6 +84,7 @@ Implemented with `clamp()`, so sizes adapt continuously with no jumps at breakpo
 **Text rules:**
 - Prose measure 60–72 characters (`max-width: 68ch`).
 - Headings use `text-wrap: balance`, paragraphs `text-wrap: pretty`.
+- `h1`/`h2` don't auto-hyphenate (a hyphen in a large headline reads as a mistake). Long words still wrap via `overflow-wrap`.
 - `hyphens: auto` (works through the page `lang`) plus `overflow-wrap: break-word`. Important for German compounds such as "Qualitätssicherungsprozesse" at 320 px.
 - Mono labels: sentence case, slight letter-spacing (0.02em). No all-caps paragraphs.
 
@@ -208,6 +213,12 @@ Short heading plus one sentence (what to contact about), followed by a list of l
 - **Mobile header (< 768):** name · language switch · menu button only. The theme toggle lives in the menu panel, because at 320 px the header can't hold a fourth control (07 R-1). Header controls never shrink (`flex: none`).
 - **Mobile panel:** drops down below the header, full width, links at 48 px row height, theme row, *Contact* button full width at the bottom.
 
+### 8.11a About pillars
+Three equal cards (**Analyse · Build · Test**, in that order), each with an icon, a short heading, a number (decorative) and one sentence. Accent line on top draws in on reveal. 3 columns ≥ 1024, stacked below (too cramped at tablet width). Pillars describe *how I work*. They don't repeat facts from the spec card or tools from Skills.
+
+### 8.11b Brand mark
+Small accent square with the initials in mono, before the name in the header. Between 768 and 1023 px only the mark is shown (the name stays in the accessible name), so the inline nav fits.
+
 ### 8.11 Footer
 Muted text, `--text-sm`, top border, two rows (links · meta). Stacked on mobile.
 
@@ -238,6 +249,20 @@ Muted text, `--text-sm`, top border, two rows (links · meta). Stacked on mobile
 
 Under `prefers-reduced-motion: reduce`, durations for movement drop to 0, while colour and opacity feedback stays.
 
+### 10.1 Background & signature motion (rev. 2)
+
+| Element | Look | Motion | Reduced motion |
+|---|---|---|---|
+| **Hero contour field** | 8 iso-lines in the accent colour, 12–44% opacity, 1 px, masked to fade towards the edges and bottom, behind the hero only | Drifts for **5 s** after load (tapering to a stop), afterwards moves only while the pointer moves over the hero (a soft bump follows the cursor), then settles within 2.5 s. ~30 fps, paused off-screen. | One static frame |
+| **Hero entrance** | Status → name → headline → summary → CTAs → stack, spec card rows after | Fade + 10 px rise, 600 ms, 70 ms stagger, once. Finished within ~900 ms. | Shown immediately |
+| **Headline highlight** | Translucent accent "marker" under two key phrases | Draws left→right, 800 ms, after the headline appears | Shown fully, no animation |
+| **Sliding nav indicator** | 2 px accent bar under the active link | Slides and resizes between links (250 ms) | Jumps without sliding |
+| **Scroll progress** | 2 px accent line along the header's bottom edge | Grows with page scroll (scroll-driven, user-controlled) | Same (user-driven) |
+| **Accent rules** | 32 px line after section labels, 40 px under skill-group headings, 2 px top line on pillars | Draw in on reveal (600 ms) | Shown fully |
+| **Timeline** | Accent line over the grey rule | Draws downward as the timeline scrolls through view (scroll-driven, where supported; otherwise static) | Same (user-driven) |
+| **Status dot** | Accent dot in the status line and spec card | Two soft pulses (4.8 s total), then still | No pulse |
+| **Cards** | — | Lift 3 px, accent border, image zooms to 103% on hover | No lift or zoom |
+
 ## 11. Responsive behaviour summary
 
 | Element | < 480 | 480–767 | 768–1023 | ≥ 1024 |
@@ -247,7 +272,9 @@ Under `prefers-reduced-motion: reduce`, durations for movement drop to 0, while 
 | Featured projects | 1 col, image on top | 1 col | 1 col, image beside text | 1 col wide cards, image beside text |
 | Compact projects | Stacked rows | Stacked rows | 2-col grid | 2-col grid |
 | Research | 1 col | 1 col | 2 col | 3 col when exactly 3 items (no orphan card), otherwise 2 col |
+| About pillars | Stacked | Stacked | Stacked | 3 col |
 | Skills | Stacked groups | Stacked groups | 2 × 2 | 4 col (≥ 1280), 2 × 2 below |
+| Header brand | Mark + name | Mark + name | Mark only | Mark + name |
 | Timeline | Dates above | Dates above | Dates left column | Dates left column |
 | Contact | Stacked | Stacked | Text + rows side by side | Text + rows side by side |
 

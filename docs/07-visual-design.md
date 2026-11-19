@@ -2,8 +2,8 @@
 
 | | |
 |---|---|
-| **Version** | 0.1 (draft for review) |
-| **Date** | 2026-11-18 |
+| **Version** | 0.2 (rev. 2 after owner review, for approval) |
+| **Date** | 2026-11-19 |
 | **Depends on** | [03 — UX/UI Design](03-ux-ui-design.md), [05 — Components & Interactions](05-components-interactions.md) |
 | **Prototype** | [`docs/design/prototype/index.html`](design/prototype/index.html), opens directly in a browser |
 
@@ -13,43 +13,63 @@
 
 Doc 03's rules and tokens were applied to a **static, single-file design prototype** of the English home page, so they could be judged in a real browser at real widths before implementation.
 
-- The prototype is **not production code**. It is disposable and lives in `docs/design/`. Phase 4 builds the real components from docs 03–05, reusing only the validated token values.
-- **Placeholder content.** Text with a dashed underline is a slot that will only be filled from the confirmed inventory. Labels like "‹University›" are deliberate.
-- **The only real items shown** are the portfolio project itself and the public Selenium/C# learning repository, used to test the "featured" and "learning" card variants.
-- Preview options in the URL: `?theme=dark`, `?static` (skip reveal animations), `?menu` (mobile menu opened).
+- The prototype is **not production code**. It is disposable and lives in `docs/design/`. Phase 4 builds the real components from docs 03–05, reusing only the validated token values and the background algorithm.
+- **Placeholder content.** Text with a dashed underline is a slot that will only be filled from the confirmed inventory. The headline is a draft.
+- **The only real items shown** are the portfolio project itself and the public Selenium/C# learning repository. Bachelor projects will be added by the owner later.
+- Preview options in the URL: `?theme=dark` · `?static` (skip entrance/reveal) · `?menu` (mobile menu open) · `?still` (freeze background).
 
-## 2. Desktop design (≥ 1024 px)
+## 2. Revision history
 
-![Desktop, light](design/screenshots/desktop-1440-full.png)
+| Rev. | Date | Change |
+|---|---|---|
+| 1 | 2026-11-18 | First prototype: layout, tokens, responsive behaviour |
+| 2 | 2026-11-19 | Owner review: (a) more visual appeal, with a background and a few tasteful animations, classic rather than flashy; (b) the profile read as too frontend-focused, so data analytics was raised to equal weight; (c) location generalised for international remote applications; (d) About and the profile card repeated content, so each fact now has one home. |
+
+### 2.1 What changed in rev. 2
+
+| Feedback | Change |
+|---|---|
+| "No attractive animations and no background" | **Hero contour field**: faint, drifting contour lines in the accent colour, like a density/contour plot, reacting gently to the cursor. Plus a small set of signature motions: hero entrance, highlighter strokes on the headline, sliding nav indicator, scroll progress line, timeline that draws while scrolling, accent rules that draw in, livelier card hovers, menu icon morph. Full spec in 03 §10.1 and 05 I-16 to I-23. |
+| Should stay "aesthetic and classic", not many catchy effects | One decorative element (the background), everything else is small and functional. Background motion stops after 5 s (WCAG 2.2.2) and costs 0.6–1.4 ms per frame. No particles, typing effects, parallax or custom cursors. |
+| "Looks more frontend-focused than data analytics" | New headline draft covering both sides. Spec card: *Roles: Data analytics · Frontend · QA*. Core stack starts with data tools. Data project listed first. Data & Analytics is the first skills group. About pillars in the order **Analyse · Build · Test**. About heading "Where data and the web meet". |
+| Location for international remote jobs | Spec card: *Germany · open to remote roles worldwide*. No city. |
+| About and profile repeat each other | The About "quick facts" list was removed. About now holds the story (why, what interests me) and the three pillars. All logistics live only in the spec card (06 §1.1). The hero status line shows only availability. |
+| Visual rhythm | Research and Contact sit on a subtly different band colour. Small brand mark (initials) in the header. |
+
+**References reviewed** (ideas only, nothing copied): yan-holtz.com, a data-viz motif as background and a numbered list style · joshwcomeau.com, small moments of delight · brittanychiang.com, calm layout and a nav indicator that responds to scrolling · portfolio-ideas.vercel.app, a broad survey.
+
+## 3. Desktop design (≥ 1024 px)
+
+| Light | Dark |
+|---|---|
+| ![Desktop hero, light](design/screenshots/desktop-1440-hero.png) | ![Desktop hero, dark](design/screenshots/desktop-1440-hero-dark.png) |
+
+Full page: [light](design/screenshots/desktop-1440-full.png) · [dark](design/screenshots/desktop-1440-full-dark.png)
 
 | Area | Decision |
 |---|---|
-| **Large-screen layout** | Content container capped at 1200 px and centred. On 1440/1920 screens only the outer margins grow, so line lengths stay readable. |
-| **Navigation** | 64 px sticky header: name · 5 section links · `EN \| DE` · theme toggle · *Contact* (primary button). Active section underlined in accent. Bottom border appears after scrolling. |
-| **Hero** | 7/5 split. Left: status line → name → h1 → summary → 3 CTAs → core stack. Right: spec card. Faint 24 px grid behind, fading downward. Everything important is above the fold at 1440 × 900 and 1280 × 800. |
-| **Section spacing** | 128 px vertical padding with a 1 px rule between sections. Mono label + h2 + optional intro. 48 px from heading to content. |
-| **Project grid** | Featured projects are full-width cards with the screenshot (16:10) beside the text. The whole card is clickable, and repo/demo links stay separately clickable. "Other projects" is a two-column compact list. |
-| **Research** | Three columns when there are three items (no orphan card), two columns otherwise. Accent rule on the left edge separates research from projects. |
-| **Skills** | Four columns at ≥ 1280 px, each a list of *skill → where it was used*. 2 × 2 between 768 and 1279. |
-| **Content hierarchy** | Scan path: status line → h1 → spec card → section labels → card titles. Muted colour is used only for secondary text, never for anything a recruiter must see. |
+| **Large-screen layout** | Content capped at 1200 px and centred. On 1440/1920 screens only the margins grow. The contour field spans the full hero width. |
+| **Navigation** | 64 px sticky header: brand mark + name · 5 section links with a sliding active indicator · `EN \| DE` · theme toggle · *Contact*. Border and a scroll-progress line appear after scrolling. |
+| **Hero** | 7/5 split. Left: availability → name → two-part headline with highlighter strokes → summary → 3 CTAs → core stack. Right: spec card (slightly translucent over the contour lines). |
+| **Section spacing** | 128 px vertical padding. Mono label with a drawn accent line, h2, optional intro. Research and Contact on a band colour. |
+| **Project grid** | Full-width featured cards (screenshot beside text), lifting with an accent border and image zoom on hover. "Other projects" as a two-column compact list. |
+| **About** | Story paragraphs, then three pillar cards (Analyse · Build · Test). |
+| **Research** | Three columns for three items. Cards lift on hover. |
+| **Skills** | Four columns at ≥ 1280 px, data first, each group with an accent underline that draws in. |
+| **Content hierarchy** | Scan path: availability → headline (highlighted phrases) → spec card → section labels → card titles. |
 
-**Dark theme** (same layout, `?theme=dark`):
-
-![Desktop, dark](design/screenshots/desktop-1440-full-dark.png)
-
-## 3. Tablet design (768–1023 px)
+## 4. Tablet design (768–1023 px)
 
 ![Tablet 768](design/screenshots/tablet-768-full.png)
 
 | Area | Change from desktop |
 |---|---|
-| **Layout** | Hero becomes a single column. The spec card moves under the CTAs at full width, and its rows switch to a two-column term/value layout. |
-| **Navigation** | Still the inline desktop nav (from 768 px), with tighter link padding and 14 px link text, so it fits next to the language switch, theme toggle and *Contact*. Verified to fit at 768 px with the German labels' length in mind (see §6). |
-| **Grids** | Featured cards keep the image beside the text (container query at 640 px card width). Research and the compact project list use 2 columns. Skills are 2 × 2. |
-| **Typography** | Fluid scale: h1 ≈ 44 px, h2 ≈ 32 px, body 16–17 px. No breakpoint jumps. |
-| **Timeline** | Dates in a left column, rule and nodes between date and content. |
+| **Layout** | Hero single column. Spec card full width under the CTAs. |
+| **Navigation** | Inline nav with tighter links. **Brand shows the mark only** (name kept for screen readers), so the header fits at 768 px. |
+| **Grids** | Featured cards keep image beside text (container query). Research, compact projects and skills in 2 columns. **Pillars stacked** (three columns were too cramped at this width). |
+| **Typography** | Fluid scale, no breakpoint jumps. |
 
-## 4. Mobile design (< 768 px)
+## 5. Mobile design (< 768 px)
 
 | First screen, 320 × 568 (incl. prototype banner) | Menu open, 375 px |
 |---|---|
@@ -59,43 +79,58 @@ Full page at 375 px: [mobile-375-full.png](design/screenshots/mobile-375-full.pn
 
 | Area | Decision |
 |---|---|
-| **Navigation** | Header holds only **name · `EN \| DE` · menu button**. The language switch stays visible (one tap, the most important control for a recruiter). The theme toggle moves into the menu panel. The panel drops down under the header: 48 px rows, theme row, full-width *Contact*. |
-| **Typography** | h1 34–35 px, body 16 px (never smaller). The hero summary drops from `--text-lg` to `--text-base` below 480 px. Mono labels 14 px. German hyphenation active. |
-| **Cards** | Featured card: screenshot on top, text below, 24 px padding. Compact projects: stacked rows with dividers. Research cards stacked. |
-| **Buttons** | Hero CTAs stacked at full width below 480 px. All buttons ≥ 44 px high. Contact rows ≥ 64 px high. |
-| **Spacing** | 16 px side gutter at 320, growing fluidly. Section padding 64 px. Hero top padding reduced to 24 px. |
-| **Content stacking** | Hero order: status → name → headline → summary → CTAs → core stack → spec card. About: prose, then facts. Timeline: date above each entry. Contact: text + CTAs, then contact rows. |
-| **Touch** | Hover effects only on hover-capable devices (no "sticky" hover on touch). Tap targets ≥ 44 × 44 px. No gesture-only interactions. |
-| **First screen** | At 320 × 568, status, name, headline, summary and *View projects* are all visible without scrolling (button bottom at 488 px without the prototype banner). |
+| **Navigation** | Header: brand · `EN \| DE` · menu button (bars morph into ✕). Theme toggle inside the panel. Panel items fade in one after another (35 ms stagger). |
+| **Background** | Contour field also on mobile. It drifts for 5 s on load only (no pointer reaction on touch). |
+| **Typography** | h1 34–35 px, body 16 px, mono labels 14 px. No auto-hyphenation in headings. |
+| **Cards & buttons** | Stacked. Full-width hero CTAs below 480 px. All targets ≥ 44 px. |
+| **First screen** | At 320 × 568: availability, name, headline, summary and *View projects* visible without scrolling. |
 
-## 5. Refinements found during review
-
-Testing the prototype exposed issues that doc 03 alone didn't show. Doc 03 has been updated to match.
+## 6. Review findings and fixes
 
 | # | Found | Fix |
 |---|---|---|
-| R-1 | At 320 px the header (name + language switch + theme + menu) was wider than the screen, which pushed the menu button off-screen and caused horizontal scrolling. | The theme toggle lives in the mobile menu below 768 px (as doc 02 §6.2 already specified). Header controls are `flex: none`, so they can't be squeezed. |
-| R-2 | At 320 × 568 the first CTA fell below the first screen. | Smaller hero top padding, status and CTA spacing below 480 px, and the hero summary at base size. |
-| R-3 | Three research cards in a two-column grid left a lone card on the last row at desktop width. | Three columns at ≥ 1024 px when there are three items. |
-| R-4 | Large empty gap between the hero and About on desktop. | Hero bottom padding reduced (max 88 px). |
-| R-5 | Icon buttons visually shrank in tight flex rows. | `flex: none` on icon buttons and the language switch. |
+| R-1 | (rev. 1) Header too wide at 320 px; menu button off-screen | Theme toggle in the mobile menu; header controls `flex: none` |
+| R-2 | (rev. 1) First CTA below the 320 × 568 first screen | Tighter mobile hero spacing; base-size summary |
+| R-3 | (rev. 1) Lone research card on its own row | 3 columns at ≥ 1024 px for 3 items |
+| R-4 | (rev. 1) Large gap below the desktop hero | Hero bottom padding reduced |
+| R-5 | (rev. 1) Icon buttons shrinking in flex rows | `flex: none` |
+| R-6 | (rev. 2) New brand mark made the header 67 px too wide at 768 px | Mark-only brand between 768 and 1023 px |
+| R-7 | (rev. 2) Headline auto-hyphenated ("an-swers") | No auto-hyphenation in `h1`/`h2` |
+| R-8 | (rev. 2) Highlighter strokes missing under reduced motion | Shown fully, without animation, under reduced motion |
+| R-9 | (rev. 2) Contour lines cut off hard at the hero's bottom edge | Second mask layer fades them out towards the bottom |
+| R-10 | (rev. 2) Background animation ran indefinitely: violates WCAG 2.2.2 | Auto-drift limited to 5 s, then pointer-driven only, stop guaranteed 2.5 s after the last pointer event. Status-dot pulse cut to 4.8 s. |
+| R-11 | (rev. 2) Pillars cramped in 3 columns at 768 px | Stacked below 1024 px |
+| R-12 | (rev. 2) A `<span>` was placed directly inside a `<ul>`/`<ol>` (invalid HTML) | Nav indicator and timeline progress line moved outside the lists |
 
-## 6. Viewport test results
+## 7. Test results (rev. 2)
 
-Checked in the browser by comparing `scrollWidth` with `clientWidth` (any difference means horizontal scrolling), plus a check that no element sticks out past the right edge.
+**Horizontal overflow.** `scrollWidth` compared with `clientWidth`, plus a check for elements sticking out past the right edge:
 
-| Width | 320 | 375 | 390 | 430 | 768 | 1024 | 1280 | 1440 | 1920 |
-|---|---|---|---|---|---|---|---|---|---|
-| Horizontal overflow | none | none | none | none | none | none | none | none | none |
-| Layout | mobile | mobile | mobile | mobile | tablet | desktop | desktop | desktop | desktop (centred 1200 px) |
+| Width | 320 | 375 | 390 | 430 | 768 | 1023 | 1024 | 1280 | 1440 | 1920 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Overflow | none | none | none | none | none | none | none | none | none | none |
 
-**Still to verify in Phase 4/QA** (the prototype can't cover these yet): German labels in the real nav at 768 px, real content lengths, 200% zoom, landscape phones, Safari/WebKit, reduced motion, keyboard and screen-reader passes. These go into the test plan (`docs/08-test-plan.md`).
+**Motion & performance:**
 
-## 7. Open visual decisions (owner)
+| Check | Result |
+|---|---|
+| Background cost per frame (sample + draw) | 0.63 ms at 1280 px, 1.39 ms at 1920 px (budget < 2 ms) |
+| Background auto-stop | Running at 0.5 s, stopped by 6.5 s after load |
+| Pointer restart / stop | Restarts on pointer move, stopped again 3.7 s later |
+| Reduced motion (Chrome `--force-prefers-reduced-motion`, no `?static`) | All content visible, highlighter shown, background static. See [reduced-motion-hero.png](design/screenshots/reduced-motion-hero.png) |
+| Console errors | None |
+
+**New colour pairs** (WCAG formula): text on band 15.4 / 14.7, muted on band 6.1 / 7.6, accent on band 5.3 / 8.3, text on highlighter 13.0 / 9.7, brand mark 6.1 / 8.6 (light / dark). All pass AA.
+
+**Still to verify in Phase 4/QA:** German labels in the 768 px nav, real content lengths, 200% zoom, landscape phones, Safari/WebKit (scroll-driven animations degrade to static there if unsupported), Firefox (no scroll-driven animations, so static fallbacks), keyboard and screen-reader passes, real-device frame rate of the background. These go into `docs/08-test-plan.md`.
+
+## 8. Open visual decisions (owner)
 
 | # | Question | Default if not decided |
 |---|---|---|
-| V-1 | Profile photo (inventory A6)? If yes, it sits at the top of the spec card (desktop) or beside the name (mobile). | No photo |
-| V-2 | Featured projects without a screenshot (e.g. a research-like data project)? | Text-only card variant (no image box). Never a fake image. |
-| V-3 | Accent colour: teal `#0B6E69` / `#4FC1B7` | Keep |
-| V-4 | Typeface: IBM Plex Sans + Mono | Keep |
+| V-1 | Profile photo (inventory A6)? | No photo |
+| V-2 | Featured projects without a screenshot | Text-only card variant, never a fake image |
+| V-3 | Accent colour teal `#0B6E69` / `#4FC1B7` | Keep |
+| V-4 | Typeface IBM Plex Sans + Mono | Keep |
+| V-5 | Headline draft "Web interfaces that work. Data that answers questions." | Keep as draft until the content phase |
+| V-6 | Contour background intensity (currently subtle) | Keep |
