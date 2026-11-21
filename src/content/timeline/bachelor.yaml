@@ -1,0 +1,6 @@
+# Placeholder: bachelor's degree (confirmed to exist; details pending, docs/00 inventory B3).
+type: education
+title: { en: "TODO: Bachelor's degree <subject>", de: 'TODO: Bachelor <Fach>' }
+org: 'TODO: Institution'
+start: 'TODO: YYYY'
+end: 'TODO: YYYY'

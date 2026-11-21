@@ -1,0 +1,17 @@
+# Placeholder (docs/00 inventory C). Set public: true only after confirming it may be published.
+order: 3
+public: true
+context: { en: 'AI / software engineering seminar', de: 'Seminar KI / Software Engineering' }
+period: { en: 'TODO: period', de: 'TODO: Zeitraum' }
+title:
+  {
+    en: 'TODO: AI / software engineering seminar title',
+    de: 'TODO: Titel (Seminar KI / Software Engineering)',
+  }
+question:
+  en: 'TODO: The research question or goal in plain language, one or two sentences.'
+  de: 'TODO: Die Forschungsfrage oder das Ziel in einfacher Sprache, ein bis zwei Sätze.'
+outcome: { en: 'TODO: paper / prototype / findings', de: 'TODO: Arbeit / Prototyp / Ergebnisse' }
+details:
+  en: ['TODO: My role, methods and tools (up to 150 words).']
+  de: ['TODO: Meine Rolle, Methoden und Werkzeuge (bis 150 Wörter).']
