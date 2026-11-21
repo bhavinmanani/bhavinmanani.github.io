@@ -176,8 +176,8 @@ Blog, CMS or admin panel, user accounts, comments, analytics dashboards, a live 
 
 | ID | Requirement | Priority |
 |---|---|---|
-| F-80 | Light theme, meeting contrast requirements. | [M] |
-| F-81 | Dark theme that follows the OS setting, plus a manual toggle that is remembered. No flash of the wrong theme on load. | [S] |
+| F-80 | **Dark theme is the default** for every visitor, regardless of OS setting (owner decision, 2026-11-21). It also applies without JavaScript. Meets contrast requirements. | [M] |
+| F-81 | Light theme available through a toggle. The choice is remembered and applied before first paint (no flash). Meets contrast requirements. | [M] |
 
 ---
 

@@ -39,38 +39,37 @@ The profile combines **building** (frontend), **verifying** (testing/QA) and **m
 
 Semantic tokens: components use roles (`--color-text`), never raw values.
 
-> **Rev. 4 (2026-11-21):** three alternative palettes are under review (07 §2.3). The tokens below (palette A) stay the default until the owner chooses. The chosen palette's tokens will replace this table.
+**Final palette: Midnight Cobalt** (owner decision, 2026-11-21, from the four options in 07 §2.3). Based on the reel combination *Midnight Black + Electric Cobalt Blue + Acid Lime*. **Dark is the default theme.** Light is opt-in through the toggle.
 
-**Palette (rev. 3, 2026-11-19): Warm Ivory + Deep Teal + Coral.** Chosen from the colour combinations the owner shared (two "one accent colour" design reels plus the owner's screenshots, eight combinations in total, listed in 07 §2.2). Ivory + teal + coral is the closest match to the already-validated teal palette. Coral adds the "one unexpected colour" that gives the design warmth and character, while black/lime or pink/orange would feel loud for a data/QA profile.
-
-| Token | Light | Dark | Use |
+| Token | Dark (default) | Light (opt-in) | Use |
 |---|---|---|---|
-| `--color-bg` | `#F8F5EE` (warm ivory) | `#0E1413` | Page background |
-| `--color-surface` | `#FFFFFF` | `#151D1C` | Cards, panels |
-| `--color-surface-muted` | `#F0ECE3` | `#1C2625` | Tags, code, image placeholders |
-| `--color-band` | `#F2EEE5` | `#111A19` | Alternating section band (Research) |
-| `--color-text` | `#17191C` | `#E8EAE6` | Body and headings |
-| `--color-text-muted` | `#545A5D` | `#A3ABA8` | Metadata, secondary text |
-| `--color-border` | `#E2DDD2` | `#26302F` | Decorative dividers, card borders |
-| `--color-border-strong` | `#7D8288` | `#6B7572` | Input/control borders (≥ 3:1) |
-| `--color-accent` | `#0B6E69` (deep teal) | `#4FC1B7` | Primary buttons, links on hover, active nav, focus ring, "web/testing" tint |
-| `--color-accent-hover` | `#08524E` | `#7AD3CB` | Hover/pressed state of accent |
-| `--color-on-accent` | `#FFFFFF` | `#0B1413` | Text on accent backgrounds, brand mark |
-| `--color-pop` | `#F26B4A` (coral) | `#FF8C6E` | **Decoration only** in light mode: highlighter, gradient ends, glows, data tint, primary button on the inverse section |
-| `--color-pop-text` | `#B4421E` | `#FF9B80` | Coral used as text (section numbers, data icon) |
-| `--color-on-pop` | `#17191C` | `#0E1413` | Text on coral buttons |
-| `--color-inverse` | `#0E4B45` | `#123B36` | Deep-teal Contact section background |
-| `--color-inverse-text` / `-muted` | `#F8F5EE` / `#B5D0CA` | `#EEF3F0` / `#A9C9C3` | Text on the inverse section |
-| `--color-marker` | coral at 24% (highlighter) | solid coral, thin underline | Headline emphasis (dark mode uses a thin solid stroke, because translucent coral turns brown on dark) |
-| `--grad-accent` | teal → coral | teal → coral | Nav indicator, scroll progress, section-label rule, pillar top line, timeline progress |
-| `--glow-a` / `--glow-b` | teal 14% / coral 13% | teal 12% / coral 10% | Soft radial colour glows behind the hero and in the Contact section |
+| `--color-bg` | `#05070D` (midnight) | `#F5F6FA` | Page background |
+| `--color-surface` | `#0D111B` | `#FFFFFF` | Cards, panels |
+| `--color-surface-muted` | `#151A27` | `#E9ECF5` | Tags, code, image placeholders |
+| `--color-band` | `#090C14` | `#EDF0F7` | Alternating section band (Research) |
+| `--color-text` | `#E8EBF4` | `#0B0D14` | Body and headings |
+| `--color-text-muted` | `#A2A9BC` | `#4F5566` | Metadata, secondary text |
+| `--color-border` | `#1E2433` | `#DADEEA` | Decorative dividers, card borders |
+| `--color-border-strong` | `#687089` | `#767D90` | Input/control borders (≥ 3:1) |
+| `--color-accent` | `#6F9BF2` (light cobalt) | `#1558C9` (electric cobalt) | Primary buttons, links on hover, active nav, focus ring, "web/testing" tint |
+| `--color-accent-hover` | `#94B5F6` | `#0F43A0` | Hover/pressed state of accent |
+| `--color-on-accent` | `#05070D` | `#FFFFFF` | Text on accent buttons, brand mark |
+| `--color-pop` | `#D4FF24` (acid lime) | `#D4FF24` | Highlighter, contact button, gradient end, "data" tint |
+| `--color-pop-line` | `#D4FF24` | `#8DB800` (olive-lime) | Lines and gradients (bright lime is invisible on white: 1.07:1) |
+| `--color-pop-text` | `#D4FF24` | `#4E6B00` | Lime used as text (section numbers, data icon) |
+| `--color-on-pop` | `#05070D` | `#0B0D14` | Text on lime buttons |
+| `--color-inverse` | `#0A1A3F` (deep navy) | `#030407` (midnight black) | Contact section background |
+| `--color-inverse-text` / `-muted` | `#EEF1F8` / `#A9B6D6` | `#F5F6FA` / `#A7AEC2` | Text on the inverse section |
+| `--color-marker` | solid lime, thin underline | lime at 75%, highlighter | Headline emphasis |
+| `--grad-accent` | cobalt → lime | cobalt → olive-lime | Nav indicator, scroll progress, section-label rule, pillar top line, timeline progress |
+| `--glow-a` / `--glow-b` | cobalt 22% / lime 7% | cobalt 13% / lime 16% | Soft radial glows behind the hero and in Contact |
 
 **Colour roles**
-- **Teal** carries actions and structure (buttons, focus, links, active states). It isn't a "default blue", it reads as technical and calm, and it doesn't clash with the green/red pass/fail colours of testing tools.
-- **Coral** is the accent people remember: it appears in small doses (highlights, gradient ends, glows, section numbers) and marks **data** content (data tags, the "Analyse" pillar icon, the Data & Analytics skill underline). Teal marks web/testing content. Category tags always carry text, so colour is never the only signal.
-- **Inverse section:** Contact sits on deep teal with ivory text and a coral primary button, a strong, warm close to the page.
+- **Cobalt** carries actions and structure (buttons, focus, links, active states) and marks web/testing content.
+- **Acid lime** is the memorable accent, in small doses: headline underline, section numbers, gradient ends, the Contact button. It marks **data** content (data tags, "Analyse" icon, Data & Analytics underline). Category tags always carry text, so colour is never the only signal.
+- **Inverse section:** Contact sits on deep navy (dark) or midnight black (light) with a lime primary button.
 
-**Computed contrast** (WCAG formula, light / dark): text on bg **16.2 / 15.4**, muted on bg **6.4 / 7.9**, muted on surface-muted **5.9 / 6.6**, muted on band **6.1 / 7.6**, accent on bg **5.6 / 8.6**, accent on band **5.3 / 8.1**, on-accent on accent **6.1 / 8.6**, strong border on bg **3.6 / 3.9**, coral text on bg **5.2 / 9.1**, inverse text on inverse **9.1 / 11.0**, inverse muted on inverse **6.1 / 6.9**, text on coral button **5.9 / 8.2**, coral button edge on inverse **3.3 / 5.4**. All text pairs ≥ 4.5:1 and UI pairs ≥ 3:1. Light coral on ivory (2.8:1) is used only for decoration, never for text or meaningful UI.
+**Computed contrast** (WCAG formula, dark / light): text on bg **16.9 / 18.0**, muted on bg **8.6 / 6.9**, muted on surface-muted **7.4 / 6.3**, muted on band **8.3 / 6.5**, accent on bg **7.3 / 5.9**, accent on surface **6.9 / 6.4**, on-accent on accent **7.3 / 6.4**, strong border on bg **4.1 / 3.8**, lime/olive text on bg **17.4 / 5.7**, inverse text on inverse **15.1 / 19.0**, inverse muted on inverse **8.4 / 9.3**, text on lime button **17.4 / 16.8**, lime button edge on inverse **14.7 / 17.7**. All text pairs ≥ 4.5:1, UI pairs ≥ 3:1. Bright lime on the light background is used only under dark text (highlighter) or as a filled button, never as text or thin lines.
 
 - Colour is never the only signal. Links are underlined, the active nav item has an indicator bar, and states have text or icon cues.
 
@@ -220,7 +219,7 @@ Four groups. Each group is a heading plus a list of **skill → context** rows (
 - Entry type (work / education / course) shown as a small mono label.
 
 ### 8.9 Contact
-**Inverse section** (deep teal, ivory text, soft coral/teal glows, coral primary button). Short heading plus one sentence (what to contact about), followed by a list of large contact rows (icon · label · value · action). Each row is at least 56 px high. The email row has a *Copy* button [N].
+**Inverse section** (deep navy in dark / midnight black in light, soft cobalt/lime glows, lime primary button). Short heading plus one sentence (what to contact about), followed by a list of large contact rows (icon · label · value · action). Each row is at least 56 px high. The email row has a *Copy* button [N].
 
 ### 8.10 Navigation
 - **Header:** 64 px high, `--color-bg` with a 1 px bottom border that appears once the page scrolls. Slightly translucent with backdrop blur, falling back to solid where unsupported.
@@ -269,7 +268,7 @@ Under `prefers-reduced-motion: reduce`, durations for movement drop to 0, while 
 
 | Element | Look | Motion | Reduced motion |
 |---|---|---|---|
-| **Hero contour field** | 8 iso-lines shading from teal to coral (diagonal gradient), over soft teal/coral radial glows, 12–44% opacity, 1 px, masked to fade towards the edges and bottom, behind the hero only | Drifts for **5 s** after load (tapering to a stop), afterwards moves only while the pointer moves over the hero (a soft bump follows the cursor), then settles within 2.5 s. ~30 fps, paused off-screen. | One static frame |
+| **Hero contour field** | 8 iso-lines shading from cobalt to lime (diagonal gradient), over soft cobalt/lime radial glows, 12–44% opacity, 1 px, masked to fade towards the edges and bottom, behind the hero only | Drifts for **5 s** after load (tapering to a stop), afterwards moves only while the pointer moves over the hero (a soft bump follows the cursor), then settles within 2.5 s. ~30 fps, paused off-screen. | One static frame |
 | **Hero entrance** | Status → name → headline → summary → CTAs → stack, spec card rows after | Fade + 10 px rise, 600 ms, 70 ms stagger, once. Finished within ~900 ms. | Shown immediately |
 | **Headline highlight** | Translucent accent "marker" under two key phrases | Draws left→right, 800 ms, after the headline appears | Shown fully, no animation |
 | **Sliding nav indicator** | 2 px accent bar under the active link | Slides and resizes between links (250 ms) | Jumps without sliding |

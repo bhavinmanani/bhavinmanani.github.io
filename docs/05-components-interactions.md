@@ -66,8 +66,8 @@ Component names match the files planned in 04 §5. Visual rules live in 03. This
 - Target URL comes from `alternatePath()` (04 §4.1): the home page maps to the other home page, and a detail page maps to the same project in the other language.
 
 #### `ThemeToggle` [S]
-- `<button type="button" aria-pressed="true|false">` with a visible icon (sun/moon) and an accessible label *Dark theme* / *Dunkles Design*.
-- Hidden without JS, since it can't work. The OS preference still applies via CSS.
+- `<button type="button" aria-pressed="true|false">` (pressed = dark) with an accessible label *Dark theme* / *Dunkles Design*. The icon shows the theme you'd switch **to**: a sun in dark mode, a moon in light mode.
+- Hidden without JS, since it can't work. The page then stays in the default dark theme.
 
 #### `MobileMenu`
 - `<button aria-expanded aria-controls="mobile-nav">` labelled *Menu* / *Menü* (icon + visually hidden text) → `<div id="mobile-nav" hidden>` containing the nav list, theme toggle and *Contact* button.
@@ -110,7 +110,7 @@ Component names match the files planned in 04 §5. Visual rules live in 03. This
 | `Research` | `research` (public only) | `h2` | Rendered only if ≥ 1 public item. |
 | `Skills` | `skills` | `h2` | 4 × `SkillGroup`. |
 | `Timeline` | `timeline` | `h2` | Section `id="experience"` either way. Title switches to "Education" if there are no work entries (01 F-51). |
-| `Contact` | `profile` | `h2` | Inverse (deep teal) section. One sentence + `<ul>` of `ContactRow`s + CV button(s). The section overrides the colour tokens locally (text, muted, border, accent → inverse values), so the same components work on it unchanged. |
+| `Contact` | `profile` | `h2` | Inverse section (deep navy / midnight black). One sentence + `<ul>` of `ContactRow`s + CV button(s). The section overrides the colour tokens locally (text, muted, border, accent → inverse values), so the same components work on it unchanged. |
 
 ---
 
@@ -127,7 +127,7 @@ Every interaction lists its **purpose**. Interactions without one were left out 
 | **I-03** | Active section in nav | Shows the user where they are on a long page | IntersectionObserver over sections (`rootMargin: -40% 0px -55% 0px`). The visible section's link gets `aria-current="location"` + an accent bar that slides in (150 ms). Also sets the language switch's hash (I-05). | No slide, bar just appears | No highlight |
 | **I-04** | Mobile menu | Gives access to navigation on small screens | **Open:** toggle `hidden`, set `aria-expanded="true"`, panel fades in and moves 8 px down (250 ms), focus stays on the button. **Close** on: button, Esc (focus returns to button), link selection, click outside, viewport ≥ 768 px. Panel max-height `100dvh − header`, scrolls internally on short landscape screens. | Fade only | Menu button hidden. Nav links render as a wrapped row under the header. |
 | **I-05** | Language switch | Lets each visitor read in their own language without losing their place | Link to the equivalent page. On the home page, JS keeps the link's hash in sync with the active section, so `/en/#skills` → `/de/#skills`. | — | Goes to the other language's page top |
-| **I-06** | Theme toggle [S] | Respects reading preferences and environment | Initial theme: saved choice, otherwise OS preference (applied in `<head>` before paint, so no flash). Clicking flips `data-theme` on `<html>`, updates `aria-pressed` and saves to `localStorage` (try/catch). OS changes are followed while no choice is saved. Colour transitions (150 ms) only start after first paint. | No colour transition | Toggle hidden. OS preference still applies via CSS |
+| **I-06** | Theme toggle [S] | Respects reading preferences and environment | Initial theme: saved choice, otherwise **dark** (default for everyone, F-80), applied in `<head>` before paint, so no flash. The OS setting is deliberately not used. Clicking flips `data-theme` on `<html>`, swaps the icon, updates `aria-pressed` and saves to `localStorage` (try/catch, so it also works where storage is blocked, just without remembering). Colour transitions (150 ms) only start after first paint. | No colour transition | Toggle hidden. Page stays dark (the dark tokens are the CSS default) |
 | **I-07** | Section reveal [S] | Shows structure as the user scrolls, so each group reads as one unit | Elements with `data-reveal` start at `opacity: 0; translateY(12px)` **only when `html.js` is present**. IntersectionObserver (threshold 0.15) adds `is-visible` once: 400 ms ease-out. Groups stagger 60 ms per child, max 4 children (no long waits). **Never applied to the hero.** | Shown immediately, no movement | Content always visible |
 | **I-08** | Card hover / focus | Signals the card is clickable and what will open | `@media (hover: hover)`: card lifts 2 px, border goes accent, shadow appears, arrow moves 2 px (150 ms). `:focus-within` on the card shows the same border + the link's focus ring. | Colour/border change only, no lift | Same (CSS only) |
 | **I-09** | Button micro-interactions | Confirms the press | `:active` scale 0.98 (100 ms). Arrow icons move 2 px on hover. | No scale or move | Same (CSS only) |
