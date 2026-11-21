@@ -1,0 +1,120 @@
+---
+/** Site footer (docs/02 §6.3, docs/03 §8.11). */
+import Icon from '../ui/Icon.astro';
+import LanguageSwitch from './LanguageSwitch.astro';
+import { useTranslations, type Lang } from '../../i18n/utils';
+import { getProfile, isPlaceholder } from '../../lib/content';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const profile = await getProfile();
+const { github, linkedin, email, source } = profile.links;
+const year = new Date().getFullYear();
+const updated = new Date().toISOString().slice(0, 10);
+const newTab = t('link.newTab');
+---
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="row">
+      <span>
+        © {year} {profile.name}
+      </span>
+      <ul class="social" role="list" aria-label={t('footer.social')}>
+        <li>
+          <a
+            href={github}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`GitHub ${newTab}`}
+          >
+            <Icon name="github" />
+          </a>
+        </li>
+        {!isPlaceholder(linkedin) && (
+          <li>
+            <a
+              href={linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`LinkedIn ${newTab}`}
+            >
+              <Icon name="linkedin" />
+            </a>
+          </li>
+        )}
+        {!isPlaceholder(email) && (
+          <li>
+            <a href={`mailto:${email}`} aria-label="Email">
+              <Icon name="mail" />
+            </a>
+          </li>
+        )}
+      </ul>
+    </div>
+    <div class="row row--meta">
+      <span>
+        {t('footer.builtWith')} ·{' '}
+        <a href={source} target="_blank" rel="noopener noreferrer">
+          {t('footer.source')}
+          <span class="visually-hidden"> {newTab}</span>
+        </a>
+      </span>
+      <LanguageSwitch lang={lang} />
+      <span class="mono">
+        {t('footer.updated')} <time datetime={updated}>{updated}</time>
+      </span>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    padding-block: var(--space-7);
+    border-top: 1px solid var(--color-border);
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+  }
+
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+  }
+
+  .row--meta {
+    margin-top: var(--space-4);
+    padding-top: var(--space-4);
+    border-top: 1px dashed var(--color-border);
+  }
+
+  .social {
+    display: flex;
+    gap: var(--space-1);
+    list-style: none;
+    padding: 0;
+  }
+
+  .social a {
+    display: inline-grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius-sm);
+    color: var(--color-text);
+    transition:
+      background-color var(--dur-fast),
+      color var(--dur-fast);
+  }
+
+  .social a:hover {
+    background: var(--color-surface-muted);
+    color: var(--color-accent);
+  }
+</style>

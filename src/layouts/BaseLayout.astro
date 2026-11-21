@@ -1,0 +1,93 @@
+---
+/**
+ * HTML shell for every page (docs/05 A.2): the only place that writes <head>.
+ * Meta, canonical, hreflang alternates (en, de, x-default), Open Graph, self-hosted fonts,
+ * and an inline script that applies the theme before first paint (dark by default, F-80).
+ */
+import { Font } from 'astro:assets';
+import '../styles/base.css';
+import SkipLink from '../components/layout/SkipLink.astro';
+import SiteHeader from '../components/layout/SiteHeader.astro';
+import SiteFooter from '../components/layout/SiteFooter.astro';
+import { alternatePath, langs, useTranslations, type Lang } from '../i18n/utils';
+
+interface Props {
+  lang: Lang;
+  title: string;
+  description?: string;
+  isHome?: boolean;
+  noindex?: boolean;
+}
+
+const { lang, title, description, isHome = false, noindex = false } = Astro.props;
+const t = useTranslations(lang);
+const metaDescription = description ?? t('meta.description');
+const site = Astro.site ?? new URL(Astro.url.origin);
+const canonical = new URL(Astro.url.pathname, site).href;
+const alternates = langs.map((code) => ({
+  code,
+  href: new URL(alternatePath(Astro.url, code), site).href,
+}));
+const xDefault = alternates.find((alt) => alt.code === 'en')?.href ?? canonical;
+---
+
+<!doctype html>
+<html lang={lang} data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline>
+      // Before first paint: mark JS as available and apply the saved theme (default: dark).
+      (function () {
+        var root = document.documentElement;
+        root.classList.add('js');
+        var saved = null;
+        try {
+          saved = localStorage.getItem('theme');
+        } catch (e) {}
+        root.dataset.theme = saved === 'light' ? 'light' : 'dark';
+      })();
+    </script>
+    <title>{title}</title>
+    <meta name="description" content={metaDescription} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="canonical" href={canonical} />
+    {alternates.map((alt) => (
+      <link rel="alternate" hreflang={alt.code} href={alt.href} />
+    ))}
+    <link rel="alternate" hreflang="x-default" href={xDefault} />
+    <meta name="theme-color" content="#05070d" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={metaDescription} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content={t('meta.siteName')} />
+    <meta property="og:locale" content={lang === 'de' ? 'de_DE' : 'en_GB'} />
+    <meta property="og:locale:alternate" content={lang === 'de' ? 'en_GB' : 'de_DE'} />
+
+    <Font cssVariable="--font-sans" preload />
+    <Font cssVariable="--font-mono" />
+  </head>
+  <body>
+    <SkipLink lang={lang} />
+    <SiteHeader lang={lang} isHome={isHome} />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <SiteFooter lang={lang} />
+  </body>
+</html>
+
+<script>
+  import { initReveal } from '../scripts/reveal';
+
+  initReveal();
+</script>
+
+<style>
+  main:focus {
+    outline: none;
+  }
+</style>

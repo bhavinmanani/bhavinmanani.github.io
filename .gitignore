@@ -20,3 +20,6 @@ playwright-report/
 # Private working documents (personal notes, raw profile data, CV sources)
 docs/00-profile-content-inventory.md
 docs/_private/
+
+# Local tooling
+.claude/
