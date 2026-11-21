@@ -1,0 +1,88 @@
+---
+/**
+ * Bilingual 404 (docs/02 §8). GitHub Pages serves a single 404.html for every unknown URL,
+ * so the page offers both languages instead of guessing.
+ */
+import '../styles/base.css';
+import { ui } from '../i18n/ui';
+---
+
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>{ui.en['404.title']} / {ui.de['404.title']}</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script is:inline>
+      (function () {
+        var saved = null;
+        try {
+          saved = localStorage.getItem('theme');
+        } catch (e) {}
+        document.documentElement.dataset.theme = saved === 'light' ? 'light' : 'dark';
+      })();
+    </script>
+  </head>
+  <body>
+    <main class="container not-found">
+      <p class="mono code" aria-hidden="true">
+        404
+      </p>
+      <div class="cols">
+        <section lang="en">
+          <h1>{ui.en['404.title']}</h1>
+          <p>{ui.en['404.text']}</p>
+          <a href="/en/">{ui.en['404.back']} →</a>
+        </section>
+        <section lang="de">
+          <h2>{ui.de['404.title']}</h2>
+          <p>{ui.de['404.text']}</p>
+          <a href="/de/">{ui.de['404.back']} →</a>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>
+
+<style>
+  .not-found {
+    min-height: 100vh;
+    display: grid;
+    align-content: center;
+    gap: var(--space-6);
+    padding-block: var(--space-8);
+  }
+
+  .code {
+    font-size: var(--text-2xl);
+    color: var(--color-pop-text);
+  }
+
+  .cols {
+    display: grid;
+    gap: var(--space-7);
+  }
+
+  h1,
+  h2 {
+    font-size: var(--text-2xl);
+    margin-bottom: var(--space-3);
+  }
+
+  p {
+    color: var(--color-text-muted);
+    margin-bottom: var(--space-4);
+  }
+
+  a {
+    font-weight: 500;
+  }
+
+  @media (min-width: 768px) {
+    .cols {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+</style>

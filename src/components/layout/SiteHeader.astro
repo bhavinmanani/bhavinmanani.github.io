@@ -1,0 +1,473 @@
+---
+/**
+ * Site header (docs/05 A.2, docs/03 §8.10): brand, section navigation with sliding indicator,
+ * language switch, theme toggle, contact CTA, scroll progress and the mobile menu.
+ * On the home page links are #anchors; elsewhere they point to /<lang>/#anchor.
+ */
+import Icon from '../ui/Icon.astro';
+import LanguageSwitch from './LanguageSwitch.astro';
+import ThemeToggle from './ThemeToggle.astro';
+import { homePath, useTranslations, type Lang } from '../../i18n/utils';
+import { getNavItems } from '../../lib/navigation';
+import { getProfile } from '../../lib/content';
+
+interface Props {
+  lang: Lang;
+  isHome?: boolean;
+}
+
+const { lang, isHome = false } = Astro.props;
+const t = useTranslations(lang);
+const profile = await getProfile();
+const items = await getNavItems();
+const base = isHome ? '' : homePath(lang);
+const href = (id: string) => `${base}#${id}`;
+const initials = profile.name
+  .split(/\s+/)
+  .map((part) => part[0])
+  .join('')
+  .slice(0, 2);
+---
+
+<header class="site-header" data-site-header>
+  <div class="container site-header__inner">
+    <a class="brand" href={isHome ? '#top' : homePath(lang)}>
+      <span class="brand__mark" aria-hidden="true">
+        {initials}
+      </span>
+      <span class="brand__name">{profile.name}</span>
+    </a>
+
+    <nav class="primary-nav" aria-label={t('nav.label')}>
+      <ul class="nav-list" role="list" data-nav-list>
+        {items.map((item) => (
+          <li>
+            <a href={href(item.id)}>{t(item.labelKey)}</a>
+          </li>
+        ))}
+      </ul>
+      <span class="nav-indicator" aria-hidden="true" data-nav-indicator></span>
+    </nav>
+
+    <LanguageSwitch lang={lang} />
+    <span class="header-theme">
+      <ThemeToggle lang={lang} />
+    </span>
+    <a class="header-cta" href={href('contact')}>
+      {t('nav.contact')}
+    </a>
+
+    <button
+      class="menu-btn"
+      type="button"
+      aria-expanded="false"
+      aria-controls="mobile-nav"
+      aria-label={t('menu.open')}
+      data-menu-button
+      data-label-open={t('menu.open')}
+      data-label-close={t('menu.close')}
+    >
+      <svg
+        width="20"
+        height="20"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        aria-hidden="true"
+      >
+        <path class="bar bar--1" d="M4 7h16"></path>
+        <path class="bar bar--2" d="M4 12h16"></path>
+        <path class="bar bar--3" d="M4 17h16"></path>
+      </svg>
+    </button>
+  </div>
+
+  <div class="scroll-progress" aria-hidden="true"></div>
+
+  <div class="mobile-nav" id="mobile-nav" hidden>
+    <ul role="list">
+      {items.map((item, i) => (
+        <li style={`--i:${i}`}>
+          <a href={href(item.id)}>{t(item.labelKey)}</a>
+        </li>
+      ))}
+    </ul>
+    <div class="mobile-nav__row">
+      <span>{t('theme.row')}</span>
+      <ThemeToggle lang={lang} />
+    </div>
+    <a class="mobile-nav__cta" href={href('contact')}>
+      <Icon name="mail" />
+      {t('nav.contact')}
+    </a>
+  </div>
+</header>
+
+<script>
+  import { initActiveNav } from '../../scripts/active-nav';
+  import { initMobileMenu } from '../../scripts/menu';
+  import { initThemeToggle } from '../../scripts/theme';
+
+  initMobileMenu();
+  initThemeToggle();
+  initActiveNav();
+</script>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    height: var(--header-h);
+    background: color-mix(in srgb, var(--color-bg) 85%, transparent);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid transparent;
+    transition: border-color var(--dur-fast);
+  }
+
+  .site-header[data-scrolled] {
+    border-bottom-color: var(--color-border);
+  }
+
+  .site-header__inner {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .brand {
+    margin-right: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: 44px;
+    font-weight: 600;
+    white-space: nowrap;
+    text-decoration: none;
+  }
+
+  .brand__mark {
+    display: inline-grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border-radius: var(--radius-sm);
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    font-weight: 500;
+  }
+
+  /* ---------- Desktop navigation ---------- */
+
+  .primary-nav {
+    position: relative;
+  }
+
+  .nav-list {
+    display: none;
+    gap: var(--space-1);
+  }
+
+  .nav-list a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 var(--space-3);
+    color: var(--color-text-muted);
+    text-decoration: none;
+  }
+
+  .nav-list a:hover,
+  .nav-list a[aria-current] {
+    color: var(--color-text);
+  }
+
+  .nav-indicator {
+    position: absolute;
+    left: 0;
+    bottom: 8px;
+    width: var(--w, 0);
+    height: 2px;
+    border-radius: 2px;
+    background: var(--grad-accent);
+    transform: translateX(var(--x, 0));
+    opacity: 0;
+    pointer-events: none;
+    transition:
+      transform var(--dur-base) var(--ease-out),
+      width var(--dur-base) var(--ease-out),
+      opacity var(--dur-fast);
+  }
+
+  .nav-indicator:global(.is-on) {
+    opacity: 1;
+  }
+
+  .header-theme {
+    display: none;
+  }
+
+  .header-cta {
+    display: none;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 20px;
+    border-radius: var(--radius-sm);
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+    font-weight: 500;
+    text-decoration: none;
+    transition:
+      background-color var(--dur-fast),
+      box-shadow var(--dur-base);
+  }
+
+  .header-cta:hover {
+    background: var(--color-accent-hover);
+    color: var(--color-on-accent);
+    box-shadow: 0 6px 18px -8px var(--color-accent);
+  }
+
+  /* ---------- Menu button ---------- */
+
+  .menu-btn {
+    flex: none;
+    display: inline-grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    margin-right: calc(-1 * var(--space-2));
+    border: 0;
+    border-radius: var(--radius-sm);
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .menu-btn:hover {
+    background: var(--color-surface-muted);
+  }
+
+  .bar {
+    transform-box: fill-box;
+    transform-origin: center;
+    transition:
+      transform var(--dur-base) var(--ease-out),
+      opacity var(--dur-fast);
+  }
+
+  .menu-btn[aria-expanded='true'] .bar--1 {
+    transform: translateY(5px) rotate(45deg);
+  }
+
+  .menu-btn[aria-expanded='true'] .bar--2 {
+    opacity: 0;
+  }
+
+  .menu-btn[aria-expanded='true'] .bar--3 {
+    transform: translateY(-5px) rotate(-45deg);
+  }
+
+  /* ---------- Scroll progress (I-20) ---------- */
+
+  .scroll-progress {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 2px;
+    background: var(--grad-accent);
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+  }
+
+  @supports (animation-timeline: scroll()) {
+    .scroll-progress {
+      animation: grow-x linear both;
+      animation-timeline: scroll(root);
+    }
+  }
+
+  @keyframes grow-x {
+    to {
+      transform: scaleX(1);
+    }
+  }
+
+  /* ---------- Mobile panel (I-04) ---------- */
+
+  .mobile-nav {
+    position: absolute;
+    inset: var(--header-h) 0 auto 0;
+    max-height: calc(100dvh - var(--header-h));
+    overflow-y: auto;
+    padding: var(--space-2) var(--gutter) var(--space-5);
+    background: var(--color-bg);
+    border-bottom: 1px solid var(--color-border);
+    animation: drop var(--dur-base) var(--ease-out);
+  }
+
+  .mobile-nav[hidden] {
+    display: none;
+  }
+
+  .mobile-nav li {
+    animation: fade-in var(--dur-base) var(--ease-out) both;
+    animation-delay: calc(var(--i, 0) * 35ms);
+  }
+
+  .mobile-nav ul a {
+    display: flex;
+    align-items: center;
+    min-height: 48px;
+    border-bottom: 1px solid var(--color-border);
+    text-decoration: none;
+  }
+
+  .mobile-nav__row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: var(--space-3);
+  }
+
+  .mobile-nav__cta {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    min-height: 44px;
+    margin-top: var(--space-5);
+    border-radius: var(--radius-sm);
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+    font-weight: 500;
+    text-decoration: none;
+  }
+
+  .mobile-nav__cta:hover {
+    background: var(--color-accent-hover);
+    color: var(--color-on-accent);
+  }
+
+  @keyframes drop {
+    from {
+      opacity: 0;
+      transform: translateY(-8px);
+    }
+  }
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+  }
+
+  /* ---------- Without JavaScript: show the links in a wrapped row instead of the menu ---------- */
+
+  :global(html:not(.js)) .menu-btn {
+    display: none;
+  }
+
+  :global(html:not(.js)) .site-header {
+    height: auto;
+  }
+
+  :global(html:not(.js)) .site-header__inner {
+    flex-wrap: wrap;
+    padding-block: var(--space-2);
+  }
+
+  :global(html:not(.js)) .primary-nav {
+    order: 10;
+    width: 100%;
+  }
+
+  :global(html:not(.js)) .nav-list {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  /* ---------- Breakpoints (docs/03 §11) ---------- */
+
+  /* Small phones: the (empty) desktop nav slot must not take a flex gap, or the menu button
+     no longer fits at 320 px. Without JS the nav stays, as a wrapped row. */
+  @media (max-width: 767px) {
+    :global(.js) .primary-nav {
+      display: none;
+    }
+  }
+
+  @media (max-width: 479px) {
+    .site-header__inner {
+      gap: var(--space-1);
+    }
+  }
+
+  @media (min-width: 768px) {
+    .nav-list {
+      display: flex;
+    }
+
+    .header-theme {
+      display: inline-flex;
+    }
+
+    .header-cta {
+      display: inline-flex;
+    }
+
+    .menu-btn,
+    .mobile-nav {
+      display: none !important;
+    }
+
+    :global(html:not(.js)) .site-header {
+      height: var(--header-h);
+    }
+
+    :global(html:not(.js)) .site-header__inner {
+      flex-wrap: nowrap;
+      padding-block: 0;
+    }
+
+    :global(html:not(.js)) .primary-nav {
+      order: 0;
+      width: auto;
+    }
+  }
+
+  /* Tablet: tighter links and a mark-only brand so everything fits at 768 px (docs/07 R-6). */
+  @media (min-width: 768px) and (max-width: 1023px) {
+    .nav-list a {
+      padding: 0 var(--space-2);
+      font-size: var(--text-sm);
+    }
+
+    .header-cta {
+      padding: 0 var(--space-4);
+    }
+
+    .brand__name {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .nav-indicator,
+    .bar {
+      transition: none;
+    }
+  }
+</style>

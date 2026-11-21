@@ -13,13 +13,12 @@ import { PLACEHOLDER } from './lib/placeholder';
 
 const allowPlaceholders = import.meta.env.DEV || process.env.ALLOW_PLACEHOLDERS === 'true';
 
-const text = z
-  .string()
-  .trim()
-  .min(1)
-  .refine((value) => allowPlaceholders || !value.includes(PLACEHOLDER), {
-    message: `Contains a "${PLACEHOLDER}" placeholder. Fill it from the confirmed content inventory, or build with ALLOW_PLACEHOLDERS=true for a local preview.`,
-  });
+const noPlaceholder = (value: string) => allowPlaceholders || !value.includes(PLACEHOLDER);
+const placeholderMessage = `Contains a "${PLACEHOLDER}" placeholder. Fill it from the confirmed content inventory, or build with ALLOW_PLACEHOLDERS=true for a local preview.`;
+
+const text = z.string().trim().min(1).refine(noPlaceholder, { message: placeholderMessage });
+/** Like `text`, but keeps leading/trailing spaces (needed between headline parts). */
+const rawText = z.string().min(1).refine(noPlaceholder, { message: placeholderMessage });
 
 /** A value stored in both languages. */
 const localized = <T extends z.ZodType>(schema: T) => z.object({ en: schema, de: schema });
@@ -43,7 +42,9 @@ const profile = defineCollection({
   schema: z.object({
     name: text,
     /** Headline split into parts; `mark: true` parts get the highlighter (docs/03 §10.1). */
-    headline: localized(z.array(z.object({ text, mark: z.boolean().default(false) })).min(1)),
+    headline: localized(
+      z.array(z.object({ text: rawText, mark: z.boolean().default(false) })).min(1),
+    ),
     availability: lText,
     summary: lText,
     roles: lText,
