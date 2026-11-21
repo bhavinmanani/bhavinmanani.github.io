@@ -1,0 +1,65 @@
+---
+/**
+ * Language switch (docs/05 A.2): the other language is a real link to the equivalent page;
+ * the current language is plain text. On the home page a script keeps the link's #hash in
+ * sync with the active section (I-05).
+ */
+import { alternatePath, otherLang, useTranslations, type Lang } from '../../i18n/utils';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const target = otherLang(lang);
+const href = alternatePath(Astro.url, target);
+---
+
+<div class="lang-switch" role="group" aria-label={t('lang.groupLabel')}>
+  <span aria-current="true" aria-label={t('lang.current')}>
+    {lang.toUpperCase()}
+  </span>
+  <span class="sep" aria-hidden="true">
+    |
+  </span>
+  <a href={href} hreflang={target} lang={target} aria-label={t('lang.switchTo')} data-lang-link>
+    {target.toUpperCase()}
+  </a>
+</div>
+
+<style>
+  .lang-switch {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+  }
+
+  .lang-switch > * {
+    display: inline-grid;
+    place-items: center;
+    min-width: 36px;
+    min-height: 44px;
+  }
+
+  [aria-current] {
+    font-weight: 600;
+  }
+
+  a {
+    color: var(--color-text-muted);
+    text-decoration: none;
+  }
+
+  a:hover {
+    color: var(--color-accent);
+  }
+
+  /* Must beat the scoped `.lang-switch > *` rule above. */
+  .lang-switch > .sep {
+    min-width: auto;
+    color: var(--color-border-strong);
+  }
+</style>
