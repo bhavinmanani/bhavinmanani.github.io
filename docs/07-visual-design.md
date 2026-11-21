@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Version** | 0.4 (rev. 4 palette options, owner to choose) |
+| **Version** | 0.5 (rev. 5: Midnight Cobalt chosen, dark by default) |
 | **Date** | 2026-11-21 |
 | **Depends on** | [03 — UX/UI Design](03-ux-ui-design.md), [05 — Components & Interactions](05-components-interactions.md) |
 | **Prototype** | [`docs/design/prototype/index.html`](design/prototype/index.html), opens directly in a browser |
@@ -23,6 +23,7 @@ Doc 03's rules and tokens were applied to a **static, single-file design prototy
 | Rev. | Date | Change |
 |---|---|---|
 | 1 | 2026-11-18 | First prototype: layout, tokens, responsive behaviour |
+| 5 | 2026-11-21 | Owner decision: **palette C, Midnight Cobalt**, with **dark mode as the default**. Other palettes and the switcher removed from the prototype (§2.4). |
 | 4 | 2026-11-21 | Owner request: 2–3 more colour combinations to choose from. Three alternative palettes added, plus a prototype-only palette switcher (§2.3). |
 | 3 | 2026-11-21 | Owner request: add colour, based on colour combinations from two design reels the owner shared. **Warm Ivory + Deep Teal + Coral** applied (see §2.2). |
 | 2 | 2026-11-19 | Owner review: (a) more visual appeal, with a background and a few tasteful animations, classic rather than flashy; (b) the profile read as too frontend-focused, so data analytics was raised to equal weight; (c) location generalised for international remote applications; (d) About and the profile card repeated content, so each fact now has one home. |
@@ -63,7 +64,9 @@ Hex codes for #4–#8 come from screenshots the owner saved. The coral is tuned 
 - Project screenshot placeholders get a faint teal → coral tint. Text selection is coral-tinted.
 - Exact tokens and contrast values: 03 §3.
 
-### 2.3 Palette options (rev. 4): owner to choose
+### 2.3 Palette options (rev. 4)
+
+> **Decided in rev. 5:** palette **C · Midnight Cobalt**. This section is kept as the record of the options that were compared.
 
 All four palettes use the same layout, components, background and motion. Only the colour tokens change. Each has a full light **and** dark theme, and every pair was contrast-checked (all text ≥ 4.5:1, UI ≥ 3:1, 0 failures).
 
@@ -95,24 +98,35 @@ Full pages (720 px wide): A [light](design/screenshots/palettes/ivory-light-full
 - B: coral text uses `#C2321C` (5.0:1). Bright coral `#FF4B32` is used for decoration and the contact button (dark text, 5.3:1).
 - All: in dark mode the highlighter becomes a thin solid underline (translucent colours turn muddy on dark backgrounds).
 
-**Recommendation:** **A (Ivory & Coral)** stays the best all-round fit, because it gives data and web equal weight and reads friendly and professional. **D** is the strongest alternative if a more classic, premium feel is wanted. **C** suits a frontend-first impression, especially in dark mode. Once the owner chooses, the chosen tokens replace 03 §3 and the other palettes are removed from the code.
+**Recommendation at the time:** **A (Ivory & Coral)** as the best all-round fit, because it gives data and web equal weight and reads friendly and professional. **D** is the strongest alternative if a more classic, premium feel is wanted. **C** suits a frontend-first impression, especially in dark mode. The owner chose **C**: its tokens now replace 03 §3, and the other palettes and the switcher were removed from the prototype.
+
+### 2.4 Final decision (rev. 5)
+
+| Decision | Detail |
+|---|---|
+| **Palette** | C · Midnight Cobalt: midnight black, electric cobalt, acid lime. Tokens in 03 §3. |
+| **Default theme** | **Dark** for every visitor, including without JavaScript. The OS light/dark setting is deliberately ignored, so everyone first sees the intended look. |
+| **Light theme** | Opt-in through the toggle (sun icon in dark mode, moon in light mode), remembered per browser, applied before first paint. |
+| **Why C works for the profile** | Dark cobalt reads as "tech" for frontend/QA roles. Lime gives a strong, memorable accent and stays the data colour. In dark mode every accent pair has very high contrast (lime 17.4:1). |
+
+Verified after the switch: dark on first visit with no saved choice; dark with JavaScript removed (toggle hidden); toggle flips both ways and still works when storage is blocked (preview pane), just without remembering; no horizontal overflow at 320, 768 and 1920 px; background cost 1.46 ms per frame at 1920 px; no console errors.
 
 **References reviewed** (ideas only, nothing copied): yan-holtz.com, a data-viz motif as background and a numbered list style · joshwcomeau.com, small moments of delight · brittanychiang.com, calm layout and a nav indicator that responds to scrolling · portfolio-ideas.vercel.app, a broad survey.
 
 ## 3. Desktop design (≥ 1024 px)
 
-| Light | Dark |
+| Dark (default) | Light (opt-in) |
 |---|---|
-| ![Desktop hero, light](design/screenshots/desktop-1440-hero.jpg) | ![Desktop hero, dark](design/screenshots/desktop-1440-hero-dark.jpg) |
+| ![Desktop hero, dark](design/screenshots/desktop-1440-hero.jpg) | ![Desktop hero, light](design/screenshots/desktop-1440-hero-light.jpg) |
 
-Full page: [light](design/screenshots/desktop-1440-full.jpg) · [dark](design/screenshots/desktop-1440-full-dark.jpg)
+Full page: [dark](design/screenshots/desktop-1440-full.jpg) · [light](design/screenshots/desktop-1440-full-light.jpg)
 
 | Area | Decision |
 |---|---|
 | **Large-screen layout** | Content capped at 1200 px and centred. On 1440/1920 screens only the margins grow. The contour field spans the full hero width. |
 | **Navigation** | 64 px sticky header: brand mark + name · 5 section links with a sliding active indicator · `EN \| DE` · theme toggle · *Contact*. Border and a scroll-progress line appear after scrolling. |
 | **Hero** | 7/5 split. Left: availability → name → two-part headline with highlighter strokes → summary → 3 CTAs → core stack. Right: spec card (slightly translucent over the contour lines). |
-| **Section spacing** | 128 px vertical padding. Mono label (coral number + teal → coral rule), h2, optional intro. Research on a warm band. Contact on deep teal (inverse). |
+| **Section spacing** | 128 px vertical padding. Mono label (coral number + teal → coral rule), h2, optional intro. Research on a subtle band. Contact on deep navy (inverse) with a lime button. |
 | **Project grid** | Full-width featured cards (screenshot beside text), lifting with an accent border and image zoom on hover. "Other projects" as a two-column compact list. |
 | **About** | Story paragraphs, then three pillar cards (Analyse · Build · Test). |
 | **Research** | Three columns for three items. Cards lift on hover. |
@@ -193,7 +207,7 @@ Full page at 375 px: [mobile-375-full.jpg](design/screenshots/mobile-375-full.jp
 |---|---|---|
 | V-1 | Profile photo (inventory A6)? | No photo |
 | V-2 | Featured projects without a screenshot | Text-only card variant, never a fake image |
-| V-3 | Palette Warm Ivory + Deep Teal + Coral (rev. 3) | Keep |
+| V-3 | Palette | ✅ Decided: Midnight Cobalt, dark by default (rev. 5) |
 | V-4 | Typeface IBM Plex Sans + Mono | Keep |
 | V-5 | Headline draft "Web interfaces that work. Data that answers questions." | Keep as draft until the content phase |
 | V-6 | Contour background intensity (currently subtle) | Keep |
