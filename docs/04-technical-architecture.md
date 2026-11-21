@@ -31,14 +31,25 @@
 | Styling | **Plain modern CSS**: custom properties (tokens), nesting, container queries, scoped component styles | Yes. No CSS framework |
 | Client interactivity | **Vanilla TypeScript modules** (menu, theme, active nav, reveal) | Yes, minimal |
 | Animation | **CSS transitions + IntersectionObserver** | Yes. No animation library |
-| Fonts | **Fontsource** packages (self-hosted IBM Plex Sans/Mono) | Convenience. Could be replaced by manual WOFF2 files |
+| Fonts | **Astro Fonts API** + **Fontsource** packages (self-hosted IBM Plex Sans/Mono, Latin subset) | Yes. Self-hosting, preload and metric-matched fallbacks with no extra code |
 | SEO | **@astrojs/sitemap** (official integration) | Yes, for hreflang-aware sitemap |
 | E2E + a11y testing | **Playwright** + **@axe-core/playwright** | Yes (§9.8) |
 | Quality tooling | **Prettier** (+ Astro plugin), **astro check** (type and template diagnostics) | Yes |
 | Hosting | **GitHub Pages**, deployed via **GitHub Actions** | Yes (see §3.8) |
 | Package manager / runtime | **npm**, **Node.js** LTS (pinned via `.nvmrc`) | Yes |
 
-Versions are pinned in `package.json` at setup (Phase 4). At the time of writing, current Astro (7.x) requires **Node ≥ 22.23**. The local machine has Node 22.14, so **Node needs an update before setup** (current LTS recommended).
+Versions are pinned exactly in `package.json`.
+
+### 2.1 Setup notes (Phase 4, 2026-11-21)
+
+| Item | Outcome |
+|---|---|
+| Node.js | Local Node 22.14 was too old for Astro 7 (needs ≥ 22.23.4). An Astro 6 install was tried first, but `npm audit` reported unpatched critical/high issues in Astro 6.4 that are fixed only in 7.x. The owner approved upgrading: **Node 26.13.1 LTS** installed via Homebrew. `.nvmrc` = `26`, `engines.node` = `>=22.23.4`. |
+| Versions | astro 7.4.13 · @astrojs/sitemap 3.7.6 · @astrojs/check 0.9.12 · typescript 6.0.3 · prettier 3.10.1 · prettier-plugin-astro 1.1.2 · @fontsource-variable/ibm-plex-sans 5.3.0 · @fontsource/ibm-plex-mono 5.3.0. `npm audit`: **0 vulnerabilities**. |
+| Install scripts | npm 11 blocks dependency install scripts by default. The only one requested (`fsevents`, an optional macOS file watcher) was denied, so installs run no third-party scripts. |
+| Fonts | Astro 7's built-in Fonts API with the `local` provider, pointing at the Latin WOFF2 files in the Fontsource packages (2 files total). The `npm` provider with `remote: false` was tried first but fails in Astro 7.4.13 (it emits `file://` URLs the font fetcher can't read). |
+| CSP | Astro 7 has a built-in `security.csp` option that hashes inline scripts and styles. It replaces the `<meta>` tag planned in §8 and is configured in the accessibility/SEO step. |
+
 
 ## 3. Decisions with rationale
 
@@ -225,7 +236,7 @@ Every folder exists because something lives in it. No empty "future" folders.
 ## 8. Security & privacy
 
 - No secrets in the repository. The site has no backend and no API keys.
-- `<meta>` Content-Security-Policy (self-only scripts, styles, fonts, images).
+- Content-Security-Policy via Astro's built-in `security.csp` (hashes for inline scripts/styles, self-only sources). See §2.1.
 - External links: `rel="noopener noreferrer"`.
 - Email is shown as a normal `mailto:` link. Obfuscation hurts accessibility and barely affects spam today.
 - No cookies, so no consent banner needed.

@@ -1,0 +1,70 @@
+// @ts-check
+import { defineConfig, fontProviders } from 'astro/config';
+import sitemap from '@astrojs/sitemap';
+
+const fontsource = './node_modules';
+
+// https://docs.astro.build/en/reference/configuration-reference/
+export default defineConfig({
+  // Production URL (GitHub Pages user site). Change here if a custom domain is added later.
+  site: 'https://bhavinmanani.github.io',
+  trailingSlash: 'always',
+
+  // Both languages are prefixed (/en/, /de/). The root page (src/pages/index.astro)
+  // picks a language itself, so Astro's built-in redirect stays off (docs/02 §4).
+  i18n: {
+    locales: ['en', 'de'],
+    defaultLocale: 'en',
+    routing: { prefixDefaultLocale: true, redirectToDefaultLocale: false },
+  },
+
+  // Self-hosted fonts from the installed Fontsource packages (Latin subset only): no requests to
+  // third parties, automatic preload and metric-matched fallbacks (docs/03 §4).
+  // Uses the `local` provider with file paths, because the `npm` provider with `remote: false`
+  // emits file:// URLs that Astro 7.4's font fetcher cannot read.
+  fonts: [
+    {
+      name: 'IBM Plex Sans',
+      cssVariable: '--font-sans',
+      provider: fontProviders.local(),
+      options: {
+        variants: [
+          {
+            // Variable font: one file covers weights 400–600.
+            src: [
+              `${fontsource}/@fontsource-variable/ibm-plex-sans/files/ibm-plex-sans-latin-wght-normal.woff2`,
+            ],
+            weight: '400 600',
+            style: 'normal',
+          },
+        ],
+      },
+      fallbacks: ['system-ui', 'sans-serif'],
+    },
+    {
+      name: 'IBM Plex Mono',
+      cssVariable: '--font-mono',
+      provider: fontProviders.local(),
+      options: {
+        variants: [
+          {
+            src: [
+              `${fontsource}/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2`,
+            ],
+            weight: 400,
+            style: 'normal',
+          },
+        ],
+      },
+      fallbacks: ['ui-monospace', 'monospace'],
+    },
+  ],
+
+  integrations: [
+    sitemap({
+      i18n: { defaultLocale: 'en', locales: { en: 'en', de: 'de' } },
+      // The root page only chooses a language; it is not indexed.
+      filter: (page) => page !== 'https://bhavinmanani.github.io/',
+    }),
+  ],
+});
