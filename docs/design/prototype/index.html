@@ -21,14 +21,19 @@
   if (q0.has('static')) document.documentElement.classList.add('static');
 </script>
 <style>
-/* ---------- Tokens (docs/03) ---------- */
+/* ---------- Tokens (docs/03, rev. 3 palette: Warm Ivory + Deep Teal + Coral) ---------- */
 :root {
-  --color-bg: #F7F7F4; --color-surface: #FFFFFF; --color-surface-muted: #EFEFEA; --color-band: #F0F0EB;
-  --color-text: #17191C; --color-text-muted: #545A61;
-  --color-border: #DCDCD5; --color-border-strong: #7D8288;
+  --color-bg: #F8F5EE; --color-surface: #FFFFFF; --color-surface-muted: #F0ECE3; --color-band: #F2EEE5;
+  --color-text: #17191C; --color-text-muted: #545A5D;
+  --color-border: #E2DDD2; --color-border-strong: #7D8288;
   --color-accent: #0B6E69; --color-accent-hover: #08524E; --color-on-accent: #FFFFFF;
-  --color-marker: rgb(11 110 105 / 0.16);
-  --shadow-hover: 0 10px 28px -12px rgb(23 25 28 / 0.22);
+  --color-pop: #F26B4A; --color-pop-text: #B4421E; --color-on-pop: #17191C;
+  --color-inverse: #0E4B45; --color-inverse-text: #F8F5EE; --color-inverse-muted: #B5D0CA; --color-inverse-border: rgb(248 245 238 / 0.16);
+  --color-marker: rgb(242 107 74 / 0.24); --marker-h: 0.36em; --marker-y: 90%;
+  --glow-a: rgb(11 110 105 / 0.14); --glow-b: rgb(242 107 74 / 0.13);
+  --grad-accent: linear-gradient(90deg, var(--color-accent), var(--color-pop));
+  --shadow-hover: 0 12px 30px -14px rgb(14 75 69 / 0.30);
+  --tint-data: rgb(242 107 74 / 0.12); --tint-web: rgb(11 110 105 / 0.10);
 
   --font-sans: "IBM Plex Sans Variable", "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
@@ -52,20 +57,30 @@
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --color-bg: #101214; --color-surface: #171A1D; --color-surface-muted: #1E2226; --color-band: #14171A;
-    --color-text: #E7E8EA; --color-text-muted: #A3A9B0;
-    --color-border: #2B3036; --color-border-strong: #6B727A;
+    --color-bg: #0E1413; --color-surface: #151D1C; --color-surface-muted: #1C2625; --color-band: #111A19;
+    --color-text: #E8EAE6; --color-text-muted: #A3ABA8;
+    --color-border: #26302F; --color-border-strong: #6B7572;
     --color-accent: #4FC1B7; --color-accent-hover: #7AD3CB; --color-on-accent: #0B1413;
-    --color-marker: rgb(79 193 183 / 0.24); --shadow-hover: 0 10px 28px -12px rgb(0 0 0 / 0.7);
+    --color-pop: #FF8C6E; --color-pop-text: #FF9B80; --color-on-pop: #0E1413;
+    --color-inverse: #123B36; --color-inverse-text: #EEF3F0; --color-inverse-muted: #A9C9C3; --color-inverse-border: rgb(238 243 240 / 0.14);
+    --color-marker: #FF8C6E; --marker-h: 0.12em; --marker-y: 96%;
+    --glow-a: rgb(79 193 183 / 0.12); --glow-b: rgb(255 140 110 / 0.10);
+    --shadow-hover: 0 12px 30px -14px rgb(0 0 0 / 0.75);
+    --tint-data: rgb(255 140 110 / 0.14); --tint-web: rgb(79 193 183 / 0.12);
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --color-bg: #101214; --color-surface: #171A1D; --color-surface-muted: #1E2226; --color-band: #14171A;
-  --color-text: #E7E8EA; --color-text-muted: #A3A9B0;
-  --color-border: #2B3036; --color-border-strong: #6B727A;
+  --color-bg: #0E1413; --color-surface: #151D1C; --color-surface-muted: #1C2625; --color-band: #111A19;
+  --color-text: #E8EAE6; --color-text-muted: #A3ABA8;
+  --color-border: #26302F; --color-border-strong: #6B7572;
   --color-accent: #4FC1B7; --color-accent-hover: #7AD3CB; --color-on-accent: #0B1413;
-  --color-marker: rgb(79 193 183 / 0.24); --shadow-hover: 0 10px 28px -12px rgb(0 0 0 / 0.7);
+  --color-pop: #FF8C6E; --color-pop-text: #FF9B80; --color-on-pop: #0E1413;
+  --color-inverse: #123B36; --color-inverse-text: #EEF3F0; --color-inverse-muted: #A9C9C3; --color-inverse-border: rgb(238 243 240 / 0.14);
+  --color-marker: #FF8C6E; --marker-h: 0.12em; --marker-y: 96%;
+  --glow-a: rgb(79 193 183 / 0.12); --glow-b: rgb(255 140 110 / 0.10);
+  --shadow-hover: 0 12px 30px -14px rgb(0 0 0 / 0.75);
+  --tint-data: rgb(255 140 110 / 0.14); --tint-web: rgb(79 193 183 / 0.12);
   color-scheme: dark;
 }
 
@@ -80,6 +95,7 @@ body {
   overflow-wrap: break-word; hyphens: auto; -webkit-font-smoothing: antialiased;
 }
 img, svg, canvas { display: block; max-width: 100%; }
+::selection { background: rgb(242 107 74 / 0.3); color: var(--color-text); }
 h1, h2, h3, h4 { line-height: 1.2; text-wrap: balance; font-weight: 600; letter-spacing: -0.01em; }
 h1, h2 { hyphens: manual; } /* no auto-hyphenation in large headings; long German words still wrap via overflow-wrap */
 p { text-wrap: pretty; }
@@ -129,7 +145,7 @@ ul[role="list"], ol[role="list"] { list-style: none; padding: 0; }
 .nav-list { display: none; gap: var(--space-1); }
 .nav-list a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--space-3); text-decoration: none; color: var(--color-text-muted); }
 .nav-list a:hover, .nav-list a[aria-current] { color: var(--color-text); }
-.nav-indicator { position: absolute; left: 0; bottom: 8px; height: 2px; width: var(--w, 0); background: var(--color-accent); border-radius: 2px; transform: translateX(var(--x, 0)); opacity: 0; transition: transform var(--dur-base) var(--ease-out), width var(--dur-base) var(--ease-out), opacity var(--dur-fast); pointer-events: none; }
+.nav-indicator { position: absolute; left: 0; bottom: 8px; height: 2px; width: var(--w, 0); background: var(--grad-accent); border-radius: 2px; transform: translateX(var(--x, 0)); opacity: 0; transition: transform var(--dur-base) var(--ease-out), width var(--dur-base) var(--ease-out), opacity var(--dur-fast); pointer-events: none; }
 .nav-indicator.is-on { opacity: 1; }
 .lang-switch { flex: none; display: inline-flex; align-items: center; font-family: var(--font-mono); font-size: var(--text-sm); }
 .lang-switch > * { display: inline-grid; place-items: center; min-width: 36px; min-height: 44px; }
@@ -143,7 +159,7 @@ ul[role="list"], ol[role="list"] { list-style: none; padding: 0; }
 .menu-btn[aria-expanded="true"] .bar--1 { transform: translateY(5px) rotate(45deg); }
 .menu-btn[aria-expanded="true"] .bar--2 { opacity: 0; }
 .menu-btn[aria-expanded="true"] .bar--3 { transform: translateY(-5px) rotate(-45deg); }
-.scroll-progress { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--color-accent); transform-origin: 0 50%; transform: scaleX(0); }
+.scroll-progress { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--grad-accent); transform-origin: 0 50%; transform: scaleX(0); }
 @supports (animation-timeline: scroll()) {
   .scroll-progress { animation: grow-x linear both; animation-timeline: scroll(root); }
 }
@@ -171,18 +187,24 @@ ul[role="list"], ol[role="list"] { list-style: none; padding: 0; }
 /* ---------- Sections ---------- */
 section[id] { scroll-margin-top: calc(var(--header-h) + 16px); }
 .section { padding-block: clamp(64px, 10vw, 128px); position: relative; }
-.section + .section:not(.section--band) { border-top: 1px solid var(--color-border); }
+.section + .section:not(.section--band):not(.section--inverse) { border-top: 1px solid var(--color-border); }
 .section--band { background: var(--color-band); border-block: 1px solid var(--color-border); }
 .section--band + .section { border-top: 0; }
 .section-heading { margin-bottom: var(--space-7); max-width: 68ch; }
 .section-heading .mono { color: var(--color-text-muted); display: inline-flex; align-items: center; gap: var(--space-3); margin-bottom: var(--space-3); }
-.section-heading .mono::after { content: ""; width: 32px; height: 1px; background: var(--color-accent); transform-origin: left; transition: transform 600ms var(--ease-out) 150ms; }
+.section-heading .mono .num { color: var(--color-pop-text); }
+.section-heading .mono::after { content: ""; width: 32px; height: 2px; border-radius: 2px; background: var(--grad-accent); transform-origin: left; transition: transform 600ms var(--ease-out) 150ms; }
 .js .section-heading[data-reveal]:not(.is-visible) .mono::after { transform: scaleX(0); }
 .section-heading h2 { font-size: var(--text-2xl); }
 .section-heading p { margin-top: var(--space-3); color: var(--color-text-muted); }
 
 /* ---------- Hero ---------- */
-.hero { position: relative; padding-block: clamp(40px, 8vw, 112px) clamp(48px, 6vw, 88px); overflow: hidden; isolation: isolate; }
+.hero { position: relative; padding-block: clamp(40px, 8vw, 112px) clamp(48px, 6vw, 88px); overflow: hidden; isolation: isolate;
+  background:
+    linear-gradient(to bottom, transparent 70%, var(--color-bg)),
+    radial-gradient(60% 70% at 88% 18%, var(--glow-a), transparent 70%),
+    radial-gradient(50% 60% at 6% 78%, var(--glow-b), transparent 70%),
+    radial-gradient(35% 45% at 55% 60%, var(--glow-b), transparent 75%); }
 .hero__field { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%;
   -webkit-mask-image: radial-gradient(130% 100% at 62% 45%, #000 40%, transparent 88%), linear-gradient(to bottom, #000 60%, transparent 98%);
   -webkit-mask-composite: source-in;
@@ -195,9 +217,9 @@ section[id] { scroll-margin-top: calc(var(--header-h) + 16px); }
 @keyframes pulse { 0% { transform: scale(1); opacity: 0.6; } 100% { transform: scale(3); opacity: 0; } }
 .hero h1 { font-size: var(--text-3xl); line-height: 1.1; max-width: 17ch; }
 .hero__name { font-size: var(--text-lg); font-weight: 500; margin-bottom: var(--space-3); }
-.marker { background: linear-gradient(var(--color-marker), var(--color-marker)) no-repeat 0 90% / 100% 0.36em; padding-inline: 0.04em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
-.js:not(.static) .marker { background-size: 0% 0.36em; animation: mark 800ms var(--ease-out) forwards; animation-delay: var(--d, 700ms); }
-@keyframes mark { to { background-size: 100% 0.36em; } }
+.marker { background: linear-gradient(var(--color-marker), var(--color-marker)) no-repeat 0 var(--marker-y) / 100% var(--marker-h); padding-inline: 0.04em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.js:not(.static) .marker { background-size: 0% var(--marker-h); animation: mark 800ms var(--ease-out) forwards; animation-delay: var(--d, 700ms); }
+@keyframes mark { to { background-size: 100% var(--marker-h); } }
 .hero__summary { font-size: var(--text-lg); color: var(--color-text-muted); margin-top: var(--space-5); max-width: 52ch; }
 .hero__ctas { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-6); }
 .hero__tech { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-6); align-items: center; }
@@ -232,6 +254,8 @@ section[id] { scroll-margin-top: calc(var(--header-h) + 16px); }
 /* ---------- Tags ---------- */
 .tags { display: flex; flex-wrap: wrap; gap: var(--space-2); list-style: none; padding: 0; }
 .tag { display: inline-block; font-family: var(--font-mono); font-size: var(--text-sm); line-height: 1.4; padding: 2px var(--space-2); border-radius: var(--radius-sm); background: var(--color-surface-muted); color: var(--color-text); }
+.tag--data { background: var(--tint-data); }
+.tag--web { background: var(--tint-web); }
 .tag--learning { background: transparent; border: 1px solid var(--color-border-strong); color: var(--color-text-muted); }
 
 /* ---------- About ---------- */
@@ -239,12 +263,13 @@ section[id] { scroll-margin-top: calc(var(--header-h) + 16px); }
 .about__prose p + p { margin-top: var(--space-4); }
 .pillars { display: grid; gap: var(--space-5); margin-top: var(--space-8); counter-reset: pillar; list-style: none; padding: 0; }
 .pillar { position: relative; padding: var(--space-5); border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-surface); overflow: hidden; transition: border-color var(--dur-fast), transform var(--dur-base) var(--ease-out); }
-.pillar::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 2px; background: var(--color-accent); transform: scaleX(0); transform-origin: left; transition: transform 500ms var(--ease-out); }
+.pillar::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 3px; background: var(--grad-accent); transform: scaleX(0); transform-origin: left; transition: transform 500ms var(--ease-out); }
 .pillar:hover::before, .pillars.is-visible .pillar::before { transform: scaleX(1); }
 .pillars.is-visible .pillar:nth-child(2)::before { transition-delay: 120ms; }
 .pillars.is-visible .pillar:nth-child(3)::before { transition-delay: 240ms; }
 .pillar__head { display: flex; align-items: center; gap: var(--space-3); margin-bottom: var(--space-3); }
-.pillar__icon { width: 36px; height: 36px; display: grid; place-items: center; border-radius: var(--radius-sm); background: var(--color-surface-muted); color: var(--color-accent); flex: none; }
+.pillar__icon { width: 36px; height: 36px; display: grid; place-items: center; border-radius: var(--radius-sm); background: var(--tint-web); color: var(--color-accent); flex: none; }
+.pillar--data .pillar__icon { background: var(--tint-data); color: var(--color-pop-text); }
 .pillar h3 { font-size: var(--text-lg); }
 .pillar p { color: var(--color-text-muted); }
 .pillar .mono { margin-left: auto; color: var(--color-text-muted); }
@@ -254,7 +279,7 @@ section[id] { scroll-margin-top: calc(var(--header-h) + 16px); }
 .featured { display: grid; gap: var(--space-5); }
 .project-card { container-type: inline-size; position: relative; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-md); transition: transform var(--dur-base) var(--ease-out), border-color var(--dur-fast), box-shadow var(--dur-base); }
 .project-card__body { display: grid; gap: var(--space-5); padding: var(--space-5); }
-.project-card__media { aspect-ratio: 16 / 10; background: var(--color-surface-muted); border-radius: var(--radius-sm); border: 1px solid var(--color-border); overflow: hidden; }
+.project-card__media { aspect-ratio: 16 / 10; background: linear-gradient(135deg, var(--tint-web), var(--tint-data)), var(--color-surface-muted); border-radius: var(--radius-sm); border: 1px solid var(--color-border); overflow: hidden; }
 .project-card__media > * { width: 100%; height: 100%; display: grid; place-items: center; color: var(--color-text-muted); transition: transform 500ms var(--ease-out); }
 .project-card h3 { font-size: var(--text-xl); margin-top: var(--space-3); }
 .project-card h3 a { text-decoration: none; }
@@ -300,9 +325,10 @@ section[id] { scroll-margin-top: calc(var(--header-h) + 16px); }
 /* ---------- Skills ---------- */
 .skills-grid { display: grid; gap: var(--space-7) var(--space-6); }
 .skill-group h3 { font-size: var(--text-lg); padding-bottom: var(--space-3); border-bottom: 1px solid var(--color-border-strong); position: relative; }
-.skill-group h3::after { content: ""; position: absolute; left: 0; bottom: -1px; width: 40px; height: 2px; background: var(--color-accent); transform-origin: left; transition: transform 600ms var(--ease-out) 200ms; }
+.skill-group h3::after { content: ""; position: absolute; left: 0; bottom: -1px; width: 40px; height: 3px; border-radius: 2px; background: var(--color-accent); transform-origin: left; transition: transform 600ms var(--ease-out) 200ms; }
 .js .skills-grid:not(.is-visible) .skill-group h3::after { transform: scaleX(0); }
 .skill-group ul { list-style: none; padding: 0; }
+.skill-group--data h3::after { background: var(--color-pop); }
 .skill-group li { padding-block: var(--space-3); border-bottom: 1px solid var(--color-border); }
 .skill-group li b { font-weight: 600; display: block; }
 .skill-group li span { color: var(--color-text-muted); font-size: var(--text-sm); }
@@ -313,7 +339,7 @@ section[id] { scroll-margin-top: calc(var(--header-h) + 16px); }
 .timeline-wrap { position: relative; max-width: 56rem; }
 .timeline { list-style: none; padding: 0; position: relative; }
 .timeline::before, .timeline__progress { content: ""; position: absolute; left: 5px; top: 8px; bottom: 8px; width: 1px; background: var(--color-border-strong); }
-.timeline__progress { z-index: 1; width: 2px; left: 4.5px; background: var(--color-accent); transform-origin: top; transform: scaleY(0); display: none; }
+.timeline__progress { z-index: 1; width: 2px; left: 4.5px; background: linear-gradient(180deg, var(--color-accent), var(--color-pop)); transform-origin: top; transform: scaleY(0); display: none; }
 @supports (animation-timeline: view()) {
   .timeline__progress { display: block; animation: grow-y linear both; animation-timeline: view(); animation-range: entry 10% cover 55%; }
 }
@@ -335,6 +361,16 @@ section[id] { scroll-margin-top: calc(var(--header-h) + 16px); }
 }
 
 /* ---------- Contact ---------- */
+.section--inverse { background: var(--color-inverse); color: var(--color-inverse-text); border: 0; overflow: hidden; isolation: isolate;
+  --color-text: var(--color-inverse-text); --color-text-muted: var(--color-inverse-muted); --color-border: var(--color-inverse-border); --color-border-strong: var(--color-inverse-muted); --color-accent: var(--color-inverse-text); }
+.section--inverse::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(50% 80% at 100% 0%, rgb(255 140 110 / 0.22), transparent 70%), radial-gradient(40% 70% at 0% 100%, rgb(79 193 183 / 0.18), transparent 70%); }
+.section--inverse .section-heading .mono .num { color: var(--color-pop); }
+.section--inverse .btn--primary { background: var(--color-pop); color: var(--color-on-pop); }
+.section--inverse .btn--primary:hover { background: color-mix(in srgb, var(--color-pop) 85%, white); color: var(--color-on-pop); box-shadow: 0 8px 22px -10px var(--color-pop); }
+.section--inverse .btn--secondary { background: transparent; }
+.section--inverse .btn--secondary:hover { border-color: var(--color-pop); color: var(--color-inverse-text); }
+.section--inverse :focus-visible { outline-color: var(--color-pop); }
+.section--inverse .contact-row > a:hover .icon, .section--inverse .contact-row > a:hover .contact-row__value { color: var(--color-pop); }
 .contact__grid { display: grid; gap: var(--space-7); }
 .contact__lead { font-size: var(--text-lg); color: var(--color-text-muted); margin-top: var(--space-4); max-width: 44ch; }
 .contact-rows { list-style: none; padding: 0; border-top: 1px solid var(--color-border); }
@@ -366,7 +402,7 @@ section[id] { scroll-margin-top: calc(var(--header-h) + 16px); }
   .project-card:hover, .research-card:hover, .pillar:hover { transform: none !important; }
   .project-card:hover .project-card__media > * { transform: none !important; }
   .dot::after { display: none; }
-  .marker { animation: none !important; background-size: 100% 0.36em !important; }
+  .marker { animation: none !important; background-size: 100% var(--marker-h) !important; }
   [data-enter], .spec-card dl > div, .mobile-nav li { animation: none !important; }
   .scroll-progress, .timeline__progress { animation-duration: auto !important; }
 }
@@ -374,7 +410,7 @@ section[id] { scroll-margin-top: calc(var(--header-h) + 16px); }
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
-<p class="proto-banner mono">Design prototype rev. 2 · placeholder content · <span class="slot">dashed</span> = needs confirmed content · headline is a draft</p>
+<p class="proto-banner mono">Design prototype rev. 3 · placeholder content · <span class="slot">dashed</span> = needs confirmed content · headline is a draft</p>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
@@ -459,13 +495,13 @@ section[id] { scroll-margin-top: calc(var(--header-h) + 16px); }
   <!-- ABOUT -->
   <section class="section" id="about" aria-labelledby="about-title">
     <div class="container">
-      <div class="section-heading" data-reveal><span class="mono"><span aria-hidden="true">01 · </span>About</span><h2 id="about-title">Where data and the web meet</h2></div>
+      <div class="section-heading" data-reveal><span class="mono"><span class="num" aria-hidden="true">01 · </span>About</span><h2 id="about-title">Where data and the web meet</h2></div>
       <div class="about__prose" data-reveal>
         <p><span class="slot">Paragraph one: why I chose Web &amp; Data Science and how analysing data, building interfaces and testing connect for me. Concrete, in my own words.</span></p>
         <p><span class="slot">Paragraph two: the kind of problems I like working on and what I'm currently going deeper into. No logistics here. Role type, location and languages live in the profile card.</span></p>
       </div>
       <ol class="pillars" role="list" data-reveal>
-        <li class="pillar"><div class="pillar__head"><span class="pillar__icon" aria-hidden="true"><svg class="icon"><use href="#i-chart"/></svg></span><h3>Analyse</h3><span class="mono" aria-hidden="true">01</span></div><p><span class="slot">Clean and explore datasets, build dashboards in ‹Power BI›, and explain what the numbers actually show.</span></p></li>
+        <li class="pillar pillar--data"><div class="pillar__head"><span class="pillar__icon" aria-hidden="true"><svg class="icon"><use href="#i-chart"/></svg></span><h3>Analyse</h3><span class="mono" aria-hidden="true">01</span></div><p><span class="slot">Clean and explore datasets, build dashboards in ‹Power BI›, and explain what the numbers actually show.</span></p></li>
         <li class="pillar"><div class="pillar__head"><span class="pillar__icon" aria-hidden="true"><svg class="icon"><use href="#i-code"/></svg></span><h3>Build</h3><span class="mono" aria-hidden="true">02</span></div><p>Turn designs into accessible, responsive web interfaces with HTML, CSS and JavaScript.</p></li>
         <li class="pillar"><div class="pillar__head"><span class="pillar__icon" aria-hidden="true"><svg class="icon"><use href="#i-check"/></svg></span><h3>Test</h3><span class="mono" aria-hidden="true">03</span></div><p>Check that it works: test cases, automated end-to-end tests, and the edge cases others skip.</p></li>
       </ol>
@@ -475,13 +511,13 @@ section[id] { scroll-margin-top: calc(var(--header-h) + 16px); }
   <!-- PROJECTS -->
   <section class="section" id="projects" aria-labelledby="projects-title">
     <div class="container">
-      <div class="section-heading" data-reveal><span class="mono"><span aria-hidden="true">02 · </span>Projects</span><h2 id="projects-title">Selected work</h2><p>Data and web projects, ordered by relevance. Each links to its code.</p></div>
+      <div class="section-heading" data-reveal><span class="mono"><span class="num" aria-hidden="true">02 · </span>Projects</span><h2 id="projects-title">Selected work</h2><p>Data and web projects, ordered by relevance. Each links to its code.</p></div>
       <div class="featured">
         <article class="project-card" data-reveal>
           <div class="project-card__body">
             <div class="project-card__media" aria-hidden="true"><span class="mono">dashboard screenshot 16:10</span></div>
             <div>
-              <ul class="tags" aria-label="Categories"><li class="tag">Data analytics</li></ul>
+              <ul class="tags" aria-label="Categories"><li class="tag tag--data">Data analytics</li></ul>
               <h3><a href="#"><span class="slot">‹Data / Power BI project title›</span></a></h3>
               <p class="project-card__summary"><span class="slot">One sentence: which dataset, which question, what the dashboard shows. Maximum 25 words.</span></p>
               <p class="project-card__role"><b>Role</b><span class="slot">‹What I did›</span></p>
@@ -494,7 +530,7 @@ section[id] { scroll-margin-top: calc(var(--header-h) + 16px); }
           <div class="project-card__body">
             <div class="project-card__media" aria-hidden="true"><span class="mono">screenshot 16:10</span></div>
             <div>
-              <ul class="tags" aria-label="Categories"><li class="tag">Frontend</li><li class="tag">Testing</li></ul>
+              <ul class="tags" aria-label="Categories"><li class="tag tag--web">Frontend</li><li class="tag tag--web">Testing</li></ul>
               <h3><a href="#">Bilingual portfolio website</a></h3>
               <p class="project-card__summary">This site: a static, accessible EN/DE portfolio with documented planning, automated end-to-end and accessibility tests, and CI deployment.</p>
               <p class="project-card__role"><b>Role</b>Planning, design, implementation, testing</p>
@@ -520,7 +556,7 @@ section[id] { scroll-margin-top: calc(var(--header-h) + 16px); }
   <!-- RESEARCH -->
   <section class="section section--band" id="research" aria-labelledby="research-title">
     <div class="container">
-      <div class="section-heading" data-reveal><span class="mono"><span aria-hidden="true">03 · </span>Research</span><h2 id="research-title">Research &amp; academic work</h2></div>
+      <div class="section-heading" data-reveal><span class="mono"><span class="num" aria-hidden="true">03 · </span>Research</span><h2 id="research-title">Research &amp; academic work</h2></div>
       <div class="research-grid">
         <article class="research-card" data-reveal style="--i:0">
           <p class="mono muted slot">Research Lab · ‹period›</p>
@@ -550,9 +586,9 @@ section[id] { scroll-margin-top: calc(var(--header-h) + 16px); }
   <!-- SKILLS -->
   <section class="section" id="skills" aria-labelledby="skills-title">
     <div class="container">
-      <div class="section-heading" data-reveal><span class="mono"><span aria-hidden="true">04 · </span>Skills</span><h2 id="skills-title">Skills, with context</h2><p>Where each skill was used, instead of a self-rating.</p></div>
+      <div class="section-heading" data-reveal><span class="mono"><span class="num" aria-hidden="true">04 · </span>Skills</span><h2 id="skills-title">Skills, with context</h2><p>Where each skill was used, instead of a self-rating.</p></div>
       <div class="skills-grid" data-reveal>
-        <div class="skill-group"><h3>Data &amp; Analytics</h3><ul><li><b class="slot">Power BI</b><span class="slot">‹project›</span></li><li><b class="slot">SQL</b><span class="slot">‹context›</span></li><li><b class="slot">‹Python / Excel›</b><span class="slot">‹context›</span></li><li><b class="slot">Data visualisation</b><span class="slot">‹context›</span></li></ul></div>
+        <div class="skill-group skill-group--data"><h3>Data &amp; Analytics</h3><ul><li><b class="slot">Power BI</b><span class="slot">‹project›</span></li><li><b class="slot">SQL</b><span class="slot">‹context›</span></li><li><b class="slot">‹Python / Excel›</b><span class="slot">‹context›</span></li><li><b class="slot">Data visualisation</b><span class="slot">‹context›</span></li></ul></div>
         <div class="skill-group"><h3>Frontend</h3><ul><li><b>JavaScript</b><span class="slot">used in ‹project›</span></li><li><b>HTML &amp; CSS</b><span>this website</span></li><li><b>Responsive design</b><span>this website</span></li><li><b>Accessibility (WCAG)</b><span>this website</span></li></ul></div>
         <div class="skill-group"><h3>Testing &amp; QA</h3><ul><li><b>Playwright</b><span>E2E tests for this website</span></li><li><b>Cypress</b><span>currently learning</span></li><li><b>Selenium (C#, NUnit)</b><span>currently learning</span></li><li><b class="slot">‹Test design›</b><span class="slot">‹context›</span></li></ul></div>
         <div class="skill-group"><h3>Tools &amp; Workflow</h3><ul><li><b>Git &amp; GitHub</b><span>all projects</span></li><li><b>GitHub Actions</b><span>CI for this website</span></li><li><b class="slot">‹tool›</b><span class="slot">‹context›</span></li></ul></div>
@@ -563,7 +599,7 @@ section[id] { scroll-margin-top: calc(var(--header-h) + 16px); }
   <!-- EXPERIENCE -->
   <section class="section" id="experience" aria-labelledby="exp-title">
     <div class="container">
-      <div class="section-heading" data-reveal><span class="mono"><span aria-hidden="true">05 · </span>Experience</span><h2 id="exp-title">Experience &amp; education</h2></div>
+      <div class="section-heading" data-reveal><span class="mono"><span class="num" aria-hidden="true">05 · </span>Experience</span><h2 id="exp-title">Experience &amp; education</h2></div>
       <div class="timeline-wrap">
       <span class="timeline__progress" aria-hidden="true"></span>
       <ol class="timeline" role="list">
@@ -576,7 +612,7 @@ section[id] { scroll-margin-top: calc(var(--header-h) + 16px); }
   </section>
 
   <!-- CONTACT -->
-  <section class="section section--band" id="contact" aria-labelledby="contact-title">
+  <section class="section section--inverse" id="contact" aria-labelledby="contact-title">
     <div class="container contact__grid">
       <div data-reveal>
         <div class="section-heading" style="margin-bottom:0"><span class="mono"><span aria-hidden="true">06 · </span>Contact</span><h2 id="contact-title">Get in touch</h2></div>
@@ -678,7 +714,8 @@ section[id] { scroll-margin-top: calc(var(--header-h) + 16px); }
       cols = Math.ceil(w / CELL) + 1; rows = Math.ceil(h / CELL) + 1;
       vals = new Float32Array(cols * rows);
     }
-    function readColor() { color = getComputedStyle(root).getPropertyValue('--color-accent').trim() || color; }
+    let pop = '#F26B4A';
+    function readColor() { const cs = getComputedStyle(root); color = cs.getPropertyValue('--color-accent').trim() || color; pop = cs.getPropertyValue('--color-pop').trim() || pop; }
     function sample(t) {
       const m = Math.max(w, h);
       const B = blobs.map((b) => ({ x: w * (0.55 + 0.42 * Math.sin(b.px + t * b.sx)), y: h * (0.5 + 0.45 * Math.cos(b.py + t * b.sy)), r2: (b.r * m) ** 2, a: b.a }));
@@ -696,7 +733,8 @@ section[id] { scroll-margin-top: calc(var(--header-h) + 16px); }
     }
     function draw() {
       ctx.clearRect(0, 0, w, h);
-      ctx.strokeStyle = color; ctx.lineWidth = 1;
+      const g = ctx.createLinearGradient(w * 0.1, 0, w * 0.9, h); g.addColorStop(0, color); g.addColorStop(0.45, color); g.addColorStop(1, pop);
+      ctx.strokeStyle = g; ctx.lineWidth = 1;
       LEVELS.forEach((L, li) => {
         ctx.globalAlpha = 0.12 + li * 0.045;
         ctx.beginPath();
