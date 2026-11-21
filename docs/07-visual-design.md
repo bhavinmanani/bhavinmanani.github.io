@@ -2,8 +2,8 @@
 
 | | |
 |---|---|
-| **Version** | 0.2 (rev. 2 after owner review, for approval) |
-| **Date** | 2026-11-19 |
+| **Version** | 0.3 (rev. 3 colour palette, for approval) |
+| **Date** | 2026-11-21 |
 | **Depends on** | [03 — UX/UI Design](03-ux-ui-design.md), [05 — Components & Interactions](05-components-interactions.md) |
 | **Prototype** | [`docs/design/prototype/index.html`](design/prototype/index.html), opens directly in a browser |
 
@@ -23,6 +23,7 @@ Doc 03's rules and tokens were applied to a **static, single-file design prototy
 | Rev. | Date | Change |
 |---|---|---|
 | 1 | 2026-11-18 | First prototype: layout, tokens, responsive behaviour |
+| 3 | 2026-11-21 | Owner request: add colour, based on colour combinations from two design reels the owner shared. **Warm Ivory + Deep Teal + Coral** applied (see §2.2). |
 | 2 | 2026-11-19 | Owner review: (a) more visual appeal, with a background and a few tasteful animations, classic rather than flashy; (b) the profile read as too frontend-focused, so data analytics was raised to equal weight; (c) location generalised for international remote applications; (d) About and the profile card repeated content, so each fact now has one home. |
 
 ### 2.1 What changed in rev. 2
@@ -36,22 +37,42 @@ Doc 03's rules and tokens were applied to a **static, single-file design prototy
 | About and profile repeat each other | The About "quick facts" list was removed. About now holds the story (why, what interests me) and the three pillars. All logistics live only in the spec card (06 §1.1). The hero status line shows only availability. |
 | Visual rhythm | Research and Contact sit on a subtly different band colour. Small brand mark (initials) in the header. |
 
+### 2.2 What changed in rev. 3 (colour)
+
+**Combinations reviewed** (from the two reels the owner shared, both about "the one accent colour that makes a design memorable"):
+
+| # | Combination | Verdict for this portfolio |
+|---|---|---|
+| 1 | Midnight Black + Electric Cobalt Blue + Acid Lime | Striking, but loud and "tech product"-like. Lime is hard to make accessible on light backgrounds. |
+| 2 | Pastel Orchid Pink + Deep Eggplant Violet + Signal Orange | Fashion/editorial mood. Doesn't fit a data/QA profile. |
+| 3 | Muted Sage Grey + Warm Cream Beige + Deep Burgundy | Elegant but moody. Burgundy reads as luxury or wine. |
+| 4 | Midnight Black + Pure White + Vibrant Golden Yellow | Bold, agency-like. Would replace the whole validated palette. |
+| 5 | **Warm Ivory + Deep Teal Green + Coral Orange** | ✅ **Chosen.** Almost identical to the validated teal palette, plus coral as the memorable accent. Warm, classic, professional. |
+
+**Applied:**
+- **Background:** warm ivory page. Soft teal (top-right) and coral (bottom-left, centre) radial glows behind the hero, fading into the page. Contour lines shade from teal to coral.
+- **Coral accents in small doses:** headline highlighter (a thin solid stroke in dark mode), section numbers, gradient (teal → coral) on the nav indicator, scroll progress, section-label rules, pillar top lines and the timeline line.
+- **Colour-coding:** coral = data (data tags, "Analyse" icon, Data & Analytics underline), teal = web and testing.
+- **Deep-teal Contact section** with ivory text, soft glows and a coral *Send an email* button, a warm, confident close to the page.
+- Project screenshot placeholders get a faint teal → coral tint. Text selection is coral-tinted.
+- Exact tokens and contrast values: 03 §3.
+
 **References reviewed** (ideas only, nothing copied): yan-holtz.com, a data-viz motif as background and a numbered list style · joshwcomeau.com, small moments of delight · brittanychiang.com, calm layout and a nav indicator that responds to scrolling · portfolio-ideas.vercel.app, a broad survey.
 
 ## 3. Desktop design (≥ 1024 px)
 
 | Light | Dark |
 |---|---|
-| ![Desktop hero, light](design/screenshots/desktop-1440-hero.png) | ![Desktop hero, dark](design/screenshots/desktop-1440-hero-dark.png) |
+| ![Desktop hero, light](design/screenshots/desktop-1440-hero.jpg) | ![Desktop hero, dark](design/screenshots/desktop-1440-hero-dark.jpg) |
 
-Full page: [light](design/screenshots/desktop-1440-full.png) · [dark](design/screenshots/desktop-1440-full-dark.png)
+Full page: [light](design/screenshots/desktop-1440-full.jpg) · [dark](design/screenshots/desktop-1440-full-dark.jpg)
 
 | Area | Decision |
 |---|---|
 | **Large-screen layout** | Content capped at 1200 px and centred. On 1440/1920 screens only the margins grow. The contour field spans the full hero width. |
 | **Navigation** | 64 px sticky header: brand mark + name · 5 section links with a sliding active indicator · `EN \| DE` · theme toggle · *Contact*. Border and a scroll-progress line appear after scrolling. |
 | **Hero** | 7/5 split. Left: availability → name → two-part headline with highlighter strokes → summary → 3 CTAs → core stack. Right: spec card (slightly translucent over the contour lines). |
-| **Section spacing** | 128 px vertical padding. Mono label with a drawn accent line, h2, optional intro. Research and Contact on a band colour. |
+| **Section spacing** | 128 px vertical padding. Mono label (coral number + teal → coral rule), h2, optional intro. Research on a warm band. Contact on deep teal (inverse). |
 | **Project grid** | Full-width featured cards (screenshot beside text), lifting with an accent border and image zoom on hover. "Other projects" as a two-column compact list. |
 | **About** | Story paragraphs, then three pillar cards (Analyse · Build · Test). |
 | **Research** | Three columns for three items. Cards lift on hover. |
@@ -60,7 +81,7 @@ Full page: [light](design/screenshots/desktop-1440-full.png) · [dark](design/sc
 
 ## 4. Tablet design (768–1023 px)
 
-![Tablet 768](design/screenshots/tablet-768-full.png)
+![Tablet 768](design/screenshots/tablet-768-full.jpg)
 
 | Area | Change from desktop |
 |---|---|
@@ -73,9 +94,9 @@ Full page: [light](design/screenshots/desktop-1440-full.png) · [dark](design/sc
 
 | First screen, 320 × 568 (incl. prototype banner) | Menu open, 375 px |
 |---|---|
-| ![Mobile 320 first screen](design/screenshots/mobile-320-first-screen.png) | ![Mobile menu open](design/screenshots/mobile-375-menu-open.png) |
+| ![Mobile 320 first screen](design/screenshots/mobile-320-first-screen.jpg) | ![Mobile menu open](design/screenshots/mobile-375-menu-open.jpg) |
 
-Full page at 375 px: [mobile-375-full.png](design/screenshots/mobile-375-full.png)
+Full page at 375 px: [mobile-375-full.jpg](design/screenshots/mobile-375-full.jpg)
 
 | Area | Decision |
 |---|---|
@@ -114,13 +135,15 @@ Full page at 375 px: [mobile-375-full.png](design/screenshots/mobile-375-full.pn
 
 | Check | Result |
 |---|---|
-| Background cost per frame (sample + draw) | 0.63 ms at 1280 px, 1.39 ms at 1920 px (budget < 2 ms) |
+| Background cost per frame (sample + draw) | 0.63 ms at 1280 px, 1.39 ms at 1920 px. Rev. 3 with gradient stroke: 1.07 ms at 1440 px (budget < 2 ms) |
 | Background auto-stop | Running at 0.5 s, stopped by 6.5 s after load |
 | Pointer restart / stop | Restarts on pointer move, stopped again 3.7 s later |
-| Reduced motion (Chrome `--force-prefers-reduced-motion`, no `?static`) | All content visible, highlighter shown, background static. See [reduced-motion-hero.png](design/screenshots/reduced-motion-hero.png) |
+| Reduced motion (Chrome `--force-prefers-reduced-motion`, no `?static`) | All content visible, highlighter shown, background static. See [reduced-motion-hero.jpg](design/screenshots/reduced-motion-hero.jpg) |
 | Console errors | None |
 
-**New colour pairs** (WCAG formula): text on band 15.4 / 14.7, muted on band 6.1 / 7.6, accent on band 5.3 / 8.3, text on highlighter 13.0 / 9.7, brand mark 6.1 / 8.6 (light / dark). All pass AA.
+**Rev. 3 palette:** all text pairs ≥ 4.5:1 and UI pairs ≥ 3:1 in both themes. Full list in 03 §3. Overflow re-checked at 320, 768 and 1440 px after the palette change: none. No console errors.
+
+**Rev. 2 colour pairs** (WCAG formula): text on band 15.4 / 14.7, muted on band 6.1 / 7.6, accent on band 5.3 / 8.3, text on highlighter 13.0 / 9.7, brand mark 6.1 / 8.6 (light / dark). All pass AA.
 
 **Still to verify in Phase 4/QA:** German labels in the 768 px nav, real content lengths, 200% zoom, landscape phones, Safari/WebKit (scroll-driven animations degrade to static there if unsupported), Firefox (no scroll-driven animations, so static fallbacks), keyboard and screen-reader passes, real-device frame rate of the background. These go into `docs/08-test-plan.md`.
 
@@ -130,7 +153,7 @@ Full page at 375 px: [mobile-375-full.png](design/screenshots/mobile-375-full.pn
 |---|---|---|
 | V-1 | Profile photo (inventory A6)? | No photo |
 | V-2 | Featured projects without a screenshot | Text-only card variant, never a fake image |
-| V-3 | Accent colour teal `#0B6E69` / `#4FC1B7` | Keep |
+| V-3 | Palette Warm Ivory + Deep Teal + Coral (rev. 3) | Keep |
 | V-4 | Typeface IBM Plex Sans + Mono | Keep |
 | V-5 | Headline draft "Web interfaces that work. Data that answers questions." | Keep as draft until the content phase |
 | V-6 | Contour background intensity (currently subtle) | Keep |

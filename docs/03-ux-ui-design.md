@@ -39,23 +39,37 @@ The profile combines **building** (frontend), **verifying** (testing/QA) and **m
 
 Semantic tokens: components use roles (`--color-text`), never raw values.
 
+**Palette (rev. 3, 2026-11-19): Warm Ivory + Deep Teal + Coral.** Chosen from the colour combinations the owner shared (two "one accent colour" design reels: black/cobalt/lime, orchid/eggplant/orange, sage/cream/burgundy, black/white/gold, ivory/teal/coral). Ivory + teal + coral is the closest match to the already-validated teal palette. Coral adds the "one unexpected colour" that gives the design warmth and character, while black/lime or pink/orange would feel loud for a data/QA profile.
+
 | Token | Light | Dark | Use |
 |---|---|---|---|
-| `--color-bg` | `#F7F7F4` | `#101214` | Page background |
-| `--color-surface` | `#FFFFFF` | `#171A1D` | Cards, panels |
-| `--color-surface-muted` | `#EFEFEA` | `#1E2226` | Tags, code, image placeholders |
-| `--color-text` | `#17191C` | `#E7E8EA` | Body and headings |
-| `--color-text-muted` | `#545A61` | `#A3A9B0` | Metadata, secondary text |
-| `--color-border` | `#DCDCD5` | `#2B3036` | Decorative dividers, card borders |
-| `--color-border-strong` | `#7D8288` | `#6B727A` | Input/control borders (≥ 3:1) |
-| `--color-accent` | `#0B6E69` | `#4FC1B7` | Primary buttons, links on hover, active nav, focus ring |
+| `--color-bg` | `#F8F5EE` (warm ivory) | `#0E1413` | Page background |
+| `--color-surface` | `#FFFFFF` | `#151D1C` | Cards, panels |
+| `--color-surface-muted` | `#F0ECE3` | `#1C2625` | Tags, code, image placeholders |
+| `--color-band` | `#F2EEE5` | `#111A19` | Alternating section band (Research) |
+| `--color-text` | `#17191C` | `#E8EAE6` | Body and headings |
+| `--color-text-muted` | `#545A5D` | `#A3ABA8` | Metadata, secondary text |
+| `--color-border` | `#E2DDD2` | `#26302F` | Decorative dividers, card borders |
+| `--color-border-strong` | `#7D8288` | `#6B7572` | Input/control borders (≥ 3:1) |
+| `--color-accent` | `#0B6E69` (deep teal) | `#4FC1B7` | Primary buttons, links on hover, active nav, focus ring, "web/testing" tint |
 | `--color-accent-hover` | `#08524E` | `#7AD3CB` | Hover/pressed state of accent |
 | `--color-on-accent` | `#FFFFFF` | `#0B1413` | Text on accent backgrounds, brand mark |
-| `--color-band` | `#F0F0EB` | `#14171A` | Alternating section band (Research, Contact) for rhythm |
-| `--color-marker` | accent at 16% | accent at 24% | Headline highlighter stroke |
+| `--color-pop` | `#F26B4A` (coral) | `#FF8C6E` | **Decoration only** in light mode: highlighter, gradient ends, glows, data tint, primary button on the inverse section |
+| `--color-pop-text` | `#B4421E` | `#FF9B80` | Coral used as text (section numbers, data icon) |
+| `--color-on-pop` | `#17191C` | `#0E1413` | Text on coral buttons |
+| `--color-inverse` | `#0E4B45` | `#123B36` | Deep-teal Contact section background |
+| `--color-inverse-text` / `-muted` | `#F8F5EE` / `#B5D0CA` | `#EEF3F0` / `#A9C9C3` | Text on the inverse section |
+| `--color-marker` | coral at 24% (highlighter) | solid coral, thin underline | Headline emphasis (dark mode uses a thin solid stroke, because translucent coral turns brown on dark) |
+| `--grad-accent` | teal → coral | teal → coral | Nav indicator, scroll progress, section-label rule, pillar top line, timeline progress |
+| `--glow-a` / `--glow-b` | teal 14% / coral 13% | teal 12% / coral 10% | Soft radial colour glows behind the hero and in the Contact section |
 
-- Accent: a deep teal. It isn't a "default blue", it reads as technical and calm, and it doesn't clash with the green/red pass/fail colours of testing tools.
-- Computed contrast (WCAG formula), light / dark: text on bg **16.4 / 15.3**, muted text on bg **6.5 / 7.9**, muted text on surface-muted **6.0 / 6.8**, accent on bg **5.7 / 8.6**, on-accent text on accent **6.1 / 8.6**, strong border on bg **3.6 / 3.9**. All pairs meet AA (4.5:1 text, 3:1 UI). They will be re-checked in the browser in Phase 3.
+**Colour roles**
+- **Teal** carries actions and structure (buttons, focus, links, active states). It isn't a "default blue", it reads as technical and calm, and it doesn't clash with the green/red pass/fail colours of testing tools.
+- **Coral** is the accent people remember: it appears in small doses (highlights, gradient ends, glows, section numbers) and marks **data** content (data tags, the "Analyse" pillar icon, the Data & Analytics skill underline). Teal marks web/testing content. Category tags always carry text, so colour is never the only signal.
+- **Inverse section:** Contact sits on deep teal with ivory text and a coral primary button, a strong, warm close to the page.
+
+**Computed contrast** (WCAG formula, light / dark): text on bg **16.2 / 15.4**, muted on bg **6.4 / 7.9**, muted on surface-muted **5.9 / 6.6**, muted on band **6.1 / 7.6**, accent on bg **5.6 / 8.6**, accent on band **5.3 / 8.1**, on-accent on accent **6.1 / 8.6**, strong border on bg **3.6 / 3.9**, coral text on bg **5.2 / 9.1**, inverse text on inverse **9.1 / 11.0**, inverse muted on inverse **6.1 / 6.9**, text on coral button **5.9 / 8.2**, coral button edge on inverse **3.3 / 5.4**. All text pairs ≥ 4.5:1 and UI pairs ≥ 3:1. Light coral on ivory (2.8:1) is used only for decoration, never for text or meaningful UI.
+
 - Colour is never the only signal. Links are underlined, the active nav item has an indicator bar, and states have text or icon cues.
 
 ## 4. Typography
@@ -204,7 +218,7 @@ Four groups. Each group is a heading plus a list of **skill → context** rows (
 - Entry type (work / education / course) shown as a small mono label.
 
 ### 8.9 Contact
-Short heading plus one sentence (what to contact about), followed by a list of large contact rows (icon · label · value · action). Each row is at least 56 px high. The email row has a *Copy* button [N].
+**Inverse section** (deep teal, ivory text, soft coral/teal glows, coral primary button). Short heading plus one sentence (what to contact about), followed by a list of large contact rows (icon · label · value · action). Each row is at least 56 px high. The email row has a *Copy* button [N].
 
 ### 8.10 Navigation
 - **Header:** 64 px high, `--color-bg` with a 1 px bottom border that appears once the page scrolls. Slightly translucent with backdrop blur, falling back to solid where unsupported.
@@ -253,7 +267,7 @@ Under `prefers-reduced-motion: reduce`, durations for movement drop to 0, while 
 
 | Element | Look | Motion | Reduced motion |
 |---|---|---|---|
-| **Hero contour field** | 8 iso-lines in the accent colour, 12–44% opacity, 1 px, masked to fade towards the edges and bottom, behind the hero only | Drifts for **5 s** after load (tapering to a stop), afterwards moves only while the pointer moves over the hero (a soft bump follows the cursor), then settles within 2.5 s. ~30 fps, paused off-screen. | One static frame |
+| **Hero contour field** | 8 iso-lines shading from teal to coral (diagonal gradient), over soft teal/coral radial glows, 12–44% opacity, 1 px, masked to fade towards the edges and bottom, behind the hero only | Drifts for **5 s** after load (tapering to a stop), afterwards moves only while the pointer moves over the hero (a soft bump follows the cursor), then settles within 2.5 s. ~30 fps, paused off-screen. | One static frame |
 | **Hero entrance** | Status → name → headline → summary → CTAs → stack, spec card rows after | Fade + 10 px rise, 600 ms, 70 ms stagger, once. Finished within ~900 ms. | Shown immediately |
 | **Headline highlight** | Translucent accent "marker" under two key phrases | Draws left→right, 800 ms, after the headline appears | Shown fully, no animation |
 | **Sliding nav indicator** | 2 px accent bar under the active link | Slides and resizes between links (250 ms) | Jumps without sliding |

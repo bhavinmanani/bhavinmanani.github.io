@@ -110,7 +110,7 @@ Component names match the files planned in 04 §5. Visual rules live in 03. This
 | `Research` | `research` (public only) | `h2` | Rendered only if ≥ 1 public item. |
 | `Skills` | `skills` | `h2` | 4 × `SkillGroup`. |
 | `Timeline` | `timeline` | `h2` | Section `id="experience"` either way. Title switches to "Education" if there are no work entries (01 F-51). |
-| `Contact` | `profile` | `h2` | One sentence + `<ul>` of `ContactRow`s + CV button(s). |
+| `Contact` | `profile` | `h2` | Inverse (deep teal) section. One sentence + `<ul>` of `ContactRow`s + CV button(s). The section overrides the colour tokens locally (text, muted, border, accent → inverse values), so the same components work on it unchanged. |
 
 ---
 
