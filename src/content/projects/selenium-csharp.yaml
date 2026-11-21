@@ -1,0 +1,13 @@
+# Public learning repository (verified on GitHub). Labelled as learning work, never featured.
+order: 10
+learning: true
+categories: [testing]
+title:
+  en: Selenium C# automation
+  de: Selenium-Automatisierung mit C#
+summary:
+  en: WebDriver setup, UI interactions and first NUnit tests.
+  de: WebDriver-Einrichtung, UI-Interaktionen und erste NUnit-Tests.
+tech: ['C#', Selenium, NUnit]
+links:
+  repo: https://github.com/bhavinmanani/Selenium-CSharp-Automation-Learning

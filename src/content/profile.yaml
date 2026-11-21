@@ -1,0 +1,88 @@
+# Profile: single entry. Every "TODO:" must be replaced with confirmed information before a
+# production build will succeed (see docs/00 inventory questionnaire and docs/06 §1.1:
+# each fact has exactly one home on the page).
+main:
+  name: Bhavin Manani
+  # Draft headline (docs/07 V-5); parts with mark: true get the highlighter.
+  headline:
+    en:
+      - text: 'Web interfaces that '
+      - text: work
+        mark: true
+      - text: '. Data that '
+      - text: answers questions
+        mark: true
+      - text: .
+    de:
+      - text: 'Weboberflächen, die '
+      - text: funktionieren
+        mark: true
+      - text: '. Daten, die '
+      - text: Antworten liefern
+        mark: true
+      - text: .
+  availability:
+    en: 'TODO: Available from <month year>'
+    de: 'TODO: Verfügbar ab <Monat Jahr>'
+  summary:
+    en: 'TODO: Web & Data Science student at <University>. I analyse data, build web interfaces and test that they hold up.'
+    de: 'TODO: Studium Web & Data Science an der <Universität>. Ich analysiere Daten, entwickle Weboberflächen und teste, dass sie halten.'
+  roles:
+    en: Data analytics · Frontend · QA
+    de: Datenanalyse · Frontend · QA
+  jobTypes:
+    en: 'TODO: Working student · Internship · Junior'
+    de: 'TODO: Werkstudent · Praktikum · Junior'
+  location:
+    en: 'TODO: Germany · open to remote roles worldwide'
+    de: 'TODO: Deutschland · offen für Remote-Stellen weltweit'
+  languages:
+    en: 'TODO: German <level> · English <level>'
+    de: 'TODO: Deutsch <Niveau> · Englisch <Niveau>'
+  studying:
+    en: 'TODO: <Degree> Web & Data Science'
+    de: 'TODO: <Abschluss> Web & Data Science'
+  coreStack:
+    - 'TODO: Power BI'
+    - 'TODO: SQL'
+    - JavaScript
+    - HTML & CSS
+    - Cypress
+    - Selenium
+  about:
+    en:
+      - 'TODO: Paragraph one. Why I chose Web & Data Science and how analysing data, building interfaces and testing connect for me.'
+      - 'TODO: Paragraph two. The kind of problems I like working on and what I am going deeper into right now (no logistics; those live in the profile card).'
+    de:
+      - 'TODO: Absatz eins. Warum ich Web & Data Science gewählt habe und wie Datenanalyse, Entwicklung und Testen für mich zusammenhängen.'
+      - 'TODO: Absatz zwei. Welche Probleme mich interessieren und womit ich mich gerade tiefer beschäftige (keine Eckdaten; die stehen in der Profilkarte).'
+  pillars:
+    - id: analyse
+      title:
+        en: Analyse
+        de: Analysieren
+      text:
+        en: 'TODO: Clean and explore datasets, build dashboards in Power BI, and explain what the numbers actually show.'
+        de: 'TODO: Datensätze bereinigen und untersuchen, Dashboards in Power BI bauen und erklären, was die Zahlen wirklich zeigen.'
+    - id: build
+      title:
+        en: Build
+        de: Entwickeln
+      text:
+        en: Turn designs into accessible, responsive web interfaces with HTML, CSS and JavaScript.
+        de: Entwürfe in barrierearme, responsive Weboberflächen mit HTML, CSS und JavaScript umsetzen.
+    - id: test
+      title:
+        en: Test
+        de: Testen
+      text:
+        en: 'Check that it works: test cases and automated end-to-end tests.'
+        de: 'Prüfen, dass es funktioniert: Testfälle und automatisierte End-to-End-Tests.'
+  contactLead:
+    en: Have a role in data analytics, frontend development or QA? I'd like to hear about it.
+    de: Sie haben eine Stelle in Datenanalyse, Frontend-Entwicklung oder QA? Ich freue mich auf Ihre Nachricht.
+  links:
+    email: 'TODO: email address'
+    github: https://github.com/bhavinmanani
+    linkedin: 'TODO: LinkedIn URL'
+    source: https://github.com/bhavinmanani/bhavinmanani.github.io

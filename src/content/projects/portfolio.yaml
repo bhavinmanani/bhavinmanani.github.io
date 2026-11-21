@@ -1,0 +1,15 @@
+order: 2
+featured: true
+categories: [web, testing]
+title:
+  en: Bilingual portfolio website
+  de: Zweisprachige Portfolio-Website
+summary:
+  en: 'This site: a static, accessible EN/DE portfolio with documented planning, automated end-to-end and accessibility tests, and CI deployment.'
+  de: 'Diese Website: ein statisches, barrierearmes EN/DE-Portfolio mit dokumentierter Planung, automatisierten End-to-End- und Barrierefreiheitstests und CI-Deployment.'
+role:
+  en: Planning, design, implementation, testing
+  de: Planung, Design, Umsetzung, Tests
+tech: [Astro, TypeScript, CSS, Playwright, GitHub Actions]
+links:
+  repo: https://github.com/bhavinmanani/bhavinmanani.github.io
