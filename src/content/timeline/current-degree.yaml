@@ -1,0 +1,9 @@
+# Placeholder (docs/00 inventory B1–B4).
+type: education
+title: { en: 'TODO: <Degree> Web & Data Science', de: 'TODO: <Abschluss> Web & Data Science' }
+org: 'TODO: University'
+location: { en: 'TODO: City', de: 'TODO: Stadt' }
+start: 'TODO: YYYY-MM'
+points:
+  en: ['TODO: Focus: <modules>']
+  de: ['TODO: Schwerpunkte: <Module>']

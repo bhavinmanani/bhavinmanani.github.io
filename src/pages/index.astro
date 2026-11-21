@@ -1,6 +1,16 @@
 ---
-// Temporary page so the project builds during setup.
+// Temporary page: loads every collection so the build validates all content.
 // Replaced by the language-redirect root page in the layout step (docs/02 §4).
+import { getProfile, getProjects, getResearch, getSkills, getTimeline } from '../lib/content';
+
+const profile = await getProfile();
+const { all } = await getProjects();
+const counts = {
+  projects: all.length,
+  research: (await getResearch()).length,
+  skills: (await getSkills()).length,
+  timeline: (await getTimeline()).length,
+};
 ---
 
 <!doctype html>
@@ -9,9 +19,9 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex" />
-    <title>Portfolio · setup</title>
+    <title>{profile.name} · setup</title>
   </head>
   <body>
-    <p>Project setup complete. Pages follow in the next steps.</p>
+    <pre>{JSON.stringify(counts)}</pre>
   </body>
 </html>

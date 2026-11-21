@@ -10,8 +10,10 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro check && astro build",
+    "build:preview": "ALLOW_PLACEHOLDERS=true astro check && ALLOW_PLACEHOLDERS=true astro build",
     "preview": "astro preview",
     "check": "astro check",
+    "check:preview": "ALLOW_PLACEHOLDERS=true astro check",
     "format": "prettier --write .",
     "format:check": "prettier --check ."
   },
