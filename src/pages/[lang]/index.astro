@@ -1,0 +1,75 @@
+---
+/**
+ * Home page, one per language: /en/ and /de/ (docs/02 §2–3).
+ * Sections are added step by step; this version provides the structure and navigation targets.
+ */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Section from '../../components/ui/Section.astro';
+import { langs, localize, useTranslations, type Lang } from '../../i18n/utils';
+import { getProfile } from '../../lib/content';
+import { getNavItems, type SectionId } from '../../lib/navigation';
+import type { UiKey } from '../../i18n/ui';
+
+export function getStaticPaths() {
+  return langs.map((lang) => ({ params: { lang } }));
+}
+
+const lang = Astro.params.lang as Lang;
+const t = useTranslations(lang);
+const profile = await getProfile();
+const nav = await getNavItems();
+const headline = localize(profile.headline, lang);
+const title = `${profile.name}: ${headline.map((part) => part.text).join('')}`;
+
+const hasEducationOnly = nav.find((n) => n.id === 'experience')?.labelKey === 'nav.education';
+const sectionTitles: Record<Exclude<SectionId, 'contact'>, readonly [UiKey, UiKey]> = {
+  about: ['about.label', 'about.title'],
+  projects: ['projects.label', 'projects.title'],
+  research: ['research.label', 'research.title'],
+  skills: ['skills.label', 'skills.title'],
+  experience: hasEducationOnly
+    ? ['education.label', 'education.title']
+    : ['experience.label', 'experience.title'],
+};
+---
+
+<BaseLayout lang={lang} title={title} isHome>
+  <section class="hero-placeholder" data-hero aria-labelledby="hero-title">
+    <div class="container">
+      <p class="mono muted">{profile.name}</p>
+      <h1 id="hero-title">
+        {headline.map((part) => (part.mark ? <span class="marker">{part.text}</span> : part.text))}
+      </h1>
+    </div>
+  </section>
+
+  {nav.map((item, i) => {
+    const [label, heading] = sectionTitles[item.id as Exclude<SectionId, 'contact'>];
+    return <Section id={item.id} number={i + 1} label={t(label)} title={t(heading)} />;
+  })}
+  <Section
+    id="contact"
+    number={nav.length + 1}
+    label={t('contact.label')}
+    title={t('contact.title')}
+    variant="inverse"
+  />
+</BaseLayout>
+
+<style>
+  .hero-placeholder {
+    padding-block: var(--space-9);
+  }
+
+  h1 {
+    margin-top: var(--space-3);
+    max-width: 17ch;
+    font-size: var(--text-3xl);
+    line-height: 1.1;
+  }
+
+  .marker {
+    background: linear-gradient(var(--color-marker), var(--color-marker)) no-repeat 0
+      var(--marker-y) / 100% var(--marker-h);
+  }
+</style>

@@ -1,0 +1,116 @@
+---
+/**
+ * Section wrapper + heading pattern (docs/03 §8.1, docs/05 A.3): mono label with number,
+ * h2, optional intro. `variant` selects the band or inverse background.
+ */
+interface Props {
+  id: string;
+  number: number;
+  label: string;
+  title: string;
+  intro?: string;
+  variant?: 'default' | 'band' | 'inverse';
+}
+
+const { id, number, label, title, intro, variant = 'default' } = Astro.props;
+const headingId = `${id}-title`;
+---
+
+<section id={id} class:list={['section', `section--${variant}`]} aria-labelledby={headingId}>
+  <div class="container">
+    <div class="section-heading" data-reveal>
+      <span class="label mono">
+        <span class="num" aria-hidden="true">
+          {String(number).padStart(2, '0')} ·{' '}
+        </span>
+        {label}
+      </span>
+      <h2 id={headingId}>{title}</h2>
+      {intro && <p class="intro">{intro}</p>}
+    </div>
+    <slot />
+  </div>
+</section>
+
+<style>
+  .section {
+    position: relative;
+    padding-block: clamp(64px, 10vw, 128px);
+  }
+
+  .section--default + .section--default {
+    border-top: 1px solid var(--color-border);
+  }
+
+  .section--band {
+    background: var(--color-band);
+    border-block: 1px solid var(--color-border);
+  }
+
+  .section--inverse {
+    overflow: hidden;
+    isolation: isolate;
+    background: var(--color-inverse);
+    color: var(--color-inverse-text);
+    /* Local token overrides, so the same components work on the dark band (docs/05 A.4). */
+    --color-text: var(--color-inverse-text);
+    --color-text-muted: var(--color-inverse-muted);
+    --color-border: var(--color-inverse-border);
+    --color-border-strong: var(--color-inverse-muted);
+    --color-accent: var(--color-inverse-text);
+  }
+
+  .section--inverse::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      radial-gradient(50% 80% at 100% 0%, var(--inv-glow-1), transparent 70%),
+      radial-gradient(40% 70% at 0% 100%, var(--inv-glow-2), transparent 70%);
+  }
+
+  .section-heading {
+    max-width: 68ch;
+    margin-bottom: var(--space-7);
+  }
+
+  .label {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-3);
+    margin-bottom: var(--space-3);
+    color: var(--color-text-muted);
+  }
+
+  .label::after {
+    content: '';
+    width: 32px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--grad-accent);
+    transform-origin: left;
+    transition: transform 600ms var(--ease-out) 150ms;
+  }
+
+  :global(.js) .section-heading:not(:global(.is-visible)) .label::after {
+    transform: scaleX(0);
+  }
+
+  .num {
+    color: var(--color-pop-text);
+  }
+
+  .section--inverse .num {
+    color: var(--color-pop);
+  }
+
+  h2 {
+    font-size: var(--text-2xl);
+  }
+
+  .intro {
+    margin-top: var(--space-3);
+    color: var(--color-text-muted);
+  }
+</style>
