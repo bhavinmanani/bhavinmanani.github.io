@@ -25,7 +25,12 @@ Requirements: Node.js ≥ 22.23 (see `.nvmrc`).
 ```bash
 npm install
 npm run dev       # local dev server
-npm run build     # type/template check + static build into dist/
+npm run build     # production build: type/content check + static build into dist/
+npm run build:preview  # same, but allows TODO: placeholders (local preview only)
 npm run preview   # serve the built site
 npm run format    # format with Prettier
 ```
+
+Content lives in `src/content/` (YAML, both languages side by side). Any text still containing
+`TODO:` is shown highlighted in development, and **fails the production build**, so unconfirmed
+information can never be published.
