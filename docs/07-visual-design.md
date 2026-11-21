@@ -48,6 +48,11 @@ Doc 03's rules and tokens were applied to a **static, single-file design prototy
 | 3 | Muted Sage Grey + Warm Cream Beige + Deep Burgundy | Elegant but moody. Burgundy reads as luxury or wine. |
 | 4 | Midnight Black + Pure White + Vibrant Golden Yellow | Bold, agency-like. Would replace the whole validated palette. |
 | 5 | **Warm Ivory + Deep Teal Green + Coral Orange** | ✅ **Chosen.** Almost identical to the validated teal palette, plus coral as the memorable accent. Warm, classic, professional. |
+| 6 | Obsidian Black `#080808` + Chrome Silver `#CDCBCA` + Laser Crimson Red `#D41514` | Sci-fi/product launch feel. Red reads as "error" in a testing context. |
+| 7 | Electric Cobalt Blue `#0002CC` + Deep Obsidian Black `#01000C` + Vibrant Crimson Red `#BF032F` | Very high energy, poster-like. Too aggressive for long reading. |
+| 8 | Cool Steel Grey `#929DA7` + Midnight Charcoal `#17191C` + Vibrant Coral Orange `#FF4B32` | Supports the choice: its charcoal is exactly the site's text colour (`#17191C`) and its accent is coral. The final palette effectively combines #5 and #8. |
+
+Hex codes for #4–#8 come from screenshots the owner saved. The coral is tuned to `#F26B4A` (light) / `#FF8C6E` (dark) instead of the reel's `#FF4B32`, so it sits better next to teal on ivory and stays readable in both themes.
 
 **Applied:**
 - **Background:** warm ivory page. Soft teal (top-right) and coral (bottom-left, centre) radial glows behind the hero, fading into the page. Contour lines shade from teal to coral.
