@@ -39,6 +39,8 @@ The profile combines **building** (frontend), **verifying** (testing/QA) and **m
 
 Semantic tokens: components use roles (`--color-text`), never raw values.
 
+> **Rev. 4 (2026-11-21):** three alternative palettes are under review (07 §2.3). The tokens below (palette A) stay the default until the owner chooses. The chosen palette's tokens will replace this table.
+
 **Palette (rev. 3, 2026-11-19): Warm Ivory + Deep Teal + Coral.** Chosen from the colour combinations the owner shared (two "one accent colour" design reels plus the owner's screenshots, eight combinations in total, listed in 07 §2.2). Ivory + teal + coral is the closest match to the already-validated teal palette. Coral adds the "one unexpected colour" that gives the design warmth and character, while black/lime or pink/orange would feel loud for a data/QA profile.
 
 | Token | Light | Dark | Use |

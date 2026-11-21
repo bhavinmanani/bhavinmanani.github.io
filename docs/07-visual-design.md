@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Version** | 0.3 (rev. 3 colour palette, for approval) |
+| **Version** | 0.4 (rev. 4 palette options, owner to choose) |
 | **Date** | 2026-11-21 |
 | **Depends on** | [03 — UX/UI Design](03-ux-ui-design.md), [05 — Components & Interactions](05-components-interactions.md) |
 | **Prototype** | [`docs/design/prototype/index.html`](design/prototype/index.html), opens directly in a browser |
@@ -23,6 +23,7 @@ Doc 03's rules and tokens were applied to a **static, single-file design prototy
 | Rev. | Date | Change |
 |---|---|---|
 | 1 | 2026-11-18 | First prototype: layout, tokens, responsive behaviour |
+| 4 | 2026-11-21 | Owner request: 2–3 more colour combinations to choose from. Three alternative palettes added, plus a prototype-only palette switcher (§2.3). |
 | 3 | 2026-11-21 | Owner request: add colour, based on colour combinations from two design reels the owner shared. **Warm Ivory + Deep Teal + Coral** applied (see §2.2). |
 | 2 | 2026-11-19 | Owner review: (a) more visual appeal, with a background and a few tasteful animations, classic rather than flashy; (b) the profile read as too frontend-focused, so data analytics was raised to equal weight; (c) location generalised for international remote applications; (d) About and the profile card repeated content, so each fact now has one home. |
 
@@ -61,6 +62,40 @@ Hex codes for #4–#8 come from screenshots the owner saved. The coral is tuned 
 - **Deep-teal Contact section** with ivory text, soft glows and a coral *Send an email* button, a warm, confident close to the page.
 - Project screenshot placeholders get a faint teal → coral tint. Text selection is coral-tinted.
 - Exact tokens and contrast values: 03 §3.
+
+### 2.3 Palette options (rev. 4): owner to choose
+
+All four palettes use the same layout, components, background and motion. Only the colour tokens change. Each has a full light **and** dark theme, and every pair was contrast-checked (all text ≥ 4.5:1, UI ≥ 3:1, 0 failures).
+
+**How to compare:** open the prototype and use the round swatches at the bottom-left (*palette*), or add `?palette=ivory|graphite|cobalt|burgundy` to the URL. Combine with the theme toggle. The choice is remembered in that browser. The switcher is prototype-only and won't exist on the real site.
+
+| | A · Ivory & Coral *(current)* | B · Graphite & Coral | C · Midnight Cobalt | D · Sage & Burgundy |
+|---|---|---|---|---|
+| **From reel combo** | #5 Warm Ivory + Deep Teal + Coral | #8 Steel Grey + Midnight Charcoal + Vibrant Coral | #4 Midnight Black + Electric Cobalt + Acid Lime | #3 Muted Sage + Warm Cream + Deep Burgundy |
+| **Background** | Warm ivory `#F8F5EE` | Cool steel white `#F1F3F5` | Cool white `#F5F6FA` (dark: midnight `#05070D`) | Warm cream `#F6EFE4` |
+| **Main colour** (buttons, links) | Deep teal `#0B6E69` | Charcoal `#17191C` | Electric cobalt `#1558C9` | Deep burgundy `#590907` |
+| **Accent** (highlights, data) | Coral `#F26B4A` | Coral `#FF4B32` | Acid lime `#D4FF24` (olive `#8DB800` for lines in light mode) | Sage `#A5A79B` + cream `#E8D2B5` button |
+| **Contact section** | Deep teal + coral button | Charcoal + coral button | Midnight black (dark: deep navy) + lime button | Burgundy + cream button |
+| **Personality** | Warm, calm, balanced: data + design | Minimal, sharp, modern product feel | Bold, techy, energetic. Strongest in dark mode | Classic, elegant, editorial. Most "premium" |
+| **Strength for recruiters** | Friendly and professional. Fits data + web equally | Very clean and neutral. Coral stays memorable | Stands out most. Signals frontend/tech | Mature and distinctive. Rare among developer portfolios |
+| **Watch-outs** | — | Can feel cold. Charcoal buttons are less "colourful" | Lime is loud. In light mode lime is only a highlighter | Burgundy is less associated with tech. Sage is subtle |
+
+| | Light | Dark |
+|---|---|---|
+| **A · Ivory & Coral** | ![A light](design/screenshots/palettes/ivory-light-hero.jpg) | ![A dark](design/screenshots/palettes/ivory-dark-hero.jpg) |
+| **B · Graphite & Coral** | ![B light](design/screenshots/palettes/graphite-light-hero.jpg) | ![B dark](design/screenshots/palettes/graphite-dark-hero.jpg) |
+| **C · Midnight Cobalt** | ![C light](design/screenshots/palettes/cobalt-light-hero.jpg) | ![C dark](design/screenshots/palettes/cobalt-dark-hero.jpg) |
+| **D · Sage & Burgundy** | ![D light](design/screenshots/palettes/burgundy-light-hero.jpg) | ![D dark](design/screenshots/palettes/burgundy-dark-hero.jpg) |
+
+Full pages (720 px wide): A [light](design/screenshots/palettes/ivory-light-full.jpg) / [dark](design/screenshots/palettes/ivory-dark-full.jpg) · B [light](design/screenshots/palettes/graphite-light-full.jpg) / [dark](design/screenshots/palettes/graphite-dark-full.jpg) · C [light](design/screenshots/palettes/cobalt-light-full.jpg) / [dark](design/screenshots/palettes/cobalt-dark-full.jpg) · D [light](design/screenshots/palettes/burgundy-light-full.jpg) / [dark](design/screenshots/palettes/burgundy-dark-full.jpg)
+
+**Accessibility adaptations made while building the options:**
+- C (light): acid lime is almost invisible on white (1.07:1), so lines and gradients use olive-lime `#8DB800`, lime text uses `#4E6B00` (5.7:1), and bright lime is kept for the highlighter and the contact button (dark text on lime, 16.8:1).
+- D: the sage button on burgundy looked like a disabled grey, so it was replaced with the palette's own warm cream `#E8D2B5` (text 11.8:1). The sage highlighter was warmed to olive-sage so it doesn't read as a smudge.
+- B: coral text uses `#C2321C` (5.0:1). Bright coral `#FF4B32` is used for decoration and the contact button (dark text, 5.3:1).
+- All: in dark mode the highlighter becomes a thin solid underline (translucent colours turn muddy on dark backgrounds).
+
+**Recommendation:** **A (Ivory & Coral)** stays the best all-round fit, because it gives data and web equal weight and reads friendly and professional. **D** is the strongest alternative if a more classic, premium feel is wanted. **C** suits a frontend-first impression, especially in dark mode. Once the owner chooses, the chosen tokens replace 03 §3 and the other palettes are removed from the code.
 
 **References reviewed** (ideas only, nothing copied): yan-holtz.com, a data-viz motif as background and a numbered list style · joshwcomeau.com, small moments of delight · brittanychiang.com, calm layout and a nav indicator that responds to scrolling · portfolio-ideas.vercel.app, a broad survey.
 
