@@ -31,6 +31,16 @@ npm run preview   # serve the built site
 npm run format    # format with Prettier
 ```
 
+### Tests
+
+```bash
+npx playwright install   # once: test browsers
+npm test                 # end-to-end + accessibility tests on the production build
+npm run test:report      # open the HTML report
+```
+
+See [docs/08-test-plan.md](docs/08-test-plan.md) for the test cases and results.
+
 Content lives in `src/content/` (YAML, both languages side by side). Any text still containing
 `TODO:` is shown highlighted in development, and **fails the production build**, so unconfirmed
 information can never be published.
