@@ -222,9 +222,16 @@ export function initHeroField(): void {
   drawStill();
   start();
 
+  // Resize on the next frame and only when the size really changed; resizing the canvas
+  // inside the observer callback triggers "ResizeObserver loop" warnings in WebKit.
+  let pendingResize = 0;
   new ResizeObserver(() => {
-    resize();
-    drawStill();
+    cancelAnimationFrame(pendingResize);
+    pendingResize = requestAnimationFrame(() => {
+      if (hero.clientWidth === width && hero.clientHeight === height) return;
+      resize();
+      drawStill();
+    });
   }).observe(hero);
   new IntersectionObserver(([entry]) => {
     visible = Boolean(entry?.isIntersecting);
