@@ -1,0 +1,73 @@
+---
+/**
+ * Projects (docs/05 A.4, docs/06 §4.3): featured cards first (max 3, by `order`), then a
+ * compact "Other projects" list. Learning repositories are labelled and never featured.
+ */
+import ProjectCard from '../projects/ProjectCard.astro';
+import ProjectListItem from '../projects/ProjectListItem.astro';
+import Section from '../ui/Section.astro';
+import { useTranslations, type Lang } from '../../i18n/utils';
+import { getDetailProjects, getProjects } from '../../lib/content';
+
+interface Props {
+  lang: Lang;
+  number: number;
+}
+
+const { lang, number } = Astro.props;
+const t = useTranslations(lang);
+const { featured, other } = await getProjects();
+const withDetail = new Set((await getDetailProjects()).map((p) => p.id));
+---
+
+<Section
+  id="projects"
+  number={number}
+  label={t('projects.label')}
+  title={t('projects.title')}
+  intro={t('projects.intro')}
+>
+  <div class="featured">
+    {featured.map((project) => (
+      <ProjectCard project={project} lang={lang} hasDetail={withDetail.has(project.id)} />
+    ))}
+  </div>
+
+  {other.length > 0 && (
+    <div class="other" data-reveal>
+      <h3>{t('projects.other')}</h3>
+      <ul class="list" role="list">
+        {other.map((project) => (
+          <ProjectListItem project={project} lang={lang} />
+        ))}
+      </ul>
+    </div>
+  )}
+</Section>
+
+<style>
+  .featured {
+    display: grid;
+    gap: var(--space-5);
+  }
+
+  .other {
+    margin-top: var(--space-8);
+  }
+
+  h3 {
+    margin-bottom: var(--space-4);
+    font-size: var(--text-xl);
+  }
+
+  .list {
+    display: grid;
+  }
+
+  @media (min-width: 768px) {
+    .list {
+      grid-template-columns: 1fr 1fr;
+      column-gap: var(--space-6);
+    }
+  }
+</style>

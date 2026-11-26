@@ -7,6 +7,8 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Hero from '../../components/sections/Hero.astro';
 import About from '../../components/sections/About.astro';
+import Projects from '../../components/sections/Projects.astro';
+import Research from '../../components/sections/Research.astro';
 import Section from '../../components/ui/Section.astro';
 import { langs, localize, useTranslations, type Lang } from '../../i18n/utils';
 import { getProfile } from '../../lib/content';
@@ -28,8 +30,6 @@ const numberOf = (id: SectionId) => nav.findIndex((item) => item.id === id) + 1;
 // Shells for sections that are built in later steps.
 const hasEducationOnly = nav.find((n) => n.id === 'experience')?.labelKey === 'nav.education';
 const shellTitles: Partial<Record<SectionId, readonly [UiKey, UiKey]>> = {
-  projects: ['projects.label', 'projects.title'],
-  research: ['research.label', 'research.title'],
   skills: ['skills.label', 'skills.title'],
   experience: hasEducationOnly
     ? ['education.label', 'education.title']
@@ -41,6 +41,8 @@ const shells = nav.filter((item) => shellTitles[item.id]);
 <BaseLayout lang={lang} title={title} isHome>
   <Hero lang={lang} />
   <About lang={lang} number={numberOf('about')} />
+  <Projects lang={lang} number={numberOf('projects')} />
+  <Research lang={lang} number={numberOf('research')} />
   {shells.map((item) => {
     const [label, heading] = shellTitles[item.id]!;
     return <Section id={item.id} number={numberOf(item.id)} label={t(label)} title={t(heading)} />;

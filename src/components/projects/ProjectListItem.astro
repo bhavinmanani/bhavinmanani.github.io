@@ -1,0 +1,103 @@
+---
+/** Compact project row (docs/03 §8.5) for "Other projects"; learning work gets its tag. */
+import Icon from '../ui/Icon.astro';
+import Tag from '../ui/Tag.astro';
+import Text from '../ui/Text.astro';
+import { localize, useTranslations, type Lang } from '../../i18n/utils';
+import type { Project } from '../../lib/content';
+
+interface Props {
+  project: Project;
+  lang: Lang;
+}
+
+const { project, lang } = Astro.props;
+const t = useTranslations(lang);
+const { data } = project;
+---
+
+<li class="item" id={`project-${project.id}`}>
+  <article>
+    <div class="head">
+      <h4>
+        <Text value={localize(data.title, lang)} />
+      </h4>
+      {data.links.repo && (
+        <a
+          class="repo"
+          href={data.links.repo}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`${t('link.repo')}: ${localize(data.title, lang)} ${t('link.newTab')}`}
+          title={t('link.repo')}
+        >
+          <Icon name="github" />
+        </a>
+      )}
+    </div>
+    <p>
+      <Text value={localize(data.summary, lang)} />
+    </p>
+    <ul class="tags" role="list" aria-label={t('projects.tech')}>
+      {data.learning && <Tag tone="learning">{t('tag.learning')}</Tag>}
+      {data.tech.map((item) => (
+        <Tag>
+          <Text value={item} />
+        </Tag>
+      ))}
+    </ul>
+  </article>
+</li>
+
+<style>
+  .item {
+    display: grid;
+    padding-block: var(--space-4);
+    border-top: 1px solid var(--color-border);
+  }
+
+  article {
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+  }
+
+  h4 {
+    font-size: var(--text-base);
+  }
+
+  p {
+    color: var(--color-text-muted);
+  }
+
+  .repo {
+    flex: none;
+    display: inline-grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    margin-right: calc(-1 * var(--space-3));
+    border-radius: var(--radius-sm);
+    color: var(--color-text);
+    transition:
+      background-color var(--dur-fast),
+      color var(--dur-fast);
+  }
+
+  .repo:hover {
+    background: var(--color-surface-muted);
+    color: var(--color-accent);
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+</style>
