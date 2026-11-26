@@ -60,6 +60,27 @@ export default defineConfig({
     },
   ],
 
+  // Content-Security-Policy (docs/04 §8): Astro hashes every script and <style> it emits.
+  // Style *attributes* only carry fixed custom properties like style="--i:3" (animation
+  // stagger), so 'unsafe-inline' is allowed for attributes only; scripts stay hash-locked.
+  security: {
+    csp: {
+      directives: [
+        "default-src 'self'",
+        "img-src 'self' data:",
+        "font-src 'self'",
+        "connect-src 'self'",
+        "object-src 'none'",
+        "base-uri 'self'",
+        "form-action 'self'",
+        'upgrade-insecure-requests',
+      ],
+      styleDirective: {
+        resources: ["'self'", { resource: "'unsafe-inline'", kind: 'attribute' }],
+      },
+    },
+  },
+
   integrations: [
     sitemap({
       i18n: { defaultLocale: 'en', locales: { en: 'en', de: 'de' } },

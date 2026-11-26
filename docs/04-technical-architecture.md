@@ -48,7 +48,7 @@ Versions are pinned exactly in `package.json`.
 | Versions | astro 7.4.13 · @astrojs/sitemap 3.7.6 · @astrojs/check 0.9.12 · typescript 6.0.3 · prettier 3.10.1 · prettier-plugin-astro 1.1.2 · @fontsource-variable/ibm-plex-sans 5.3.0 · @fontsource/ibm-plex-mono 5.3.0. `npm audit`: **0 vulnerabilities**. |
 | Install scripts | npm 11 blocks dependency install scripts by default. The only one requested (`fsevents`, an optional macOS file watcher) was denied, so installs run no third-party scripts. |
 | Fonts | Astro 7's built-in Fonts API with the `local` provider, pointing at the Latin WOFF2 files in the Fontsource packages (2 files total). The `npm` provider with `remote: false` was tried first but fails in Astro 7.4.13 (it emits `file://` URLs the font fetcher can't read). |
-| CSP | Astro 7 has a built-in `security.csp` option that hashes inline scripts and styles. It replaces the `<meta>` tag planned in §8 and is configured in the accessibility/SEO step. |
+| CSP | Astro 7's built-in `security.csp` (configured in `astro.config.mjs`) emits a `<meta>` policy with SHA-256 hashes for every script and `<style>`, plus `default-src 'self'`, `object-src 'none'`, `base-uri 'self'`, `form-action 'self'`. Style **attributes** (`style="--i:3"`, used only for animation stagger) are allowed via `style-src-attr 'unsafe-inline'`; scripts stay hash-locked. Verified on a production preview: no violations on any page. |
 
 
 ## 3. Decisions with rationale
