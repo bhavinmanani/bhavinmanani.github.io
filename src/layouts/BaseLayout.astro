@@ -9,7 +9,8 @@ import '../styles/base.css';
 import SkipLink from '../components/layout/SkipLink.astro';
 import SiteHeader from '../components/layout/SiteHeader.astro';
 import SiteFooter from '../components/layout/SiteFooter.astro';
-import { alternatePath, langs, useTranslations, type Lang } from '../i18n/utils';
+import { alternatePath, homePath, langs, useTranslations, type Lang } from '../i18n/utils';
+import { getProfile, isPlaceholder } from '../lib/content';
 
 interface Props {
   lang: Lang;
@@ -29,6 +30,22 @@ const alternates = langs.map((code) => ({
   href: new URL(alternatePath(Astro.url, code), site).href,
 }));
 const xDefault = alternates.find((alt) => alt.code === 'en')?.href ?? canonical;
+const profile = await getProfile();
+const ogImage = new URL(`/og/${lang}.png`, site).href;
+const ogImageAlt = `${profile.name}: ${profile.roles[lang]}`;
+
+// Structured data (docs/01 §9.4): confirmed, non-placeholder facts only.
+const sameAs = [profile.links.github, profile.links.linkedin].filter((url) => !isPlaceholder(url));
+const personJsonLd = isHome
+  ? JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'Person',
+      name: profile.name,
+      url: new URL(homePath(lang), site).href,
+      description: metaDescription,
+      sameAs,
+    }).replace(/</g, '\\u003c')
+  : undefined;
 ---
 
 <!doctype html>
@@ -66,6 +83,12 @@ const xDefault = alternates.find((alt) => alt.code === 'en')?.href ?? canonical;
     <meta property="og:site_name" content={t('meta.siteName')} />
     <meta property="og:locale" content={lang === 'de' ? 'de_DE' : 'en_GB'} />
     <meta property="og:locale:alternate" content={lang === 'de' ? 'en_GB' : 'de_DE'} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={ogImageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    {personJsonLd && <script type="application/ld+json" set:html={personJsonLd} />}
 
     <Font cssVariable="--font-sans" preload />
     <Font cssVariable="--font-mono" />
