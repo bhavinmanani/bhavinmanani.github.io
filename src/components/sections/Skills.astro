@@ -1,0 +1,134 @@
+---
+/**
+ * Skills (docs/05 A.4, docs/06 §4.5): groups of "skill → where it was used", no ratings.
+ * When a skill has evidence, its context links to that project on the page (docs/01 F-41).
+ */
+import Section from '../ui/Section.astro';
+import Text from '../ui/Text.astro';
+import { localize, useTranslations, type Lang } from '../../i18n/utils';
+import { getSkills } from '../../lib/content';
+
+interface Props {
+  lang: Lang;
+  number: number;
+}
+
+const { lang, number } = Astro.props;
+const t = useTranslations(lang);
+const groups = await getSkills();
+---
+
+<Section
+  id="skills"
+  number={number}
+  label={t('skills.label')}
+  title={t('skills.title')}
+  intro={t('skills.intro')}
+>
+  <div class="grid" data-reveal>
+    {groups.map((group) => (
+      <div class:list={['group', `group--${group.data.tone}`]}>
+        <h3>{localize(group.data.title, lang)}</h3>
+        <ul role="list">
+          {group.data.items.map((item) => {
+            const context = item.context ? localize(item.context, lang) : undefined;
+            const evidence = item.evidence?.[0];
+            return (
+              <li>
+                <span class="name">
+                  <Text value={item.name} />
+                </span>
+                {context &&
+                  (evidence ? (
+                    <a class="context" href={`#project-${evidence}`}>
+                      <Text value={context} />
+                    </a>
+                  ) : (
+                    <span class="context">
+                      <Text value={context} />
+                    </span>
+                  ))}
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    ))}
+  </div>
+</Section>
+
+<style>
+  .grid {
+    display: grid;
+    gap: var(--space-7) var(--space-6);
+  }
+
+  h3 {
+    position: relative;
+    padding-bottom: var(--space-3);
+    border-bottom: 1px solid var(--color-border-strong);
+    font-size: var(--text-lg);
+  }
+
+  /* Short accent underline that draws in on reveal (docs/05 I-22); lime for data. */
+  h3::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -1px;
+    width: 40px;
+    height: 3px;
+    border-radius: 2px;
+    background: var(--color-accent);
+    transform-origin: left;
+    transition: transform 600ms var(--ease-out) 200ms;
+  }
+
+  .group--data h3::after {
+    background: var(--color-pop-line);
+  }
+
+  :global(.js) .grid:not(:global(.is-visible)) h3::after {
+    transform: scaleX(0);
+  }
+
+  li {
+    padding-block: var(--space-3);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .name {
+    display: block;
+    font-weight: 600;
+  }
+
+  .context {
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+  }
+
+  a.context:hover {
+    color: var(--color-accent);
+  }
+
+  @media (min-width: 768px) {
+    .grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  /* Reduced motion: underline shown fully from the start (docs/05 I-22). */
+  @media (prefers-reduced-motion: reduce) {
+    h3::after,
+    :global(.js) .grid:not(:global(.is-visible)) h3::after {
+      transform: none;
+      transition: none;
+    }
+  }
+</style>
