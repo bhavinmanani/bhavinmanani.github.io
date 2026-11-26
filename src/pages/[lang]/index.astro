@@ -11,8 +11,8 @@ import Projects from '../../components/sections/Projects.astro';
 import Research from '../../components/sections/Research.astro';
 import Skills from '../../components/sections/Skills.astro';
 import Timeline from '../../components/sections/Timeline.astro';
-import Section from '../../components/ui/Section.astro';
-import { langs, localize, useTranslations, type Lang } from '../../i18n/utils';
+import Contact from '../../components/sections/Contact.astro';
+import { langs, localize, type Lang } from '../../i18n/utils';
 import { getProfile } from '../../lib/content';
 import { getNavItems, type SectionId } from '../../lib/navigation';
 
@@ -21,7 +21,6 @@ export function getStaticPaths() {
 }
 
 const lang = Astro.params.lang as Lang;
-const t = useTranslations(lang);
 const profile = await getProfile();
 const nav = await getNavItems();
 const headline = localize(profile.headline, lang);
@@ -36,11 +35,5 @@ const numberOf = (id: SectionId) => nav.findIndex((item) => item.id === id) + 1;
   <Research lang={lang} number={numberOf('research')} />
   <Skills lang={lang} number={numberOf('skills')} />
   <Timeline lang={lang} number={numberOf('experience')} />
-  <Section
-    id="contact"
-    number={nav.length + 1}
-    label={t('contact.label')}
-    title={t('contact.title')}
-    variant="inverse"
-  />
+  <Contact lang={lang} number={nav.length + 1} />
 </BaseLayout>
