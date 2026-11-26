@@ -149,8 +149,10 @@ const pillarIcons: Record<'analyse' | 'build' | 'test', IconName> = {
     }
   }
 
+  /* Reduced motion: accent line shown fully from the start (docs/05 I-22). */
   @media (prefers-reduced-motion: reduce) {
     .pillar::before {
+      transform: none;
       transition: none;
     }
   }
