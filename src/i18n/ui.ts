@@ -97,12 +97,15 @@ export const en = {
   'timeline.course': 'Course',
   'contact.label': 'Contact',
   'contact.title': 'Get in touch',
+  'contact.email': 'Email',
+  'contact.methods': 'Contact options',
 
   // Tags
   'tag.learning': 'Learning',
 
   // Copy button
   'copy.action': 'Copy',
+  'copy.label': 'Copy email address',
   'copy.done': 'Copied',
   'copy.failed': 'Copying failed. Please copy the address manually.',
 
@@ -209,10 +212,13 @@ export const de: Record<UiKey, string> = {
   'timeline.course': 'Kurs',
   'contact.label': 'Kontakt',
   'contact.title': 'Kontakt aufnehmen',
+  'contact.email': 'E-Mail',
+  'contact.methods': 'Kontaktmöglichkeiten',
 
   'tag.learning': 'Lernprojekt',
 
   'copy.action': 'Kopieren',
+  'copy.label': 'E-Mail-Adresse kopieren',
   'copy.done': 'Kopiert',
   'copy.failed': 'Kopieren fehlgeschlagen. Bitte die Adresse manuell kopieren.',
 
