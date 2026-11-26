@@ -17,14 +17,17 @@ const href = alternatePath(Astro.url, target);
 ---
 
 <div class="lang-switch" role="group" aria-label={t('lang.groupLabel')}>
-  <span aria-current="true" aria-label={t('lang.current')}>
+  {/* Visible code first in the accessible name, full name for screen readers (WCAG 2.5.3). */}
+  <span aria-current="true">
     {lang.toUpperCase()}
+    <span class="visually-hidden"> {t('lang.current')}</span>
   </span>
   <span class="sep" aria-hidden="true">
     |
   </span>
-  <a href={href} hreflang={target} lang={target} aria-label={t('lang.switchTo')} data-lang-link>
+  <a href={href} hreflang={target} lang={target} data-lang-link>
     {target.toUpperCase()}
+    <span class="visually-hidden"> {t('lang.switchTo')}</span>
   </a>
 </div>
 
