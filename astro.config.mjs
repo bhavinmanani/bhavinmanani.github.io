@@ -65,6 +65,19 @@ export default defineConfig({
       i18n: { defaultLocale: 'en', locales: { en: 'en', de: 'de' } },
       // The root page only chooses a language; it is not indexed.
       filter: (page) => page !== 'https://bhavinmanani.github.io/',
+      // Project pages use localised segments (/en/projects/ ↔ /de/projekte/), which the
+      // plugin cannot pair on its own; add the hreflang alternates explicitly.
+      serialize(item) {
+        const match = item.url.match(/\/(en\/projects|de\/projekte)\/([^/]+)\/$/);
+        if (match) {
+          const origin = new URL(item.url).origin;
+          item.links = [
+            { lang: 'en', url: `${origin}/en/projects/${match[2]}/` },
+            { lang: 'de', url: `${origin}/de/projekte/${match[2]}/` },
+          ];
+        }
+        return item;
+      },
     }),
   ],
 });

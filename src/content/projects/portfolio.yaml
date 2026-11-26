@@ -13,3 +13,25 @@ role:
 tech: [Astro, TypeScript, CSS, Playwright, GitHub Actions]
 links:
   repo: https://github.com/bhavinmanani/bhavinmanani.github.io
+# Case study: only facts that are true of this project (docs/06 §4.3). The testing and
+# outcome sections are added once the test suite and deployment exist.
+detail:
+  context:
+    en:
+      - A portfolio has to be understood by a recruiter in seconds, often on a phone, and in either German or English. It also has to be evidence in itself, so the code and the process behind it are public.
+    de:
+      - Ein Portfolio muss für Recruiter in Sekunden verständlich sein, oft auf dem Smartphone, und auf Deutsch oder Englisch. Gleichzeitig soll es selbst ein Nachweis sein, deshalb sind Code und Vorgehen öffentlich.
+  contribution:
+    en:
+      - 'Everything: requirements, information architecture, visual design, implementation and testing, as a solo project.'
+    de:
+      - 'Alles: Anforderungen, Informationsarchitektur, visuelles Design, Umsetzung und Tests, als Einzelprojekt.'
+  approach:
+    en:
+      - Planning came first. Requirements, sitemap, design rules, architecture and content strategy were written and reviewed before any code, and the design was validated in a browser prototype at nine screen widths.
+      - Astro generates fully rendered pages for each language (/en/ and /de/) instead of a client-side app, so every language has its own shareable URL and very little JavaScript is shipped.
+      - Content lives in typed files with both languages side by side. The build fails if a translation is missing or if any unconfirmed placeholder is left, so nothing invented can be published.
+    de:
+      - Zuerst kam die Planung. Anforderungen, Sitemap, Designregeln, Architektur und Inhaltsstrategie wurden vor dem ersten Code geschrieben und abgestimmt, und das Design wurde in einem Browser-Prototyp bei neun Bildschirmbreiten geprüft.
+      - Astro erzeugt für jede Sprache (/en/ und /de/) vollständig gerenderte Seiten statt einer clientseitigen App. So hat jede Sprache eine eigene teilbare URL, und es wird kaum JavaScript ausgeliefert.
+      - Inhalte liegen in typisierten Dateien, beide Sprachen nebeneinander. Der Build schlägt fehl, wenn eine Übersetzung fehlt oder ein unbestätigter Platzhalter übrig ist. So kann nichts Erfundenes veröffentlicht werden.
