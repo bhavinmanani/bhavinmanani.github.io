@@ -1,9 +1,12 @@
 ---
 /**
  * Home page, one per language: /en/ and /de/ (docs/02 §2–3).
- * Sections are added step by step; this version provides the structure and navigation targets.
+ * Section numbers follow the navigation order, so they stay correct when a conditional
+ * section (e.g. Research) is hidden. Sections not built yet render as titled shells.
  */
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import Hero from '../../components/sections/Hero.astro';
+import About from '../../components/sections/About.astro';
 import Section from '../../components/ui/Section.astro';
 import { langs, localize, useTranslations, type Lang } from '../../i18n/utils';
 import { getProfile } from '../../lib/content';
@@ -20,10 +23,11 @@ const profile = await getProfile();
 const nav = await getNavItems();
 const headline = localize(profile.headline, lang);
 const title = `${profile.name}: ${headline.map((part) => part.text).join('')}`;
+const numberOf = (id: SectionId) => nav.findIndex((item) => item.id === id) + 1;
 
+// Shells for sections that are built in later steps.
 const hasEducationOnly = nav.find((n) => n.id === 'experience')?.labelKey === 'nav.education';
-const sectionTitles: Record<Exclude<SectionId, 'contact'>, readonly [UiKey, UiKey]> = {
-  about: ['about.label', 'about.title'],
+const shellTitles: Partial<Record<SectionId, readonly [UiKey, UiKey]>> = {
   projects: ['projects.label', 'projects.title'],
   research: ['research.label', 'research.title'],
   skills: ['skills.label', 'skills.title'],
@@ -31,21 +35,15 @@ const sectionTitles: Record<Exclude<SectionId, 'contact'>, readonly [UiKey, UiKe
     ? ['education.label', 'education.title']
     : ['experience.label', 'experience.title'],
 };
+const shells = nav.filter((item) => shellTitles[item.id]);
 ---
 
 <BaseLayout lang={lang} title={title} isHome>
-  <section class="hero-placeholder" data-hero aria-labelledby="hero-title">
-    <div class="container">
-      <p class="mono muted">{profile.name}</p>
-      <h1 id="hero-title">
-        {headline.map((part) => (part.mark ? <span class="marker">{part.text}</span> : part.text))}
-      </h1>
-    </div>
-  </section>
-
-  {nav.map((item, i) => {
-    const [label, heading] = sectionTitles[item.id as Exclude<SectionId, 'contact'>];
-    return <Section id={item.id} number={i + 1} label={t(label)} title={t(heading)} />;
+  <Hero lang={lang} />
+  <About lang={lang} number={numberOf('about')} />
+  {shells.map((item) => {
+    const [label, heading] = shellTitles[item.id]!;
+    return <Section id={item.id} number={numberOf(item.id)} label={t(label)} title={t(heading)} />;
   })}
   <Section
     id="contact"
@@ -55,21 +53,3 @@ const sectionTitles: Record<Exclude<SectionId, 'contact'>, readonly [UiKey, UiKe
     variant="inverse"
   />
 </BaseLayout>
-
-<style>
-  .hero-placeholder {
-    padding-block: var(--space-9);
-  }
-
-  h1 {
-    margin-top: var(--space-3);
-    max-width: 17ch;
-    font-size: var(--text-3xl);
-    line-height: 1.1;
-  }
-
-  .marker {
-    background: linear-gradient(var(--color-marker), var(--color-marker)) no-repeat 0
-      var(--marker-y) / 100% var(--marker-h);
-  }
-</style>

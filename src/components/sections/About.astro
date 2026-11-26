@@ -1,0 +1,157 @@
+---
+/**
+ * About (docs/05 A.4, docs/06 §4.2): the story in two short paragraphs, then three pillars
+ * (Analyse · Build · Test). No logistics here: role type, location and languages live only in
+ * the hero's profile card (docs/06 §1.1).
+ */
+import Icon, { type IconName } from '../ui/Icon.astro';
+import Section from '../ui/Section.astro';
+import Text from '../ui/Text.astro';
+import { localize, useTranslations, type Lang } from '../../i18n/utils';
+import { getProfile } from '../../lib/content';
+
+interface Props {
+  lang: Lang;
+  number: number;
+}
+
+const { lang, number } = Astro.props;
+const t = useTranslations(lang);
+const profile = await getProfile();
+
+const pillarIcons: Record<'analyse' | 'build' | 'test', IconName> = {
+  analyse: 'chart',
+  build: 'code',
+  test: 'check',
+};
+---
+
+<Section id="about" number={number} label={t('about.label')} title={t('about.title')}>
+  <div class="prose" data-reveal>
+    {localize(profile.about, lang).map((paragraph) => (
+      <p>
+        <Text value={paragraph} />
+      </p>
+    ))}
+  </div>
+
+  <ol class="pillars" role="list" data-reveal>
+    {profile.pillars.map((pillar, i) => (
+      <li class:list={['pillar', pillar.id === 'analyse' && 'pillar--data']}>
+        <div class="pillar__head">
+          <span class="pillar__icon" aria-hidden="true">
+            <Icon name={pillarIcons[pillar.id]} />
+          </span>
+          <h3>{localize(pillar.title, lang)}</h3>
+          <span class="pillar__num mono" aria-hidden="true">
+            {String(i + 1).padStart(2, '0')}
+          </span>
+        </div>
+        <p>
+          <Text value={localize(pillar.text, lang)} />
+        </p>
+      </li>
+    ))}
+  </ol>
+</Section>
+
+<style>
+  .prose {
+    max-width: 68ch;
+    font-size: var(--text-lg);
+  }
+
+  .prose p + p {
+    margin-top: var(--space-4);
+  }
+
+  .pillars {
+    display: grid;
+    gap: var(--space-5);
+    margin-top: var(--space-8);
+  }
+
+  .pillar {
+    position: relative;
+    overflow: hidden;
+    padding: var(--space-5);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+  }
+
+  /* Accent line that draws in when the pillars appear (docs/05 I-22). */
+  .pillar::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 3px;
+    background: var(--grad-accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 500ms var(--ease-out);
+  }
+
+  .pillar:hover::before,
+  .pillars:global(.is-visible) .pillar::before,
+  :global(html:not(.js)) .pillar::before {
+    transform: scaleX(1);
+  }
+
+  .pillars:global(.is-visible) .pillar:nth-child(2)::before {
+    transition-delay: 120ms;
+  }
+
+  .pillars:global(.is-visible) .pillar:nth-child(3)::before {
+    transition-delay: 240ms;
+  }
+
+  .pillar__head {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    margin-bottom: var(--space-3);
+  }
+
+  .pillar__icon {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-sm);
+    background: var(--tint-web);
+    color: var(--color-accent);
+  }
+
+  .pillar--data .pillar__icon {
+    background: var(--tint-data);
+    color: var(--color-pop-text);
+  }
+
+  h3 {
+    font-size: var(--text-lg);
+  }
+
+  .pillar__num {
+    margin-left: auto;
+    color: var(--color-text-muted);
+  }
+
+  .pillar p {
+    color: var(--color-text-muted);
+  }
+
+  /* Three columns only from 1024 px; too cramped on tablets (docs/07 R-11). */
+  @media (min-width: 1024px) {
+    .pillars {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pillar::before {
+      transition: none;
+    }
+  }
+</style>
