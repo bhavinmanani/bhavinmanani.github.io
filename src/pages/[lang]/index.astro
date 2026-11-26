@@ -2,18 +2,19 @@
 /**
  * Home page, one per language: /en/ and /de/ (docs/02 §2–3).
  * Section numbers follow the navigation order, so they stay correct when a conditional
- * section (e.g. Research) is hidden. Sections not built yet render as titled shells.
+ * section (e.g. Research) is hidden.
  */
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Hero from '../../components/sections/Hero.astro';
 import About from '../../components/sections/About.astro';
 import Projects from '../../components/sections/Projects.astro';
 import Research from '../../components/sections/Research.astro';
+import Skills from '../../components/sections/Skills.astro';
+import Timeline from '../../components/sections/Timeline.astro';
 import Section from '../../components/ui/Section.astro';
 import { langs, localize, useTranslations, type Lang } from '../../i18n/utils';
 import { getProfile } from '../../lib/content';
 import { getNavItems, type SectionId } from '../../lib/navigation';
-import type { UiKey } from '../../i18n/ui';
 
 export function getStaticPaths() {
   return langs.map((lang) => ({ params: { lang } }));
@@ -26,16 +27,6 @@ const nav = await getNavItems();
 const headline = localize(profile.headline, lang);
 const title = `${profile.name}: ${headline.map((part) => part.text).join('')}`;
 const numberOf = (id: SectionId) => nav.findIndex((item) => item.id === id) + 1;
-
-// Shells for sections that are built in later steps.
-const hasEducationOnly = nav.find((n) => n.id === 'experience')?.labelKey === 'nav.education';
-const shellTitles: Partial<Record<SectionId, readonly [UiKey, UiKey]>> = {
-  skills: ['skills.label', 'skills.title'],
-  experience: hasEducationOnly
-    ? ['education.label', 'education.title']
-    : ['experience.label', 'experience.title'],
-};
-const shells = nav.filter((item) => shellTitles[item.id]);
 ---
 
 <BaseLayout lang={lang} title={title} isHome>
@@ -43,10 +34,8 @@ const shells = nav.filter((item) => shellTitles[item.id]);
   <About lang={lang} number={numberOf('about')} />
   <Projects lang={lang} number={numberOf('projects')} />
   <Research lang={lang} number={numberOf('research')} />
-  {shells.map((item) => {
-    const [label, heading] = shellTitles[item.id]!;
-    return <Section id={item.id} number={numberOf(item.id)} label={t(label)} title={t(heading)} />;
-  })}
+  <Skills lang={lang} number={numberOf('skills')} />
+  <Timeline lang={lang} number={numberOf('experience')} />
   <Section
     id="contact"
     number={nav.length + 1}

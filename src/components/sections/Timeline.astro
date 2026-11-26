@@ -1,0 +1,227 @@
+---
+/**
+ * Experience & education timeline (docs/05 A.4, docs/03 §8.8). Reverse-chronological; the
+ * heading becomes "Education" when there are no work entries (docs/01 F-51). The accent line
+ * draws downward with scrolling where scroll-driven animations are supported (I-21); each
+ * node fills as its entry appears (I-11).
+ */
+import Section from '../ui/Section.astro';
+import Text from '../ui/Text.astro';
+import { localize, useTranslations, type Lang } from '../../i18n/utils';
+import { getTimeline } from '../../lib/content';
+import { formatMonth, isoDate } from '../../lib/dates';
+
+interface Props {
+  lang: Lang;
+  number: number;
+}
+
+const { lang, number } = Astro.props;
+const t = useTranslations(lang);
+const entries = await getTimeline();
+const hasWork = entries.some((entry) => entry.data.type === 'work');
+const typeLabel = {
+  work: t('timeline.work'),
+  education: t('timeline.education'),
+  course: t('timeline.course'),
+} as const;
+---
+
+<Section
+  id="experience"
+  number={number}
+  label={hasWork ? t('experience.label') : t('education.label')}
+  title={hasWork ? t('experience.title') : t('education.title')}
+>
+  <div class="wrap">
+    <span class="progress" aria-hidden="true"></span>
+    <ol class="timeline" role="list">
+      {entries.map((entry, i) => {
+        const { data } = entry;
+        const points = data.points ? localize(data.points, lang) : [];
+        return (
+          <li class="item" data-reveal style={`--i:${i}`}>
+            <p class="date mono">
+              <time datetime={isoDate(data.start)}>
+                <Text value={formatMonth(data.start, lang)} />
+              </time>
+              {' – '}
+              {data.end ? (
+                <time datetime={isoDate(data.end)}>
+                  <Text value={formatMonth(data.end, lang)} />
+                </time>
+              ) : (
+                t('timeline.present')
+              )}
+            </p>
+            <div class="body">
+              <p class="type mono">{typeLabel[data.type]}</p>
+              <h3>
+                <Text value={localize(data.title, lang)} />
+              </h3>
+              <p class="org">
+                <Text value={data.org} />
+                {data.location && (
+                  <>
+                    {', '}
+                    <Text value={localize(data.location, lang)} />
+                  </>
+                )}
+              </p>
+              {points.length > 0 && (
+                <ul>
+                  {points.map((point) => (
+                    <li>
+                      <Text value={point} />
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          </li>
+        );
+      })}
+    </ol>
+  </div>
+</Section>
+
+<style>
+  .wrap {
+    position: relative;
+    max-width: 56rem;
+  }
+
+  .timeline {
+    position: relative;
+  }
+
+  /* Grey rule plus an accent line that grows with scrolling (I-21). */
+  .timeline::before,
+  .progress {
+    content: '';
+    position: absolute;
+    left: 5px;
+    top: 8px;
+    bottom: 8px;
+    width: 1px;
+    background: var(--color-border-strong);
+  }
+
+  .progress {
+    z-index: 1;
+    display: none;
+    left: 4.5px;
+    width: 2px;
+    background: linear-gradient(180deg, var(--color-accent), var(--color-pop-line));
+    transform: scaleY(0);
+    transform-origin: top;
+  }
+
+  @supports (animation-timeline: view()) {
+    .progress {
+      display: block;
+      animation: grow-y linear both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 55%;
+    }
+  }
+
+  @keyframes grow-y {
+    to {
+      transform: scaleY(1);
+    }
+  }
+
+  .item {
+    position: relative;
+    display: grid;
+    gap: var(--space-2);
+    padding-left: var(--space-6);
+    padding-bottom: var(--space-7);
+  }
+
+  .item:last-child {
+    padding-bottom: 0;
+  }
+
+  /* Node: hollow until the entry appears, then filled (I-11). */
+  .item::before {
+    content: '';
+    position: absolute;
+    z-index: 2;
+    left: 0;
+    top: 7px;
+    width: 11px;
+    height: 11px;
+    border: 2px solid var(--color-accent);
+    border-radius: 50%;
+    background: var(--color-bg);
+    transition: background-color var(--dur-base) 200ms;
+  }
+
+  .item:global(.is-visible)::before,
+  :global(html:not(.js)) .item::before {
+    background: var(--color-accent);
+  }
+
+  .date {
+    color: var(--color-text-muted);
+  }
+
+  .type {
+    color: var(--color-accent);
+  }
+
+  h3 {
+    font-size: var(--text-xl);
+  }
+
+  .org {
+    color: var(--color-text-muted);
+  }
+
+  .body ul {
+    display: grid;
+    gap: var(--space-1);
+    margin-top: var(--space-2);
+    padding-left: 1.1em;
+    color: var(--color-text-muted);
+  }
+
+  /* From tablet: dates in their own column, line between date and content. */
+  @media (min-width: 768px) {
+    .timeline::before {
+      left: calc(10rem + 5px);
+    }
+
+    .progress {
+      left: calc(10rem + 4.5px);
+    }
+
+    .item {
+      grid-template-columns: 10rem 1fr;
+      column-gap: var(--space-6);
+      padding-left: 0;
+    }
+
+    .item::before {
+      left: 10rem;
+    }
+
+    .date {
+      padding-top: 2px;
+    }
+
+    .body {
+      padding-left: var(--space-5);
+    }
+  }
+
+  /* Reduced motion: nodes filled from the start (docs/05 I-11). */
+  @media (prefers-reduced-motion: reduce) {
+    .item::before {
+      background: var(--color-accent);
+      transition: none;
+    }
+  }
+</style>

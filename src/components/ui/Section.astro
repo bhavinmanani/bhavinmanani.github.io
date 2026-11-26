@@ -109,6 +109,15 @@ const headingId = `${id}-title`;
     font-size: var(--text-2xl);
   }
 
+  /* Reduced motion: label rule shown fully from the start (docs/05 I-22). */
+  @media (prefers-reduced-motion: reduce) {
+    .label::after,
+    :global(.js) .section-heading:not(:global(.is-visible)) .label::after {
+      transform: none;
+      transition: none;
+    }
+  }
+
   .intro {
     margin-top: var(--space-3);
     color: var(--color-text-muted);
