@@ -16,7 +16,9 @@
     "check:preview": "ALLOW_PLACEHOLDERS=true astro check",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "og": "node scripts/og/render.mjs"
+    "og": "node scripts/og/render.mjs",
+    "test": "playwright test",
+    "test:report": "playwright show-report"
   },
   "dependencies": {
     "@astrojs/sitemap": "3.7.6",
@@ -26,6 +28,8 @@
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.65.1",
     "axe-core": "4.14.1",
     "prettier": "3.10.1",
     "prettier-plugin-astro": "1.1.2",
