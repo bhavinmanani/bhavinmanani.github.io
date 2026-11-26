@@ -31,6 +31,12 @@ export async function getProjects() {
   return { all, featured, other: all.filter((p) => !p.data.featured) };
 }
 
+/** Projects with enough material for a case-study page (docs/01 F-23), in display order. */
+export async function getDetailProjects() {
+  const { all } = await getProjects();
+  return all.filter((p) => p.data.detail && Object.values(p.data.detail).some(Boolean));
+}
+
 /** Only items explicitly confirmed as public are shown (docs/01 F-32). */
 export async function getResearch() {
   return (await getCollection('research', (r) => r.data.public)).sort(

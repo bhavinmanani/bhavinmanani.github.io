@@ -1,0 +1,16 @@
+---
+/** Case-study pages (en): one per project that has detail content (docs/02 §2, §7). */
+import ProjectPage from '../../../components/projects/ProjectPage.astro';
+import { getDetailProjects, type Project } from '../../../lib/content';
+
+export async function getStaticPaths() {
+  return (await getDetailProjects()).map((project) => ({
+    params: { slug: project.id },
+    props: { project },
+  }));
+}
+
+const { project } = Astro.props as { project: Project };
+---
+
+<ProjectPage project={project} lang="en" />
