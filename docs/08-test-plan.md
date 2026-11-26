@@ -162,4 +162,4 @@ The test command builds the site with `build:preview` (placeholders allowed) and
 
 Earlier defects found by manual checks during development (header overflow at 320 px, label-in-name, headline spacing, sitemap alternates and others) are listed in the commits of each step and in 07 §6.
 
-From now on, results are recorded per run in CI (GitHub Actions).
+From now on, results are recorded per run in CI: the `test` job in `.github/workflows/ci.yml` runs all four projects (including Firefox on Linux) and uploads the HTML report as the `playwright-report` artifact (kept 14 days).

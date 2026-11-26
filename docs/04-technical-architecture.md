@@ -178,8 +178,7 @@ Build-time errors are the main safety net, since a static site can't fail at run
 .
 ├── .github/
 │   └── workflows/
-│       ├── ci.yml                 # check → build → test on push and PR
-│       └── deploy.yml             # build → deploy to GitHub Pages on main
+│       └── ci.yml                 # quality → tests → deploy (one pipeline, see §6)
 ├── docs/                          # this documentation set (01–06, later testing)
 ├── public/                        # copied as-is
 │   ├── cv/                        # CV PDFs (if provided)
@@ -222,7 +221,7 @@ Every folder exists because something lives in it. No empty "future" folders.
 |---|---|
 | Branches | `main` always deployable. Documentation commits go directly to `main`. Implementation happens on short-lived feature branches (`feat/hero-about`) merged through pull requests, so the PR history shows the review process. |
 | Commits | [Conventional Commits](https://www.conventionalcommits.org/): `docs:`, `feat:`, `fix:`, `style:`, `refactor:`, `test:`, `chore:`, `ci:`, `perf:`. One meaningful step per commit. |
-| CI gate | `astro check` → `astro build` → Playwright (3 browsers) must pass before merge. |
+| CI/CD | One workflow (`.github/workflows/ci.yml`) instead of the two planned files, so a deploy can only follow passing checks: **quality** (Prettier, `astro check`, preview build) and **test** (Playwright in Chromium, Firefox, WebKit, iPhone 13) run on every push and PR. **deploy** runs on `main` only, after both pass, with the strict build (fails on any `TODO:`), and only while the repository variable `DEPLOY_ENABLED` is `true`. Actions are pinned to commit SHAs; permissions are read-only except `pages`/`id-token` in the deploy job. |
 | Scripts | `npm run dev` · `npm run build` · `npm run preview` · `npm run check` · `npm run test:e2e` · `npm run format` |
 
 ## 7. Performance strategy
