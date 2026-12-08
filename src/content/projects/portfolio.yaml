@@ -1,4 +1,4 @@
-order: 2
+order: 3
 featured: true
 categories: [web, testing]
 title:
@@ -8,8 +8,8 @@ summary:
   en: 'This site: a static, accessible EN/DE portfolio with documented planning, automated end-to-end and accessibility tests, and CI deployment.'
   de: 'Diese Website: ein statisches, barrierearmes EN/DE-Portfolio mit dokumentierter Planung, automatisierten End-to-End- und Barrierefreiheitstests und CI-Deployment.'
 role:
-  en: Planning, design, implementation, testing
-  de: Planung, Design, Umsetzung, Tests
+  en: Requirements, design decisions, content and review; built with an AI coding assistant
+  de: Anforderungen, Designentscheidungen, Inhalte und Review; umgesetzt mit einem KI-Coding-Assistenten
 tech: [Astro, TypeScript, CSS, Playwright, GitHub Actions]
 links:
   repo: https://github.com/bhavinmanani/bhavinmanani.github.io
@@ -23,9 +23,9 @@ detail:
       - Ein Portfolio muss für Recruiter in Sekunden verständlich sein, oft auf dem Smartphone, und auf Deutsch oder Englisch. Gleichzeitig soll es selbst ein Nachweis sein, deshalb sind Code und Vorgehen öffentlich.
   contribution:
     en:
-      - 'Everything: requirements, information architecture, visual design, implementation and testing, as a solo project.'
+      - I defined the goals, target roles and content, made the design and technology decisions, and reviewed every step. The implementation, tests and documentation were written with Claude Code, an AI coding assistant, in a documented, phase-by-phase process that is visible in the commit history.
     de:
-      - 'Alles: Anforderungen, Informationsarchitektur, visuelles Design, Umsetzung und Tests, als Einzelprojekt.'
+      - Ich habe Ziele, Zielrollen und Inhalte festgelegt, die Design- und Technologieentscheidungen getroffen und jeden Schritt geprüft. Umsetzung, Tests und Dokumentation entstanden mit Claude Code, einem KI-Coding-Assistenten, in einem dokumentierten, phasenweisen Prozess, der in der Commit-Historie nachvollziehbar ist.
   approach:
     en:
       - Planning came first. Requirements, sitemap, design rules, architecture and content strategy were written and reviewed before any code, and the design was validated in a browser prototype at nine screen widths.

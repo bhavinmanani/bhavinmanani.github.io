@@ -1,0 +1,14 @@
+# Source: owner's details + CVs ("Data Analytics Workshop — Power BI Dashboard"). No public repo.
+order: 1
+featured: true
+categories: [data]
+title:
+  en: Power BI KPI dashboard
+  de: Power-BI-KPI-Dashboard
+summary:
+  en: An interactive reporting dashboard built in a data analytics workshop. It consolidates several data sources with SQL and turns raw data into clear KPI visuals.
+  de: Ein interaktives Reporting-Dashboard aus einem Data-Analytics-Workshop. Es führt mehrere Datenquellen mit SQL zusammen und macht aus Rohdaten übersichtliche KPI-Visualisierungen.
+role:
+  en: Data preparation in SQL, dashboard and visuals in Power BI
+  de: Datenaufbereitung in SQL, Dashboard und Visualisierungen in Power BI
+tech: [Power BI, SQL]

@@ -1,0 +1,18 @@
+# Source: owner's CVs.
+type: work
+title:
+  en: Frontend Developer Intern
+  de: Praktikant Frontend-Entwicklung
+org: SmartBridge (IoT on IBM Cloud)
+location: { en: Remote, de: Remote }
+start: 2021-01
+end: 2021-04
+points:
+  en:
+    - Built responsive frontend interfaces with HTML, CSS, JavaScript and Bootstrap for IoT and smart-assistant applications.
+    - Created dashboard views that display IoT data from IBM Cloud for monitoring and quick status overviews.
+    - Checked data from backend APIs and sensors during development to catch inconsistencies early, in an agile team with regular reviews.
+  de:
+    - Entwicklung responsiver Frontend-Oberflächen mit HTML, CSS, JavaScript und Bootstrap für IoT- und Smart-Assistant-Anwendungen.
+    - Dashboard-Ansichten, die IoT-Daten aus der IBM Cloud für Monitoring und schnelle Statusübersichten darstellen.
+    - Prüfung von Daten aus Backend-APIs und Sensoren während der Entwicklung, um Inkonsistenzen früh zu erkennen, in einem agilen Team mit regelmäßigen Reviews.

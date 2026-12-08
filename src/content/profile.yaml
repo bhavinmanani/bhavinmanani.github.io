@@ -1,9 +1,8 @@
-# Profile: single entry. Every "TODO:" must be replaced with confirmed information before a
-# production build will succeed (see docs/00 inventory questionnaire and docs/06 §1.1:
-# each fact has exactly one home on the page).
+# Profile: single entry. Sources: owner's details (2026-12-08) and CVs; each fact has exactly
+# one home on the page (docs/06 §1.1). German copy still needs review by a fluent speaker.
 main:
   name: Bhavin Manani
-  # Draft headline (docs/07 V-5); parts with mark: true get the highlighter.
+  # Headline (draft accepted with the design, docs/07 V-5); parts with mark: true get the highlighter.
   headline:
     en:
       - text: 'Web interfaces that '
@@ -22,67 +21,68 @@ main:
         mark: true
       - text: .
   availability:
-    en: 'TODO: Available from <month year>'
-    de: 'TODO: Verfügbar ab <Monat Jahr>'
+    en: Available immediately
+    de: Ab sofort verfügbar
   summary:
-    en: 'TODO: Web & Data Science student at <University>. I analyse data, build web interfaces and test that they hold up.'
-    de: 'TODO: Studium Web & Data Science an der <Universität>. Ich analysiere Daten, entwickle Weboberflächen und teste, dass sie halten.'
+    en: M.Sc. student in Web and Data Science at Universität Koblenz. I build web interfaces, test software and analyse data, with research on software quality.
+    de: Masterstudent in Web and Data Science an der Universität Koblenz. Ich entwickle Weboberflächen, teste Software und analysiere Daten, mit Forschung zu Softwarequalität.
   roles:
     en: Data analytics · Frontend · QA
     de: Datenanalyse · Frontend · QA
   jobTypes:
-    en: 'TODO: Working student · Internship · Junior'
-    de: 'TODO: Werkstudent · Praktikum · Junior'
+    en: Working student · Internship · Master's thesis · Junior
+    de: Werkstudent · Praktikum · Masterarbeit · Junior
   location:
-    en: 'TODO: Germany · open to remote roles worldwide'
-    de: 'TODO: Deutschland · offen für Remote-Stellen weltweit'
+    en: Germany · on-site, hybrid or remote
+    de: Deutschland · vor Ort, hybrid oder remote
   languages:
-    en: 'TODO: German <level> · English <level>'
-    de: 'TODO: Deutsch <Niveau> · Englisch <Niveau>'
+    en: English (C1) · German (basic, actively learning)
+    de: Englisch (C1) · Deutsch (Grundkenntnisse, lerne aktiv)
   studying:
-    en: 'TODO: <Degree> Web & Data Science'
-    de: 'TODO: <Abschluss> Web & Data Science'
+    en: M.Sc. Web and Data Science, Universität Koblenz
+    de: M.Sc. Web and Data Science, Universität Koblenz
   coreStack:
-    - 'TODO: Power BI'
-    - 'TODO: SQL'
+    - Power BI
+    - SQL
+    - Python
     - JavaScript
-    - HTML & CSS
-    - Cypress
+    - React
     - Selenium
   about:
     en:
-      - 'TODO: Paragraph one. Why I chose Web & Data Science and how analysing data, building interfaces and testing connect for me.'
-      - 'TODO: Paragraph two. The kind of problems I like working on and what I am going deeper into right now (no logistics; those live in the profile card).'
+      - 'I study Web and Data Science at Universität Koblenz. My work sits where three things meet: building web applications, checking that software does what it should, and using data to answer concrete questions.'
+      - "In my research practical and my seminar I focused on software quality, from how quality and security requirements show up in real GitHub pull requests to how machine learning is used to automate software testing. I like to understand a problem properly before solving it, and I'm currently deepening my skills in test automation and modern frontend development."
     de:
-      - 'TODO: Absatz eins. Warum ich Web & Data Science gewählt habe und wie Datenanalyse, Entwicklung und Testen für mich zusammenhängen.'
-      - 'TODO: Absatz zwei. Welche Probleme mich interessieren und womit ich mich gerade tiefer beschäftige (keine Eckdaten; die stehen in der Profilkarte).'
+      - 'Ich studiere Web and Data Science an der Universität Koblenz. Meine Arbeit liegt dort, wo drei Dinge zusammenkommen: Webanwendungen entwickeln, prüfen, dass Software tut, was sie soll, und mit Daten konkrete Fragen beantworten.'
+      - 'In meinem Forschungspraktikum und meinem Seminar lag der Schwerpunkt auf Softwarequalität, von der Frage, wie Qualitäts- und Sicherheitsanforderungen in echten GitHub-Pull-Requests auftauchen, bis zum Einsatz von maschinellem Lernen in der Testautomatisierung. Ich verstehe ein Problem gern gründlich, bevor ich es löse, und baue meine Kenntnisse in Testautomatisierung und moderner Frontend-Entwicklung gerade weiter aus.'
   pillars:
     - id: analyse
       title:
         en: Analyse
         de: Analysieren
       text:
-        en: 'TODO: Clean and explore datasets, build dashboards in Power BI, and explain what the numbers actually show.'
-        de: 'TODO: Datensätze bereinigen und untersuchen, Dashboards in Power BI bauen und erklären, was die Zahlen wirklich zeigen.'
+        en: Prepare data with SQL, Python and Excel, and turn it into clear Power BI dashboards and KPIs.
+        de: Daten mit SQL, Python und Excel aufbereiten und in übersichtliche Power-BI-Dashboards und KPIs überführen.
     - id: build
       title:
         en: Build
         de: Entwickeln
       text:
-        en: Turn designs into accessible, responsive web interfaces with HTML, CSS and JavaScript.
-        de: Entwürfe in barrierearme, responsive Weboberflächen mit HTML, CSS und JavaScript umsetzen.
+        en: Build responsive web interfaces with HTML, CSS, JavaScript, Bootstrap and React.
+        de: Responsive Weboberflächen mit HTML, CSS, JavaScript, Bootstrap und React entwickeln.
     - id: test
       title:
         en: Test
         de: Testen
       text:
-        en: 'Check that it works: test cases and automated end-to-end tests.'
-        de: 'Prüfen, dass es funktioniert: Testfälle und automatisierte End-to-End-Tests.'
+        en: 'Check that software works: testing fundamentals and automated UI tests with Selenium (C#) and Cypress, which I am actively building on.'
+        de: 'Prüfen, dass Software funktioniert: Testgrundlagen und automatisierte UI-Tests mit Selenium (C#) und Cypress, die ich aktiv ausbaue.'
   contactLead:
-    en: Have a role in data analytics, frontend development or QA? I'd like to hear about it.
-    de: Sie haben eine Stelle in Datenanalyse, Frontend-Entwicklung oder QA? Ich freue mich auf Ihre Nachricht.
+    en: Have a working student role, internship, thesis topic or junior position in data analytics, frontend development or QA? I'd like to hear about it.
+    de: Sie haben eine Werkstudentenstelle, ein Praktikum, ein Thema für eine Masterarbeit oder eine Junior-Stelle in Datenanalyse, Frontend-Entwicklung oder QA? Ich freue mich auf Ihre Nachricht.
   links:
-    email: 'TODO: email address'
+    email: m.bhavinbha@gmail.com
     github: https://github.com/bhavinmanani
-    linkedin: 'TODO: LinkedIn URL'
+    linkedin: https://www.linkedin.com/in/bhavinmanani/
     source: https://github.com/bhavinmanani/bhavinmanani.github.io
+  # CV download intentionally hidden for now (owner is preparing a combined CV).

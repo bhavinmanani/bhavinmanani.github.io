@@ -1,9 +1,13 @@
-# Placeholder (docs/00 inventory B1–B4).
+# Source: owner's details + CVs. Owner asked not to show dates (no expected graduation).
 type: education
-title: { en: 'TODO: <Degree> Web & Data Science', de: 'TODO: <Abschluss> Web & Data Science' }
-org: 'TODO: University'
-location: { en: 'TODO: City', de: 'TODO: Stadt' }
-start: 'TODO: YYYY-MM'
+title:
+  en: M.Sc. Web and Data Science
+  de: M.Sc. Web and Data Science
+org: Universität Koblenz
+location: { en: 'Koblenz, Germany', de: 'Koblenz, Deutschland' }
+current: true
 points:
-  en: ['TODO: Focus: <modules>']
-  de: ['TODO: Schwerpunkte: <Module>']
+  en:
+    - 'Focus: web development, data analysis and Power BI, data science, software testing and quality assurance, AI in software engineering'
+  de:
+    - 'Schwerpunkte: Webentwicklung, Datenanalyse und Power BI, Data Science, Softwaretest und Qualitätssicherung, KI im Software Engineering'
