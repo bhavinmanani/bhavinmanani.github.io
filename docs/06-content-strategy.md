@@ -269,14 +269,17 @@ Production build: schema + placeholder guard pass  →  release
 
 ## 9. Content readiness (current)
 
-| Area | Status |
-|---|---|
-| UI microcopy | ✅ Ready (§7) |
-| Positioning / headline | Draft (rev. 2: data + frontend equal, testing supporting), awaiting owner confirmation |
-| Hero, About, Contact facts | ⚠️ Pending A2–A6, I1–I5 |
-| Education | ⚠️ Pending B1–B4 |
-| Research items | ⚠️ Pending C1–C4 |
-| Projects | ⚠️ Pending D, G. Only this portfolio is certain. |
-| Skills | ⚠️ Pending F1–F4 (local evidence exists for JS, HTML/CSS, Cypress, Selenium, Git) |
-| Experience | ⚠️ Pending E1 |
-| Certificates | ⚠️ Pending H1 |
+**2026-12-08:** all content filled from the owner's details, CVs and verified public repositories; the strict production build passes with no placeholders.
+
+| Area | Status | Source |
+|---|---|---|
+| Positioning, hero, profile card, about, contact | ✅ | Owner's details; German level from owner's own wording (CVs disagree: A1 vs A2) |
+| Education | ✅ | CVs (B.Tech. 2017–2021); M.Sc. shown without dates at the owner's request |
+| Experience | ✅ | CVs (SmartBridge internship 01–04/2021) |
+| Projects | ✅ | Owner's details, CVs, repositories (food ordering: recommender verified as a 2026 extension, not part of the original bachelor's project) |
+| Research | ✅ | Owner's details, CVs, repository READMEs; owner to confirm university permission before go-live |
+| Skills | ✅ | Owner's own list; learning tools labelled as such |
+| Courses | ✅ | CVs (shown without dates or providers) |
+| CV download | Hidden | Owner is preparing a combined CV |
+| Phone number | Excluded | Not published (01 F-63) |
+| German copy | ⚠️ | Review by a fluent speaker before release (01 §11) |

@@ -1,6 +1,9 @@
-# Placeholder: bachelor's degree (confirmed to exist; details pending, docs/00 inventory B3).
+# Source: owner's CVs.
 type: education
-title: { en: "TODO: Bachelor's degree <subject>", de: 'TODO: Bachelor <Fach>' }
-org: 'TODO: Institution'
-start: 'TODO: YYYY'
-end: 'TODO: YYYY'
+title:
+  en: B.Tech. Computer Engineering
+  de: B.Tech. Computer Engineering
+org: P P Savani University
+location: { en: 'Surat, India', de: 'Surat, Indien' }
+start: '2017'
+end: '2021'

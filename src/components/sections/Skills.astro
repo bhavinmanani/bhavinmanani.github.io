@@ -36,7 +36,9 @@ const groups = await getSkills();
             return (
               <li>
                 <span class="name">
-                  <Text value={item.name} />
+                  <Text
+                    value={typeof item.name === 'string' ? item.name : localize(item.name, lang)}
+                  />
                 </span>
                 {context &&
                   (evidence ? (

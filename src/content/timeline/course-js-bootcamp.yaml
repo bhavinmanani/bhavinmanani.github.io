@@ -1,0 +1,10 @@
+# Source: owner's CVs (certificates & courses). Shown without dates.
+type: course
+title:
+  {
+    en: 'JavaScript Programming Essentials Bootcamp',
+    de: 'JavaScript Programming Essentials Bootcamp',
+  }
+points:
+  en: ['Five-day bootcamp on JavaScript fundamentals.']
+  de: ['Fünftägiges Bootcamp zu JavaScript-Grundlagen.']

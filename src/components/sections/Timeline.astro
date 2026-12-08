@@ -41,33 +41,43 @@ const typeLabel = {
         const points = data.points ? localize(data.points, lang) : [];
         return (
           <li class="item" data-reveal style={`--i:${i}`}>
-            <p class="date mono">
-              <time datetime={isoDate(data.start)}>
-                <Text value={formatMonth(data.start, lang)} />
-              </time>
-              {' – '}
-              {data.end ? (
-                <time datetime={isoDate(data.end)}>
-                  <Text value={formatMonth(data.end, lang)} />
-                </time>
-              ) : (
-                t('timeline.present')
-              )}
-            </p>
+            {(data.start || data.current) && (
+              <p class="date mono">
+                {data.start ? (
+                  <>
+                    <time datetime={isoDate(data.start)}>
+                      <Text value={formatMonth(data.start, lang)} />
+                    </time>
+                    {' – '}
+                    {data.end ? (
+                      <time datetime={isoDate(data.end)}>
+                        <Text value={formatMonth(data.end, lang)} />
+                      </time>
+                    ) : (
+                      t('timeline.present')
+                    )}
+                  </>
+                ) : (
+                  t('timeline.ongoing')
+                )}
+              </p>
+            )}
             <div class="body">
               <p class="type mono">{typeLabel[data.type]}</p>
               <h3>
                 <Text value={localize(data.title, lang)} />
               </h3>
-              <p class="org">
-                <Text value={data.org} />
-                {data.location && (
-                  <>
-                    {', '}
-                    <Text value={localize(data.location, lang)} />
-                  </>
-                )}
-              </p>
+              {(data.org || data.location) && (
+                <p class="org">
+                  {data.org && <Text value={data.org} />}
+                  {data.location && (
+                    <>
+                      {data.org && ', '}
+                      <Text value={localize(data.location, lang)} />
+                    </>
+                  )}
+                </p>
+              )}
               {points.length > 0 && (
                 <ul>
                   {points.map((point) => (
@@ -210,6 +220,10 @@ const typeLabel = {
 
     .date {
       padding-top: 2px;
+    }
+
+    .body {
+      grid-column: 2;
     }
 
     .body {

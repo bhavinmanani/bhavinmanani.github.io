@@ -1,0 +1,13 @@
+# Public learning repository. Labelled as learning work, never featured.
+order: 14
+learning: true
+categories: [testing]
+title:
+  en: Cypress practice
+  de: Cypress-Übungsprojekt
+summary:
+  en: First end-to-end tests with Cypress, practising locators and test structure.
+  de: Erste End-to-End-Tests mit Cypress zum Üben von Locatoren und Teststruktur.
+tech: [Cypress, JavaScript]
+links:
+  repo: https://github.com/bhavinmanani/Cypress_practice

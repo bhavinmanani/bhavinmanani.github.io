@@ -1,0 +1,6 @@
+# Source: owner's CVs (certificates & courses). Shown without dates.
+type: course
+title: { en: 'Data Analytics Workshop', de: 'Data Analytics Workshop' }
+points:
+  en: ['Power BI, SQL and data analytics, applied in the Power BI KPI dashboard project.']
+  de: ['Power BI, SQL und Datenanalyse, angewendet im Projekt Power-BI-KPI-Dashboard.']

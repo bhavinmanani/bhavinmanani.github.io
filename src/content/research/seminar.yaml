@@ -1,17 +1,27 @@
-# Placeholder (docs/00 inventory C). Set public: true only after confirming it may be published.
-order: 3
+# Source: owner's details + CVs + public repository (report and slides present).
+# public: shown with owner-provided details; owner to confirm university permission before go-live.
+order: 2
 public: true
-context: { en: 'AI / software engineering seminar', de: 'Seminar KI / Software Engineering' }
-period: { en: 'TODO: period', de: 'TODO: Zeitraum' }
+context:
+  en: Seminar · AI in Software Engineering · Universität Koblenz
+  de: Seminar · KI im Software Engineering · Universität Koblenz
+period:
+  en: Summer semester 2026
+  de: Sommersemester 2026
 title:
-  {
-    en: 'TODO: AI / software engineering seminar title',
-    de: 'TODO: Titel (Seminar KI / Software Engineering)',
-  }
+  en: Machine learning techniques for automated software testing
+  de: Techniken des maschinellen Lernens für automatisiertes Softwaretesten
 question:
-  en: 'TODO: The research question or goal in plain language, one or two sentences.'
-  de: 'TODO: Die Forschungsfrage oder das Ziel in einfacher Sprache, ein bis zwei Sätze.'
-outcome: { en: 'TODO: paper / prototype / findings', de: 'TODO: Arbeit / Prototyp / Ergebnisse' }
+  en: How have machine learning techniques been applied to automate software testing, especially test generation and prioritisation, and what do they improve in fault detection and efficiency?
+  de: Wie werden Techniken des maschinellen Lernens zur Automatisierung von Softwaretests eingesetzt, besonders bei Testgenerierung und Priorisierung, und was verbessern sie bei Fehlererkennung und Effizienz?
+outcome:
+  en: Seminar paper and presentation, grade 1.3 (German scale, 1.0 = best)
+  de: Seminararbeit und Präsentation, Note 1,3
 details:
-  en: ['TODO: My role, methods and tools (up to 150 words).']
-  de: ['TODO: Meine Rolle, Methoden und Werkzeuge (bis 150 Wörter).']
+  en:
+    - A semi-systematic literature review of seven peer-reviewed studies, found through Google Scholar, ACM Digital Library, IEEE Xplore and SpringerLink plus citation snowballing.
+    - Compared methods, datasets, evaluation metrics, reported gains in fault detection and efficiency, and limitations against traditional testing approaches.
+  de:
+    - Eine semi-systematische Literaturübersicht über sieben begutachtete Studien, gefunden über Google Scholar, ACM Digital Library, IEEE Xplore und SpringerLink sowie Zitations-Snowballing.
+    - Vergleich von Methoden, Datensätzen, Evaluationsmetriken, berichteten Verbesserungen bei Fehlererkennung und Effizienz sowie Grenzen gegenüber klassischen Testansätzen.
+link: https://github.com/bhavinmanani/Seminar_AI_in_Software_Testing

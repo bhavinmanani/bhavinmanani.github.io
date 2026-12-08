@@ -1,13 +1,27 @@
-# Placeholder (docs/00 inventory C). Set public: true only after confirming it may be published.
-order: 2
+# Source: owner's details + CVs + public repository README (grade stated there too).
+# public: shown with owner-provided details; owner to confirm university permission before go-live.
+order: 1
 public: true
-context: { en: 'TraceSEC', de: 'TraceSEC' }
-period: { en: 'TODO: period', de: 'TODO: Zeitraum' }
-title: { en: 'TODO: TraceSEC title', de: 'TODO: Titel (TraceSEC)' }
+context:
+  en: TraceSEC research practical · Universität Koblenz
+  de: TraceSEC-Forschungspraktikum · Universität Koblenz
+period:
+  en: Winter semester 2025/26
+  de: Wintersemester 2025/26
+title:
+  en: Software quality and regulatory compliance in AI-driven software development
+  de: Softwarequalität und regulatorische Compliance in KI-gestützter Softwareentwicklung
 question:
-  en: 'TODO: The research question or goal in plain language, one or two sentences.'
-  de: 'TODO: Die Forschungsfrage oder das Ziel in einfacher Sprache, ein bis zwei Sätze.'
-outcome: { en: 'TODO: paper / prototype / findings', de: 'TODO: Arbeit / Prototyp / Ergebnisse' }
+  en: How do quality and security requirements show up in real development artifacts, and how well do they match ISO/IEC 25010, EU cybersecurity law and OWASP ASVS?
+  de: Wie zeigen sich Qualitäts- und Sicherheitsanforderungen in echten Entwicklungsartefakten, und wie gut passen sie zu ISO/IEC 25010, EU-Cybersicherheitsrecht und OWASP ASVS?
+outcome:
+  en: Research report (10 ECTS), grade 1.7 (German scale, 1.0 = best)
+  de: Forschungsbericht (10 ECTS), Note 1,7
 details:
-  en: ['TODO: My role, methods and tools (up to 150 words).']
-  de: ['TODO: Meine Rolle, Methoden und Werkzeuge (bis 150 Wörter).']
+  en:
+    - Analysed 40,214 GitHub pull requests from the AIDev dataset with Python and Jupyter, comparing ISO/IEC 25010 quality characteristics in pull requests by AI agents and by humans; results documented as visualisations.
+    - Assessed deliverables of the VisiOn project against EU cybersecurity regulation (CRA, DORA, CSA, NIS2) with an LLM-assisted analysis, and mapped requirements 54–63 to ISO/IEC 25010, CRA Annex I and OWASP ASVS.
+  de:
+    - Analyse von 40.214 GitHub-Pull-Requests aus dem AIDev-Datensatz mit Python und Jupyter, Vergleich der Qualitätsmerkmale nach ISO/IEC 25010 zwischen Pull-Requests von KI-Agenten und Menschen; Ergebnisse als Visualisierungen dokumentiert.
+    - Bewertung von Ergebnissen des VisiOn-Projekts gegenüber EU-Cybersicherheitsrecht (CRA, DORA, CSA, NIS2) mit LLM-gestützter Analyse sowie Mapping der Anforderungen 54–63 auf ISO/IEC 25010, CRA Anhang I und OWASP ASVS.
+link: https://github.com/bhavinmanani/ISO25010_Research_security_privacy_analysis

@@ -126,11 +126,15 @@ const timeline = defineCollection({
   schema: z.object({
     type: z.enum(['work', 'education', 'course']),
     title: lText,
-    org: text,
+    /** Optional: e.g. courses whose provider is not shown. */
+    org: text.optional(),
     location: lText.optional(),
-    start: yearMonth,
-    /** Omit for an ongoing entry ("present"). */
+    /** Dates are optional: omit both for entries shown without dates (e.g. courses). */
+    start: yearMonth.optional(),
+    /** With a start date, omit to show "present". */
     end: yearMonth.optional(),
+    /** Ongoing entry without dates, shown as "In progress" (owner chose not to show dates). */
+    current: z.boolean().default(false),
     points: lParagraphs.optional(),
   }),
 });
@@ -144,7 +148,8 @@ const skills = defineCollection({
     items: z
       .array(
         z.object({
-          name: text,
+          /** Product names stay a plain string; generic terms can be translated. */
+          name: z.union([text, lText]),
           context: lText.optional(),
           /** Slugs of projects that show this skill (checked in src/lib/content.ts). */
           evidence: z.array(z.string()).optional(),

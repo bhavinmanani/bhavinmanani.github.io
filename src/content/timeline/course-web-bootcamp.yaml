@@ -1,0 +1,6 @@
+# Source: owner's CVs (certificates & courses). Shown without dates.
+type: course
+title: { en: 'Web Development Bootcamp', de: 'Web Development Bootcamp' }
+points:
+  en: ['Flexbox and Grid layouts in HTML and CSS, and a JavaScript counter application.']
+  de: ['Flexbox- und Grid-Layouts in HTML und CSS sowie eine JavaScript-Zähler-Anwendung.']

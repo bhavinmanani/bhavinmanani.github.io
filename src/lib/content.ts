@@ -44,14 +44,22 @@ export async function getResearch() {
   );
 }
 
-/** Reverse-chronological; ongoing entries (no end date) first. Placeholder dates sort last. */
+/**
+ * Reverse-chronological: ongoing entries first, then by end (or start) date; entries without
+ * dates (courses) and placeholder dates last. Within the same key, work comes before education.
+ */
 export async function getTimeline() {
   const key = (e: TimelineEntry) => {
-    const date = e.data.end ?? '9999';
+    const { current, start, end } = e.data;
+    if (current || (start && !end)) return '9999';
+    const date = end ?? start ?? '0000';
     return date.startsWith(PLACEHOLDER) ? '0000' : date;
   };
+  const typeRank = { work: 0, education: 1, course: 2 } as const;
   const entries = await getCollection('timeline');
-  return entries.sort((a, b) => key(b).localeCompare(key(a)));
+  return entries.sort(
+    (a, b) => key(b).localeCompare(key(a)) || typeRank[a.data.type] - typeRank[b.data.type],
+  );
 }
 
 export async function getSkills() {
@@ -61,7 +69,8 @@ export async function getSkills() {
     for (const item of group.data.items) {
       for (const slug of item.evidence ?? []) {
         if (!slugs.has(slug)) {
-          throw new Error(`Skill "${item.name}" references unknown project "${slug}".`);
+          const label = typeof item.name === 'string' ? item.name : item.name.en;
+          throw new Error(`Skill "${label}" references unknown project "${slug}".`);
         }
       }
     }

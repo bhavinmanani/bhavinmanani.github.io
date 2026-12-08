@@ -1,0 +1,10 @@
+# Source: owner's CVs. No public repository.
+order: 12
+categories: [data]
+title:
+  en: Café billing & invoice system
+  de: Café-Abrechnungs- und Rechnungssystem
+summary:
+  en: A database-backed billing system with structured tables for financial reporting; transaction records checked for consistency with SQL validation queries.
+  de: Ein datenbankgestütztes Abrechnungssystem mit strukturierten Tabellen für das Finanzreporting; Transaktionsdaten mit SQL-Prüfabfragen auf Konsistenz geprüft.
+tech: [SQL]
