@@ -31,6 +31,28 @@ for (const lang of langs) {
   });
 }
 
+test('T-R4 nav labels stay on one line at every width', async ({ page }) => {
+  for (const lang of langs) {
+    await page.goto(pages.home(lang));
+    for (const width of WIDTHS.filter((w) => w >= 768)) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.waitForTimeout(100);
+      const wrapped = await page
+        .locator('[data-nav-list] a, .header-cta')
+        .evaluateAll((els) =>
+          els
+            .filter((el) => el.getBoundingClientRect().height > 46)
+            .map((el) => el.textContent?.trim()),
+        );
+      expect(wrapped, `${lang} @ ${width}px`).toEqual([]);
+      const overflow = await page
+        .locator('.site-header__inner')
+        .evaluate((el) => el.scrollWidth - el.clientWidth);
+      expect(overflow, `header overflow ${lang} @ ${width}px`).toBeLessThanOrEqual(0);
+    }
+  }
+});
+
 test('T-R3 touch targets are at least 44px tall at 320px', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 800 });
   for (const path of ['/en/', pages.caseStudy('en')]) {
