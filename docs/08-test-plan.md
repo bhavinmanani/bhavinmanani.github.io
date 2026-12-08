@@ -102,6 +102,7 @@ IDs map to requirements (01) and interactions (05).
 | T-R1 | No horizontal overflow on home and case-study pages, EN and DE, at 320, 375, 390, 430, 768, 1024, 1280, 1440, 1920 px | §9.1 |
 | T-R2 | At 320 × 568 the primary CTA is inside the first screen | 03 §8.6 |
 | T-R3 | Interactive elements are at least 44 px tall at 320 px | §9.1 |
+| T-R4 | Nav labels and the header CTA stay on one line, and the header does not overflow, at every width ≥ 768 px in both languages (regression test for a defect found on the live site) | §9.1 |
 
 ### 3.8 Accessibility (`a11y.spec.ts`, Chromium)
 
