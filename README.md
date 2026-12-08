@@ -4,11 +4,9 @@ Bilingual (English / German) portfolio website of a Web & Data Science student w
 **data analytics, frontend development and QA**. Built as a documented software project: the
 planning, design decisions, tests and commit history are part of what it shows.
 
-> **Status:** Implementation and content complete; the strict production build passes. Going live
-> after the owner's final review (see [Deployment](#deployment)).
+> **Status:** Live. Deployed automatically from `main` after checks and tests pass.
 
-- **English:** `https://bhavinmanani.github.io/en/` · **German:** `https://bhavinmanani.github.io/de/`
-  _(live once deployed, see [Deployment](#deployment))_
+- **English:** [bhavinmanani.github.io/en/](https://bhavinmanani.github.io/en/) · **German:** [bhavinmanani.github.io/de/](https://bhavinmanani.github.io/de/)
 
 ## Contents
 
