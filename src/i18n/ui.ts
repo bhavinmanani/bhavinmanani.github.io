@@ -111,7 +111,6 @@ export const en = {
   'copy.failed': 'Copying failed. Please copy the address manually.',
 
   // Footer
-  'footer.builtWith': 'Built with Astro',
   'footer.source': 'View source on GitHub',
   'footer.updated': 'Last updated',
   'footer.social': 'Social',
@@ -224,7 +223,6 @@ export const de: Record<UiKey, string> = {
   'copy.done': 'Kopiert',
   'copy.failed': 'Kopieren fehlgeschlagen. Bitte die Adresse manuell kopieren.',
 
-  'footer.builtWith': 'Erstellt mit Astro',
   'footer.source': 'Quellcode auf GitHub',
   'footer.updated': 'Zuletzt aktualisiert',
   'footer.social': 'Soziale Netzwerke',
