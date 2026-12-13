@@ -1,0 +1,39 @@
+---
+/** Tag (docs/03 §8.4): category, technology or "learning" label. Not interactive. */
+interface Props {
+  tone?: 'default' | 'data' | 'web' | 'learning';
+}
+
+const { tone = 'default' } = Astro.props;
+---
+
+<li class:list={['tag', `tag--${tone}`]}>
+  <slot />
+</li>
+
+<style>
+  .tag {
+    display: inline-block;
+    padding: 2px var(--space-2);
+    border-radius: var(--radius-sm);
+    background: var(--color-surface-muted);
+    color: var(--color-text);
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    line-height: 1.4;
+  }
+
+  .tag--data {
+    background: var(--tint-data);
+  }
+
+  .tag--web {
+    background: var(--tint-web);
+  }
+
+  .tag--learning {
+    border: 1px solid var(--color-border-strong);
+    background: transparent;
+    color: var(--color-text-muted);
+  }
+</style>

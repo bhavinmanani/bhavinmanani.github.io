@@ -1,0 +1,13 @@
+# Source: owner's details + CVs. Owner asked not to show dates (no expected graduation).
+type: education
+title:
+  en: M.Sc. Web and Data Science
+  de: M.Sc. Web and Data Science
+org: Universität Koblenz
+location: { en: 'Koblenz, Germany', de: 'Koblenz, Deutschland' }
+current: true
+points:
+  en:
+    - 'Focus: web development, data analysis and Power BI, data science, software testing and quality assurance, AI in software engineering'
+  de:
+    - 'Schwerpunkte: Webentwicklung, Datenanalyse und Power BI, Data Science, Softwaretest und Qualitätssicherung, KI im Software Engineering'

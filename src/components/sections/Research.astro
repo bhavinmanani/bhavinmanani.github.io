@@ -1,0 +1,55 @@
+---
+/**
+ * Research & academic work (docs/05 A.4, docs/06 §4.4). Rendered only when at least one item
+ * is confirmed public; its nav link follows the same rule (src/lib/navigation.ts).
+ */
+import ResearchCard from '../research/ResearchCard.astro';
+import Section from '../ui/Section.astro';
+import { useTranslations, type Lang } from '../../i18n/utils';
+import { getResearch } from '../../lib/content';
+
+interface Props {
+  lang: Lang;
+  number: number;
+}
+
+const { lang, number } = Astro.props;
+const t = useTranslations(lang);
+const items = await getResearch();
+---
+
+{items.length > 0 && (
+  <Section
+    id="research"
+    number={number}
+    label={t('research.label')}
+    title={t('research.title')}
+    variant="band"
+  >
+    <div class:list={['grid', items.length === 3 && 'grid--three']}>
+      {items.map((item, index) => (
+        <ResearchCard item={item} lang={lang} index={index} />
+      ))}
+    </div>
+  </Section>
+)}
+
+<style>
+  .grid {
+    display: grid;
+    gap: var(--space-5);
+  }
+
+  @media (min-width: 768px) {
+    .grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  /* Three items → three columns on desktop, so no card is left alone (docs/07 R-3). */
+  @media (min-width: 1024px) {
+    .grid--three {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+</style>

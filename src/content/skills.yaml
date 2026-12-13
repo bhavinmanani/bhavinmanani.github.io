@@ -1,0 +1,61 @@
+# Skill groups: the owner's own list (2026-12-08), each with where it was used where known.
+# Tools still being learned are labelled as such (owner's instruction). Evidence = project slugs.
+data:
+  order: 1
+  tone: data
+  title: { en: Data & Analytics, de: Daten & Analyse }
+  items:
+    - name: Microsoft Power BI
+      context: { en: KPI dashboard project, de: Projekt KPI-Dashboard }
+      evidence: [power-bi-dashboard]
+    - name: SQL
+      context: { en: MySQL schemas and queries, de: MySQL-Schemas und Abfragen }
+      evidence: [food-ordering]
+    - name: Python
+      context: { en: research data analysis in Jupyter, de: Datenanalyse in Jupyter (Forschung) }
+    - name: Microsoft Excel
+    - name: { en: Data visualisation, de: Datenvisualisierung }
+      context: { en: Power BI and Python plots, de: Power BI und Python-Grafiken }
+    - name: { en: KPI analysis, de: KPI-Analyse }
+      context: { en: fundamentals, de: Grundlagen }
+frontend:
+  order: 2
+  tone: web
+  title: { en: Frontend, de: Frontend }
+  items:
+    - name: HTML & CSS
+      context: { en: internship and projects, de: Praktikum und Projekte }
+    - name: JavaScript
+      context: { en: food ordering website, de: Essensbestell-Website }
+      evidence: [food-ordering]
+    - name: Bootstrap
+      context: { en: SmartBridge internship, de: Praktikum bei SmartBridge }
+    - name: React
+testing:
+  order: 3
+  tone: web
+  title: { en: Testing & QA, de: Testing & QA }
+  items:
+    - name: { en: Software testing fundamentals, de: Grundlagen des Softwaretestens }
+      context:
+        {
+          en: M.Sc. studies and ML-in-testing seminar,
+          de: Masterstudium und Seminar zu ML im Testing,
+        }
+    - name: Selenium WebDriver (C#)
+      context: { en: learning project with NUnit, de: Lernprojekt mit NUnit }
+      evidence: [selenium-csharp]
+    - name: Cypress
+      context: { en: practice project, de: Übungsprojekt }
+      evidence: [cypress-practice]
+    - name: { en: Test automation, de: Testautomatisierung }
+      context: { en: fundamentals, de: Grundlagen }
+tools:
+  order: 4
+  tone: web
+  title: { en: Tools & Workflow, de: Tools & Arbeitsweise }
+  items:
+    - name: Git & GitHub
+      context: { en: all projects, de: alle Projekte }
+    - name: JetBrains Rider
+    - name: Visual Studio Code

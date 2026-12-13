@@ -1,0 +1,18 @@
+# Verified against the repository (README, docs/RECOMMENDER.md, commit history, 2026-12-08):
+# the original bachelor's project had no recommendation logic; a recommendation engine
+# (item-item collaborative filtering in PHP/SQL, synthetic demo data) was added in 2026.
+order: 2
+featured: true
+categories: [web, data]
+title:
+  en: Food ordering website with recommendations
+  de: Essensbestell-Website mit Empfehlungen
+summary:
+  en: "Bachelor's project: a PHP and MySQL web app for browsing restaurants, ordering and managing everything in an admin panel, later extended with an SQL-based recommendation engine."
+  de: 'Bachelorprojekt: eine PHP- und MySQL-Webanwendung zum Stöbern in Restaurants, Bestellen und Verwalten im Admin-Bereich, später um eine SQL-basierte Empfehlungsfunktion erweitert.'
+role:
+  en: Development of the web app, MySQL schema and SQL queries over order history
+  de: Entwicklung der Webanwendung, MySQL-Schema und SQL-Abfragen über die Bestellhistorie
+tech: [PHP, MySQL, JavaScript, jQuery, Bootstrap, HTML, CSS]
+links:
+  repo: https://github.com/bhavinmanani/food-ordering-recommendation-php

@@ -1,0 +1,289 @@
+---
+/**
+ * Contact (docs/05 A.4, docs/03 §8.9, docs/06 §4.7): deep inverse band, one sentence, primary
+ * email CTA (lime), CV download with type and size, and large contact rows. Links render only
+ * for real values; placeholders are outlined in development and fail production builds.
+ */
+import { statSync } from 'node:fs';
+import Button from '../ui/Button.astro';
+import Icon, { type IconName } from '../ui/Icon.astro';
+import Section from '../ui/Section.astro';
+import Text from '../ui/Text.astro';
+import { localize, useTranslations, type Lang } from '../../i18n/utils';
+import { getProfile, isPlaceholder } from '../../lib/content';
+
+interface Props {
+  lang: Lang;
+  number: number;
+}
+
+const { lang, number } = Astro.props;
+const t = useTranslations(lang);
+const profile = await getProfile();
+const { email, linkedin, github } = profile.links;
+const emailReady = !isPlaceholder(email);
+const newTab = t('link.newTab');
+
+// CV download: show file type and size so visitors know what they get (docs/03 §8.2).
+const cvPath = profile.cv ? localize(profile.cv, lang) : undefined;
+let cvSize: string | undefined;
+if (cvPath) {
+  try {
+    cvSize = `${Math.max(1, Math.round(statSync(`public${cvPath}`).size / 1024))} KB`;
+  } catch {
+    throw new Error(`CV file not found: public${cvPath}`);
+  }
+}
+
+const display = (url: string) => url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
+
+interface Row {
+  icon: IconName;
+  label: string;
+  value: string;
+  href?: string;
+  external?: boolean;
+}
+
+const rows: Row[] = [
+  {
+    icon: 'mail',
+    label: t('contact.email'),
+    value: email,
+    href: emailReady ? `mailto:${email}` : undefined,
+  },
+  {
+    icon: 'linkedin',
+    label: 'LinkedIn',
+    value: isPlaceholder(linkedin) ? linkedin : display(linkedin),
+    href: isPlaceholder(linkedin) ? undefined : linkedin,
+    external: true,
+  },
+  { icon: 'github', label: 'GitHub', value: display(github), href: github, external: true },
+];
+---
+
+<Section
+  id="contact"
+  number={number}
+  label={t('contact.label')}
+  title={t('contact.title')}
+  variant="inverse"
+>
+  <div class="grid">
+    <div class="lead" data-reveal>
+      <p class="intro">
+        <Text value={localize(profile.contactLead, lang)} />
+      </p>
+      <div class="ctas">
+        {emailReady ? (
+          <Button href={`mailto:${email}`} icon="mail">
+            {t('cta.email')}
+          </Button>
+        ) : (
+          <Button href="#contact" icon="mail" class="todo">
+            {t('cta.email')}
+          </Button>
+        )}
+        {cvPath && (
+          <Button href={cvPath} variant="secondary" icon="file" external newTabLabel={newTab}>
+            {t('cta.downloadCv')} <span class="meta mono">PDF · {cvSize}</span>
+          </Button>
+        )}
+      </div>
+    </div>
+
+    <ul class="rows" role="list" aria-label={t('contact.methods')} data-reveal style="--i:1">
+      {rows.map((row) => {
+        const inner = (
+          <>
+            <Icon name={row.icon} />
+            <span class="text">
+              <span class="row-label mono">{row.label}</span>
+              <span class="row-value">
+                <Text value={row.value} />
+              </span>
+            </span>
+          </>
+        );
+        return (
+          <li class="row">
+            {row.href ? (
+              <a
+                class="row-main"
+                href={row.href}
+                target={row.external ? '_blank' : undefined}
+                rel={row.external ? 'noopener noreferrer' : undefined}
+              >
+                {inner}
+                {row.external && <span class="visually-hidden">{newTab}</span>}
+              </a>
+            ) : (
+              <span class="row-main">{inner}</span>
+            )}
+            {row.icon === 'mail' && emailReady && (
+              <button
+                class="copy mono"
+                type="button"
+                hidden
+                aria-label={t('copy.label')}
+                data-copy={email}
+                data-copy-status="copy-status"
+                data-done={t('copy.done')}
+                data-failed={t('copy.failed')}
+              >
+                <span data-copy-label>{t('copy.action')}</span>
+              </button>
+            )}
+          </li>
+        );
+      })}
+    </ul>
+  </div>
+  <p id="copy-status" class="visually-hidden" role="status" aria-live="polite"></p>
+</Section>
+
+<script>
+  import { initCopyButtons } from '../../scripts/copy';
+
+  initCopyButtons();
+</script>
+
+<style>
+  .grid {
+    display: grid;
+    gap: var(--space-7);
+  }
+
+  .intro {
+    max-width: 44ch;
+    color: var(--color-text-muted);
+    font-size: var(--text-lg);
+  }
+
+  .ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-top: var(--space-6);
+  }
+
+  /* On the inverse band the primary action is lime (docs/03 §3). */
+  .ctas :global(.btn--primary) {
+    background: var(--color-pop);
+    color: var(--color-on-pop);
+  }
+
+  .ctas :global(.btn--primary:hover) {
+    background: color-mix(in srgb, var(--color-pop) 85%, white);
+    color: var(--color-on-pop);
+    box-shadow: 0 8px 22px -10px var(--color-pop);
+  }
+
+  .ctas :global(.btn--secondary) {
+    background: transparent;
+  }
+
+  .ctas :global(.btn--secondary:hover) {
+    border-color: var(--color-pop);
+    color: var(--color-inverse-text);
+  }
+
+  .meta {
+    color: var(--color-text-muted);
+  }
+
+  .rows {
+    border-top: 1px solid var(--color-border);
+  }
+
+  .row {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .row-main {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    min-height: 64px;
+    text-decoration: none;
+  }
+
+  .row-main :global(.icon) {
+    transition:
+      transform var(--dur-base) var(--ease-out),
+      color var(--dur-fast);
+  }
+
+  a.row-main:hover :global(.icon),
+  a.row-main:hover .row-value {
+    color: var(--color-pop);
+  }
+
+  .text {
+    min-width: 0;
+  }
+
+  .row-label {
+    display: block;
+    color: var(--color-text-muted);
+  }
+
+  .row-value {
+    display: block;
+    font-weight: 500;
+    overflow-wrap: anywhere;
+    transition: color var(--dur-fast);
+  }
+
+  .copy {
+    flex: none;
+    min-height: 44px;
+    padding: 0 var(--space-4);
+    border: 1px solid var(--color-border-strong);
+    border-radius: var(--radius-sm);
+    background: transparent;
+    cursor: pointer;
+    transition:
+      border-color var(--dur-fast),
+      color var(--dur-fast);
+  }
+
+  .copy:hover {
+    border-color: var(--color-pop);
+  }
+
+  .copy[hidden] {
+    display: none;
+  }
+
+  /* Focus ring in lime on the dark band, so it stays clearly visible. */
+  .grid :global(:focus-visible) {
+    outline-color: var(--color-pop);
+  }
+
+  @media (hover: hover) {
+    a.row-main:hover :global(.icon) {
+      transform: scale(1.1);
+    }
+  }
+
+  @media (min-width: 768px) {
+    .grid {
+      grid-template-columns: 5fr 7fr;
+      gap: var(--space-8);
+      align-items: start;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    a.row-main:hover :global(.icon) {
+      transform: none;
+    }
+  }
+</style>

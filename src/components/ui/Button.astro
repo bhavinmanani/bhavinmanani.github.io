@@ -1,0 +1,115 @@
+---
+/**
+ * Button (docs/03 §8.2, docs/05 A.3): renders <a> when `href` is set, otherwise <button>.
+ * External links open in a new tab and say so to screen readers.
+ */
+import Icon, { type IconName } from './Icon.astro';
+
+interface Props {
+  href?: string;
+  variant?: 'primary' | 'secondary';
+  icon?: IconName;
+  /** Icon after the label (e.g. arrows) instead of before it. */
+  iconEnd?: boolean;
+  external?: boolean;
+  newTabLabel?: string;
+  class?: string;
+}
+
+const {
+  href,
+  variant = 'primary',
+  icon,
+  iconEnd = false,
+  external = false,
+  newTabLabel,
+  class: className,
+} = Astro.props;
+const classes = ['btn', `btn--${variant}`, className];
+const isArrow = icon === 'arrow';
+---
+
+{href ? (
+  <a
+    class:list={classes}
+    href={href}
+    target={external ? '_blank' : undefined}
+    rel={external ? 'noopener noreferrer' : undefined}
+  >
+    {icon && !iconEnd && <Icon name={icon} />}
+    <slot />
+    {icon && iconEnd && <Icon name={icon} class:list={[isArrow && 'icon--arrow']} />}
+    {external && newTabLabel && <span class="visually-hidden">{newTabLabel}</span>}
+  </a>
+) : (
+  <button class:list={classes} type="button">
+    {icon && !iconEnd && <Icon name={icon} />}
+    <slot />
+    {icon && iconEnd && <Icon name={icon} />}
+  </button>
+)}
+
+<style>
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    min-height: 44px;
+    padding: 0 20px;
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+    font: 500 var(--text-base) / 1 var(--font-sans);
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+      background-color var(--dur-fast),
+      border-color var(--dur-fast),
+      color var(--dur-fast),
+      transform 100ms,
+      box-shadow var(--dur-base);
+  }
+
+  .btn:active {
+    transform: scale(0.98);
+  }
+
+  .btn--primary {
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+  }
+
+  .btn--primary:hover {
+    background: var(--color-accent-hover);
+    color: var(--color-on-accent);
+    box-shadow: 0 6px 18px -8px var(--color-accent);
+  }
+
+  .btn--secondary {
+    border-color: var(--color-border-strong);
+    background: color-mix(in srgb, var(--color-bg) 70%, transparent);
+    color: var(--color-text);
+  }
+
+  .btn--secondary:hover {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+  }
+
+  .btn :global(.icon) {
+    transition: transform var(--dur-fast) var(--ease-out);
+  }
+
+  @media (hover: hover) {
+    .btn:hover :global(.icon--arrow) {
+      transform: translateX(3px);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .btn:active,
+    .btn:hover :global(.icon) {
+      transform: none;
+    }
+  }
+</style>

@@ -1,0 +1,111 @@
+/*
+ * Design tokens (docs/03). Components use these roles, never raw values.
+ * Palette: Midnight Cobalt. Dark is the default theme (docs/01 F-80); light is opt-in via
+ * [data-theme='light'] on <html>, set by the theme toggle.
+ * --font-sans / --font-mono are provided by the Astro Fonts API (astro.config.mjs).
+ */
+:root {
+  /* Colour: dark (default) */
+  --color-bg: #05070d;
+  --color-surface: #0d111b;
+  --color-surface-muted: #151a27;
+  --color-band: #090c14;
+  --color-text: #e8ebf4;
+  --color-text-muted: #a2a9bc;
+  --color-border: #1e2433;
+  --color-border-strong: #687089;
+  --color-accent: #6f9bf2;
+  --color-accent-hover: #94b5f6;
+  --color-on-accent: #05070d;
+  --color-pop: #d4ff24;
+  --color-pop-line: #d4ff24;
+  --color-pop-text: #d4ff24;
+  --color-on-pop: #05070d;
+  --color-inverse: #0a1a3f;
+  --color-inverse-text: #eef1f8;
+  --color-inverse-muted: #a9b6d6;
+  --color-inverse-border: rgb(238 241 248 / 0.14);
+  --color-marker: #d4ff24;
+  --marker-h: 0.12em;
+  --marker-y: 96%;
+  --glow-a: rgb(21 88 201 / 0.22);
+  --glow-b: rgb(212 255 36 / 0.07);
+  --inv-glow-1: rgb(212 255 36 / 0.14);
+  --inv-glow-2: rgb(111 155 242 / 0.25);
+  --grad-accent: linear-gradient(90deg, #6f9bf2, #d4ff24);
+  --shadow-hover: 0 12px 30px -14px rgb(0 0 0 / 0.8);
+  --tint-data: rgb(212 255 36 / 0.12);
+  --tint-web: rgb(111 155 242 / 0.14);
+  --selection: rgb(111 155 242 / 0.35);
+  color-scheme: dark;
+
+  /* Typography (fluid, docs/03 §4) */
+  --text-sm: 0.875rem;
+  --text-base: clamp(1rem, 0.98rem + 0.09vw, 1.0625rem);
+  --text-lg: clamp(1.125rem, 1.09rem + 0.18vw, 1.25rem);
+  --text-xl: clamp(1.25rem, 1.18rem + 0.36vw, 1.5rem);
+  --text-2xl: clamp(1.625rem, 1.45rem + 0.9vw, 2.25rem);
+  --text-3xl: clamp(2.125rem, 1.7rem + 2.15vw, 3.5rem);
+
+  /* Spacing (4 px base, docs/03 §5) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+  --space-10: 128px;
+
+  /* Layout (docs/03 §6) */
+  --container: 75rem;
+  --gutter: clamp(16px, 5vw, 48px);
+  --header-h: 64px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+
+  /* Motion (docs/03 §10) */
+  --dur-fast: 150ms;
+  --dur-base: 250ms;
+  --dur-slow: 400ms;
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Colour: light (opt-in) */
+:root[data-theme='light'] {
+  --color-bg: #f5f6fa;
+  --color-surface: #ffffff;
+  --color-surface-muted: #e9ecf5;
+  --color-band: #edf0f7;
+  --color-text: #0b0d14;
+  --color-text-muted: #4f5566;
+  --color-border: #dadeea;
+  --color-border-strong: #767d90;
+  --color-accent: #1558c9;
+  --color-accent-hover: #0f43a0;
+  --color-on-accent: #ffffff;
+  --color-pop: #d4ff24;
+  --color-pop-line: #8db800;
+  --color-pop-text: #4e6b00;
+  --color-on-pop: #0b0d14;
+  --color-inverse: #030407;
+  --color-inverse-text: #f5f6fa;
+  --color-inverse-muted: #a7aec2;
+  --color-inverse-border: rgb(245 246 250 / 0.14);
+  --color-marker: rgb(212 255 36 / 0.75);
+  --marker-h: 0.4em;
+  --marker-y: 88%;
+  --glow-a: rgb(21 88 201 / 0.13);
+  --glow-b: rgb(180 230 0 / 0.16);
+  --inv-glow-1: rgb(212 255 36 / 0.16);
+  --inv-glow-2: rgb(21 88 201 / 0.35);
+  --grad-accent: linear-gradient(90deg, #1558c9, #8db800);
+  --shadow-hover: 0 12px 30px -14px rgb(21 88 201 / 0.35);
+  --tint-data: rgb(180 230 0 / 0.22);
+  --tint-web: rgb(21 88 201 / 0.1);
+  --selection: rgb(21 88 201 / 0.2);
+  color-scheme: light;
+}

@@ -1,0 +1,12 @@
+# Source: SmartBridge internship (CVs) + public repository (2021).
+order: 11
+categories: [web]
+title:
+  en: Smart irrigation IoT system
+  de: Intelligentes IoT-Bewässerungssystem
+summary:
+  en: Internship prototype that combines a Python device script, a Node-RED web dashboard with weather data and a mobile app to monitor sensor values and control the pump.
+  de: Praktikumsprototyp aus Python-Geräteskript, Node-RED-Weboberfläche mit Wetterdaten und mobiler App, um Sensorwerte zu überwachen und die Pumpe zu steuern.
+tech: [Python, Node-RED, IBM Cloud, MIT App Inventor]
+links:
+  repo: https://github.com/bhavinmanani/llSPS_INT_4371_smart-irrigation-system-based-on-IOT

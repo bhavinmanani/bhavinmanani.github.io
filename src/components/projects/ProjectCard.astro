@@ -1,0 +1,194 @@
+---
+/**
+ * Featured project card (docs/03 §8.5, docs/05 A.3). The title links to the case study when
+ * one exists and its link covers the whole card; repo/demo links stay separately clickable.
+ * No screenshot yet → text-only variant (docs/07 V-2): never a fake image.
+ */
+import Icon from '../ui/Icon.astro';
+import Tag from '../ui/Tag.astro';
+import Text from '../ui/Text.astro';
+import { localize, projectPath, useTranslations, type Lang } from '../../i18n/utils';
+import type { Project } from '../../lib/content';
+
+interface Props {
+  project: Project;
+  lang: Lang;
+  hasDetail: boolean;
+}
+
+const { project, lang, hasDetail } = Astro.props;
+const t = useTranslations(lang);
+const { data } = project;
+const role = data.role ? localize(data.role, lang) : undefined;
+const categoryKey = {
+  data: 'category.data',
+  web: 'category.web',
+  testing: 'category.testing',
+} as const;
+const detailHref = hasDetail ? projectPath(lang, project.id) : undefined;
+const newTab = t('link.newTab');
+---
+
+<article class="card" id={`project-${project.id}`} data-reveal>
+  <ul class="tags" role="list" aria-label={t('projects.categories')}>
+    {data.categories.map((c) => (
+      <Tag tone={c === 'data' ? 'data' : 'web'}>{t(categoryKey[c])}</Tag>
+    ))}
+  </ul>
+  <h3>
+    {detailHref ? (
+      <a class="card__link" href={detailHref}>
+        <Text value={localize(data.title, lang)} />
+      </a>
+    ) : (
+      <Text value={localize(data.title, lang)} />
+    )}
+  </h3>
+  <p class="summary">
+    <Text value={localize(data.summary, lang)} />
+  </p>
+  {role && (
+    <p class="role">
+      <span class="mono">{t('projects.role')}</span>
+      <Text value={role} />
+    </p>
+  )}
+  <ul class="tags tech" role="list" aria-label={t('projects.tech')}>
+    {data.tech.map((item) => (
+      <Tag>
+        <Text value={item} />
+      </Tag>
+    ))}
+  </ul>
+  {(detailHref || data.links.repo || data.links.demo) && (
+    <div class="links">
+      {detailHref && (
+        <a class="text-link" href={detailHref} tabindex="-1" aria-hidden="true">
+          {t('cta.caseStudy')} <Icon name="arrow" class="icon--arrow" />
+        </a>
+      )}
+      {data.links.repo && (
+        <a class="text-link" href={data.links.repo} target="_blank" rel="noopener noreferrer">
+          {t('link.repo')} <Icon name="external" class="icon--ext" />
+          <span class="visually-hidden">{newTab}</span>
+        </a>
+      )}
+      {data.links.demo && (
+        <a class="text-link" href={data.links.demo} target="_blank" rel="noopener noreferrer">
+          {t('link.demo')} <Icon name="external" class="icon--ext" />
+          <span class="visually-hidden">{newTab}</span>
+        </a>
+      )}
+    </div>
+  )}
+</article>
+
+<style>
+  .card {
+    position: relative;
+    display: grid;
+    gap: var(--space-3);
+    align-content: start;
+    padding: var(--space-5);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+    transition:
+      transform var(--dur-base) var(--ease-out),
+      border-color var(--dur-fast),
+      box-shadow var(--dur-base);
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  h3 {
+    font-size: var(--text-xl);
+  }
+
+  .card__link {
+    text-decoration: none;
+  }
+
+  /* The title link covers the card (stretched link); other links sit above it. */
+  .card__link::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+  }
+
+  .summary {
+    max-width: 65ch;
+    color: var(--color-text-muted);
+  }
+
+  .role .mono {
+    margin-right: var(--space-2);
+    color: var(--color-text-muted);
+  }
+
+  .tech {
+    margin-top: var(--space-1);
+  }
+
+  .links {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-5);
+  }
+
+  .text-link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    min-height: 44px;
+    font-weight: 500;
+  }
+
+  .text-link :global(.icon) {
+    transition: transform var(--dur-fast) var(--ease-out);
+  }
+
+  .card:focus-within {
+    border-color: var(--color-accent);
+  }
+
+  @media (hover: hover) {
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: var(--color-accent);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .card:hover h3 {
+      color: var(--color-accent);
+    }
+
+    .text-link:hover :global(.icon--arrow) {
+      transform: translateX(3px);
+    }
+
+    .text-link:hover :global(.icon--ext) {
+      transform: translate(2px, -2px);
+    }
+  }
+
+  @media (min-width: 768px) {
+    .card {
+      padding: var(--space-6);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .card:hover,
+    .text-link:hover :global(.icon) {
+      transform: none;
+    }
+  }
+</style>

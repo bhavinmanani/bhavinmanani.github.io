@@ -1,0 +1,61 @@
+---
+/**
+ * Theme toggle (docs/05 A.2, I-06). Dark is the default; the icon shows the theme you would
+ * switch to (sun in dark mode, moon in light mode). Hidden without JS, since it can't work.
+ */
+import Icon from '../ui/Icon.astro';
+import { useTranslations, type Lang } from '../../i18n/utils';
+
+interface Props {
+  lang: Lang;
+  class?: string;
+}
+
+const t = useTranslations(Astro.props.lang);
+---
+
+<button
+  class:list={['theme-toggle', Astro.props.class]}
+  type="button"
+  aria-pressed="true"
+  aria-label={t('theme.label')}
+  data-theme-toggle
+>
+  <Icon name="sun" class="icon--sun" />
+  <Icon name="moon" class="icon--moon" />
+</button>
+
+<style>
+  .theme-toggle {
+    flex: none;
+    display: inline-grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: var(--radius-sm);
+    background: transparent;
+    cursor: pointer;
+    transition:
+      background-color var(--dur-fast),
+      color var(--dur-fast);
+  }
+
+  .theme-toggle:hover {
+    background: var(--color-surface-muted);
+    color: var(--color-accent);
+  }
+
+  .theme-toggle :global(.icon--moon),
+  :global([data-theme='light']) .theme-toggle :global(.icon--sun) {
+    display: none;
+  }
+
+  :global([data-theme='light']) .theme-toggle :global(.icon--moon) {
+    display: block;
+  }
+
+  :global(html:not(.js)) .theme-toggle {
+    display: none;
+  }
+</style>

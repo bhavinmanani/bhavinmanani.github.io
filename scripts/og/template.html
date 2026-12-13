@@ -1,0 +1,129 @@
+<!doctype html>
+<!--
+  Social-share image template (1200×630), rendered by scripts/og/render.mjs.
+  Shows confirmed facts only (name, roles, field of study); no draft or placeholder text.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      @font-face {
+        font-family: 'Plex Sans';
+        src: url('../../node_modules/@fontsource-variable/ibm-plex-sans/files/ibm-plex-sans-latin-wght-normal.woff2')
+          format('woff2');
+        font-weight: 400 600;
+      }
+      @font-face {
+        font-family: 'Plex Mono';
+        src: url('../../node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2')
+          format('woff2');
+      }
+      * {
+        margin: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 1200px;
+        height: 630px;
+        overflow: hidden;
+      }
+      body {
+        position: relative;
+        padding: 72px 80px;
+        background:
+          radial-gradient(60% 80% at 90% 10%, rgb(21 88 201 / 0.35), transparent 70%),
+          radial-gradient(45% 60% at 10% 95%, rgb(212 255 36 / 0.1), transparent 70%), #05070d;
+        color: #e8ebf4;
+        font-family: 'Plex Sans', sans-serif;
+      }
+      svg {
+        position: absolute;
+        inset: 0;
+      }
+      .content {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+      }
+      .mark {
+        display: inline-grid;
+        place-items: center;
+        width: 56px;
+        height: 56px;
+        border-radius: 12px;
+        background: #6f9bf2;
+        color: #05070d;
+        font:
+          500 24px 'Plex Mono',
+          monospace;
+      }
+      .label {
+        margin-top: auto;
+        color: #a2a9bc;
+        font:
+          400 24px 'Plex Mono',
+          monospace;
+        letter-spacing: 0.02em;
+      }
+      h1 {
+        margin-top: 12px;
+        font-size: 84px;
+        font-weight: 600;
+        line-height: 1.05;
+        letter-spacing: -0.015em;
+      }
+      .roles {
+        margin-top: 20px;
+        font-size: 36px;
+        font-weight: 500;
+      }
+      .roles span {
+        padding-bottom: 2px;
+        background: linear-gradient(#d4ff24, #d4ff24) no-repeat 0 100% / 100% 4px;
+      }
+      .url {
+        margin-top: 40px;
+        color: #6f9bf2;
+        font:
+          400 24px 'Plex Mono',
+          monospace;
+      }
+    </style>
+  </head>
+  <body>
+    <svg width="1200" height="630" viewBox="0 0 1200 630" fill="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="g" x1="300" y1="0" x2="1200" y2="630" gradientUnits="userSpaceOnUse">
+          <stop offset="0.4" stop-color="#6f9bf2" />
+          <stop offset="1" stop-color="#d4ff24" />
+        </linearGradient>
+      </defs>
+      <g stroke="url(#g)" stroke-width="1.5">
+        <ellipse cx="960" cy="250" rx="140" ry="95" opacity="0.5" />
+        <ellipse cx="960" cy="255" rx="220" ry="150" opacity="0.4" />
+        <ellipse cx="950" cy="262" rx="300" ry="210" opacity="0.32" />
+        <ellipse cx="940" cy="270" rx="390" ry="275" opacity="0.24" />
+        <ellipse cx="930" cy="280" rx="490" ry="345" opacity="0.16" />
+      </g>
+    </svg>
+    <div class="content">
+      <span class="mark">BM</span>
+      <p class="label" id="label"></p>
+      <h1>Bhavin Manani</h1>
+      <p class="roles"><span id="roles"></span></p>
+      <p class="url">bhavinmanani.github.io</p>
+    </div>
+    <script>
+      const text = {
+        en: { label: 'Web & Data Science', roles: 'Data analytics · Frontend · QA' },
+        de: { label: 'Web & Data Science', roles: 'Datenanalyse · Frontend · QA' },
+      };
+      const lang = new URLSearchParams(location.search).get('lang') === 'de' ? 'de' : 'en';
+      document.documentElement.lang = lang;
+      document.getElementById('label').textContent = text[lang].label;
+      document.getElementById('roles').textContent = text[lang].roles;
+    </script>
+  </body>
+</html>

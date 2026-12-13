@@ -1,0 +1,51 @@
+---
+/** Breadcrumb (docs/05 A.3): last item is the current page. */
+interface Props {
+  label: string;
+  items: { label: string; href?: string }[];
+}
+
+const { label, items } = Astro.props;
+---
+
+<nav class="breadcrumb mono" aria-label={label}>
+  <ol role="list">
+    {items.map((item, i) =>
+      item.href && i < items.length - 1 ? (
+        <li>
+          <a href={item.href}>{item.label}</a>
+        </li>
+      ) : (
+        <li aria-current="page">{item.label}</li>
+      ),
+    )}
+  </ol>
+</nav>
+
+<style>
+  ol {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+    color: var(--color-text-muted);
+  }
+
+  li {
+    padding-block: var(--space-2);
+  }
+
+  li + li::before {
+    content: '›';
+    margin-right: var(--space-2);
+    color: var(--color-border-strong);
+  }
+
+  a {
+    display: inline-block;
+  }
+
+  [aria-current] {
+    color: var(--color-text);
+  }
+</style>
